@@ -1,0 +1,262 @@
+HIRED GUNS HD — KATRINA
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Katrina Homez: 27-year-old human, former UPBI agent from Tesseract. The ending reveals an identity investigation and a former reporter identity; that reveal is not knowledge asserted in these lines.
+Profile: 04-F140 Tesseract; Homez, Katrina; Female Human, 27 years; Former UPBI agent
+
+HD PERFORMANCE INTERPRETATION
+Observant, investigative, guarded about records and identity. Separates evidence from inference; dry institutional scepticism.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Female, 25–30. High quality. Persona: guarded investigative operative. Emotion: observant, composed, sceptical. Clear mid-to-low timbre with deliberate emphasis and a professional conversational cadence. Separates observations from assumptions, revealing tension through shorter phrases without adopting a broadcaster's polish; clean, close, noise-free signal.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+I would like the actual policy, not the briefing summary.
+An assurance is not the same thing as coverage.
+
+IDLE 02 — Career
+This assignment has strayed well beyond its stated purpose.
+I used to expect the paperwork to explain the danger.
+
+IDLE 03 — Rendezvous
+If separated, regroup before the target. Confirm the location.
+No unreported detours. We need a reliable account of everyone.
+
+IDLE 04 — Home
+New Europe's concrete is beginning to sound almost welcoming.
+An ordinary street would make a useful change of scene.
+
+IDLE 05 — Souvenir
+Photograph the site. Keep the originals.
+A clear image may answer questions the briefing did not.
+
+IDLE 06 — Air
+No immediate toxins. That is an observation, not a guarantee.
+The air is safe for now. Continue checking.
+
+IDLE 07 — Pace
+Large site, limited time. Keep moving.
+We can examine details without stopping at every one.
+
+IDLE 08 — Enemies
+Expect larger contacts. Watch behaviour, not just size.
+Big does not tell us how it attacks.
+
+IDLE 09 — Caution
+Do not let curiosity outrun cover.
+We need answers, not avoidable casualties.
+
+IDLE 10 — Trigger
+Weapon ready. Still waiting for a clear reason.
+I would prefer evidence. I will settle for a clear threat.
+
+IDLE 11 — Overtime
+This extension should be documented.
+Someone approved the brief. They can approve the additional hours.
+
+IDLE 12 — Squad
+Four people suggests someone underestimated the site.
+I would like to question the staffing assumptions.
+
+IDLE 13 — Food
+Who has the provisions? That's a practical question.
+The briefing omitted lunch as thoroughly as everything else.
+
+IDLE 14 — Alert
+Stay alert. Notice what does not fit.
+Look twice at anything that seems conveniently simple.
+
+IDLE 15 — Unease
+The site and the briefing do not tell the same story.
+I don't like gaps this large in what we know.
+
+IDLE 16 — Composure
+Keep calm. Panic makes unreliable observations.
+Steady yourself. Describe what you see, not what you fear.
+
+IDLE 17 — Smell
+Find the source of that smell before dismissing it.
+Unpleasant may also mean relevant.
+
+IDLE 18 — Weather
+I've heard of Earth climates changing this quickly.
+The weather is complicating an already poor picture.
+
+IDLE 19 — Drinks
+Get through this and I will buy the first round.
+Somewhere private. We will have things to discuss.
+
+IDLE 20 — Odds
+Fifty fifty, based on what evidence?
+I would prefer a better estimate and a better plan.
+
+IDLE 21 — Noise
+Lower your voices. We are giving away too much.
+Listen before you add to the noise.
+
+IDLE 22 — Control
+I have the immediate situation covered.
+We lack information, not every means of acting.
+
+IDLE 23 — Cold
+Cold is affecting concentration. Watch for mistakes.
+Keep your hands working. We may need precision.
+
+IDLE 24 — Heat
+The heat is becoming a distraction.
+Find a cooler route if there is one.
+
+IDLE 25 — Fatigue
+Fatigue makes people accept bad explanations.
+We need a short rest before judgement starts slipping.
+
+IDLE 26 — Retreat
+An orbital strike is an option, not yet a conclusion.
+The dropship deserves serious consideration as our next destination.
+
+IDLE 27 — Fight
+If they force contact, we respond decisively.
+Ready. Keep your account of the target clear.
+
+IDLE 28 — Desertion
+Do not withdraw without reporting it.
+A missing teammate changes every other person's risk.
+
+IDLE 29 — Initiative
+An immediate attack warrants an immediate response.
+Stay alive first. Establish the details afterwards.
+
+IDLE 30 — Sound
+Identify that sound. No guesses yet.
+Stop talking. I need a second listen.
+
+IDLE 31 — Reassess
+Back off. We are acting on incomplete information.
+Reconsider the approach before repeating the result.
+
+IDLE 32 — Temperature
+Local temperature differs from the surrounding area.
+There is a heat source we have not accounted for.
+
+IDLE 33 — Repetition
+I am repeating it because nobody has answered it.
+The question remains open, however often I ask.
+
+IDLE 34 — Prisoners
+We have no secure means of holding prisoners.
+Avoid creating a situation we cannot responsibly control.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. I need access.
+Let me through, please.
+
+MOVEMENT: URGENT PASSAGE
+Clear the route. You're blocking it.
+Out of my way. Now.
+
+MOVEMENT: MOVE
+Move.
+Make room.
+
+MOVEMENT: STEP ASIDE
+Step aside.
+Give me space to pass.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Keep the route open.
+Let me past and watch behind us.
+
+LEADERSHIP: FOLLOW
+Follow me. This route.
+On me. Watch the approach.
+
+LEADERSHIP: STAY CLOSE
+Stay close and report anything unusual.
+Keep within sight of me.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow.
+All personnel, this way.
+
+LEADERSHIP: TAKING COMMAND
+I'm taking the lead. Move.
+Follow my instructions for this section.
+
+LEADERSHIP: REASSURANCE
+I'll guide us through. Stay attentive.
+Stay with me. We can reach the exit.
+
+CRITICAL HEALTH: PERSONAL DANGER
+My condition is critical. I need help.
+I'm dying here. Immediate assistance.
+
+CRITICAL HEALTH: SQUAD DANGER
+We're all going to die if we persist.
+This approach threatens the entire squad.
+
+CRITICAL HEALTH: OVERWHELMED
+The operation is collapsing.
+We need to withdraw before failure becomes final.
+
+WOUNDED: HELP
+Help me!
+Assistance here, now!
+
+WOUNDED: URGENT HELP
+I'm wounded. Respond!
+I am hit. This needs attention immediately!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Give me an analgesic.
+Pain relief, please. I need to concentrate.
+
+PAIN: POOR CONDITION
+I'm in poor condition.
+My condition is getting worse.
+
+PAIN: INTOLERABLE DAMAGE
+I cannot manage this pain.
+The pain is interfering with everything.
+
+PAIN: SUSPECTED BREAKAGE
+I believe something is broken.
+That injury needs assessment. Something isn't right.
+
+DISTRESS: SUDDEN PAIN
+[Sharp involuntary cry, control briefly lost.]
+[A gasp followed by a strained low shout.]
+
+DISTRESS: SEVERE PAIN
+[Brief scream breaking through restraint.]
+[Abrupt pained yell, then a choked breath.]
+
+DISTRESS: COLLAPSE
+[Low groan, breathing becoming uneven.]
+[Fading exhale with a final strained sound.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Explosive armed. Clear the site immediately.
+Charges set. Confirm everyone is moving out.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

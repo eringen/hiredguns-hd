@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import {cameraMotion} from '../web/hd-motion.mjs';
+const motion=cameraMotion(180),p={x:2,y:2,floor:1,dir:0};
+motion.pose(p,0);p.x=3;
+assert.equal(motion.pose(p,10).x,2);
+assert.equal(motion.pose(p,100).x,2.5);
+assert.equal(p.x,3);
+assert.equal(motion.pose(p,190).x,3);
+assert.equal(motion.active(p,190),false);
+p.dir=3;motion.pose(p,200);
+assert.ok(Math.abs(motion.pose(p,290).angle+Math.PI/4)<1e-9);
+p.dir=2;const previous=motion.pose(p,300);assert.ok(Number.isFinite(previous.angle));
+p.x=10;assert.equal(motion.pose(p,310).x,10);
+assert.equal(motion.active(p,310),false);
+console.log('HD camera interpolation, wraparound, retargeting and teleport checks passed');
+const vertical=cameraMotion(),rider={x:1,y:1,floor:2,dir:0};
+vertical.pose(rider,0);rider.floor=3;
+assert.equal(vertical.pose(rider,100,900).floor,2);
+assert.equal(vertical.pose(rider,550,900).floor,2.5);
+assert.equal(vertical.pose(rider,1000,900).floor,3);
+rider.floor=2;vertical.pose(rider,1100,900);
+assert.equal(vertical.pose(rider,1550,900).floor,2.5);
+assert.equal(vertical.pose(rider,2000,900).floor,2);
+rider.floor=1;vertical.pose(rider,2100,120);
+assert.equal(vertical.pose(rider,2160,120).floor,1.5);
+assert.equal(vertical.pose(rider,2220,120).floor,1);
+rider.floor=0;vertical.pose(rider,2220,120);
+assert.equal(vertical.pose(rider,2340,120).floor,0);
+assert.equal(vertical.active(rider,2340),false);
+console.log('Elevator ascent/descent and chained falling interpolation passed');
+
+// All cameras must observe the same final elevator height after the first
+// camera consumes the shared animation's completion flag.
+const liftMotion=cameraMotion(900),lift={x:4,y:5,floor:2,dir:0};
+liftMotion.pose(lift,0);lift.floor=3;liftMotion.pose(lift,100);
+const penultimate=liftMotion.pose(lift,999).floor;
+const viewHeights=Array.from({length:4},()=>liftMotion.pose(lift,1000).floor);
+assert.ok(penultimate<3);
+assert.deepEqual(viewHeights,[3,3,3,3]);
+assert.equal(liftMotion.active(lift,1000),false);
+console.log('Shared elevator final pose agrees across all four viewports');
+const timedLift=cameraMotion(1000),platform={x:1,y:1,floor:0,dir:0};
+timedLift.pose(platform,0);platform.floor=1;timedLift.pose(platform,10);
+assert.equal(timedLift.pose(platform,510).floor,.5);
+assert.equal(timedLift.pose(platform,1010).floor,1);
+platform.floor=2;timedLift.pose(platform,1010);
+assert.equal(timedLift.pose(platform,1510).floor,1.5);
+assert.equal(timedLift.pose(platform,2010).floor,2);
+console.log('Elevator interpolation matches consecutive 1000 ms simulation steps');
+const {scalarMotion}=await import('../web/hd-motion.mjs');
+const door=scalarMotion(120);
+assert.equal(door.pose(1,0,0),0);
+assert.equal(door.pose(1,.1,10),0);
+assert.equal(door.pose(1,.1,70),.05);
+assert.equal(door.pose(1,.1,130),.1);
+assert.equal(door.active(),false);
+assert.equal(door.pose(1,0,140),.1);
+assert.equal(door.pose(1,0,260),0);
+console.log('Door easing and reversal preserve authoritative endpoints');
+
+const {pushableMotion}=await import('../web/hd-motion.mjs');
+const blockLevel={width:10,depth:10,pushables:[{key:322},{key:323}]};
+const blocks=pushableMotion(blockLevel);
+blocks.poses(0);
+// A row push followed by two sinking ticks before the next network frame.
+blockLevel.pushables[0].key=123;blockLevel.pushables[1].key=124;
+let poses=blocks.poses(10);
+assert.deepEqual([poses.get(123).x,poses.get(123).floor],[2,3]);
+assert.deepEqual([poses.get(124).x,poses.get(124).floor],[3,3]);
+poses=blocks.poses(100);
+assert.deepEqual([poses.get(123).x,poses.get(123).floor],[2.5,2]);
+// Pull during the fall starts at the displayed pose, without a warp.
+blockLevel.pushables[0].key=122;
+assert.deepEqual(blocks.poses(100).get(122),poses.get(123));
+poses=blocks.poses(280);
+assert.deepEqual([poses.get(122).x,poses.get(122).floor],[2,1]);
+assert.equal(blocks.active(280),false);
+console.log('Pushable identity, batched underwater falls, row pushes and pull reversal passed');
+
+const {projectileMotion}=await import('../web/hd-motion.mjs');
+const fireMotion=projectileMotion();
+let fire={id:1,x:1,y:0,floor:0,origin:{x:0,y:0,floor:0},dir:1,speed:1,density:4};
+assert.equal(fireMotion.poses([fire],0)[0].pose.x,0);
+assert.equal(fireMotion.poses([fire],100)[0].pose.x,.5);
+// Network restore replaces objects; stable IDs must preserve interpolation.
+fire={...fire,x:2};
+assert.equal(fireMotion.poses([fire],100)[0].pose.x,.5);
+assert.equal(fireMotion.poses([fire],200)[0].pose.x,1.25);
+assert.equal(fireMotion.poses([fire],300)[0].pose.x,2);
+assert.ok(fireMotion.poses([{...fire,density:8}],300)[0].power>fireMotion.poses([fire],300)[0].power);
+assert.deepEqual(fireMotion.poses([],310),[]);
+console.log('Flame spawn, continuous travel, snapshot identity and damage intensity passed');

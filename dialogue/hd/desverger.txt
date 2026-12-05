@@ -1,0 +1,262 @@
+HIRED GUNS HD — DESVERGER
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+42-year-old human freelance assassin from New Europe. The ending establishes rivalry with Rorian and a desire for notoriety and independence.
+Profile: 01-A45D New Europe; Desverger; Male Human, 42 years; Freelance assassin
+
+HD PERFORMANCE INTERPRETATION
+Quiet precision, professional vanity, competitive edge. Menace through understatement, not constant threats to allies.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Male, 40–45. High quality. Persona: discreet professional assassin. Emotion: assured, calculating, dry. Smooth low-register timbre with deliberate soft diction and restrained breath noise. Speaks with understated professional vanity, making commands brief and precise rather than loudly threatening; clean, close, noise-free recording.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+I assume my death has been priced appropriately.
+If there is a premium, mine should be considerable.
+
+IDLE 02 — Career
+I preferred assignments with one name on the contract.
+Crowds complicate an otherwise elegant profession.
+
+IDLE 03 — Rendezvous
+Separate if necessary. Reassemble before the target.
+Do not make me search for my own colleagues.
+
+IDLE 04 — Home
+New Europe had more discreet entrances.
+Concrete streets suited my work rather better.
+
+IDLE 05 — Souvenir
+No photographs of me, please.
+A reputation requires witnesses. Not holiday pictures.
+
+IDLE 06 — Air
+The air is harmless. A missed opportunity for somebody.
+Nothing toxic. We must watch for less subtle methods.
+
+IDLE 07 — Pace
+Let's finish before this becomes an occupation.
+We have a target, not a sightseeing permit.
+
+IDLE 08 — Enemies
+Large opponents tend to advertise their weak points.
+Let them be bigger. It makes subtlety unnecessary.
+
+IDLE 09 — Caution
+Avoid attention until we can make use of it.
+Trouble is best approached on our terms.
+
+IDLE 10 — Trigger
+I dislike keeping a useful weapon idle.
+My patience is less reliable than my aim.
+
+IDLE 11 — Overtime
+This exceeds the agreed complexity.
+I shall be revising my fee.
+
+IDLE 12 — Squad
+Four is rather few for this much incompetence around us.
+More competent personnel would have been welcome.
+
+IDLE 13 — Food
+I trust lunch does not require another assassination.
+Who is carrying the provisions? I dislike mysteries at mealtimes.
+
+IDLE 14 — Alert
+Watch carefully. Professionals rarely announce themselves.
+Do not confuse quiet with empty.
+
+IDLE 15 — Unease
+I dislike this place. It is trying too hard to be sinister.
+Something here understands the value of waiting.
+
+IDLE 16 — Composure
+Stay composed. Fear is remarkably noisy.
+Steady yourself before somebody notices the tremor.
+
+IDLE 17 — Smell
+A poor cleanup job, wherever that is coming from.
+Someone has been careless with the remains.
+
+IDLE 18 — Weather
+I have worked in worse weather. At better rates.
+Earth's climate cannot have a monopoly on unpleasantness.
+
+IDLE 19 — Drinks
+Survive and I will pay for something respectable.
+First round is mine. Let Rorian hear that.
+
+IDLE 20 — Odds
+Even chances? I usually charge to improve those.
+Our odds would improve if we stopped being obvious.
+
+IDLE 21 — Noise
+Quiet. I would like to retain some professional dignity.
+Must you introduce us to every corridor?
+
+IDLE 22 — Control
+The situation remains manageable.
+If I required assistance, I would ask precisely.
+
+IDLE 23 — Cold
+Cold hands are a professional inconvenience.
+I would prefer somewhere warm enough for delicate work.
+
+IDLE 24 — Heat
+This heat is ruining the virtue of patience.
+Even waiting has become unpleasant.
+
+IDLE 25 — Fatigue
+I was hired for precision, not endurance demonstrations.
+Must every contract involve so much walking?
+
+IDLE 26 — Retreat
+An orbital strike would lack finesse. I could accept that.
+The dropship offers a wonderfully impersonal solution.
+
+IDLE 27 — Fight
+At last, a task within my specialty.
+Let us make this brief and memorable.
+
+IDLE 28 — Desertion
+Leave without warning and you leave us exposed.
+Retreat is acceptable. Cowardice with poor timing is not.
+
+IDLE 29 — Initiative
+When attacked, end the conversation immediately.
+A hostile intention need not become a completed action.
+
+IDLE 30 — Sound
+That was not an accidental sound.
+Listen. Someone may be trying to be discreet.
+
+IDLE 31 — Reassess
+Step back. This approach lacks elegance.
+We should choose a less generous angle for them.
+
+IDLE 32 — Temperature
+Unexpected heat. Someone has altered the environment.
+The temperature change deserves more than a shrug.
+
+IDLE 33 — Repetition
+I do not enjoy repeating an adequate instruction.
+Yes, again. You failed to make it unnecessary.
+
+IDLE 34 — Prisoners
+We are not equipped to escort prisoners.
+Do not complicate the exit with a custody problem.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. I require that space.
+A moment. Let me pass.
+
+MOVEMENT: URGENT PASSAGE
+Get out of my way.
+Do remove yourself from my route.
+
+MOVEMENT: MOVE
+Move.
+Now would be a good time to shift.
+
+MOVEMENT: STEP ASIDE
+Step aside, please.
+A little discretion and a little space.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Try not to interfere.
+Allow me past before this becomes tedious.
+
+LEADERSHIP: FOLLOW
+Follow me. Quietly.
+This way. Watch your footing.
+
+LEADERSHIP: STAY CLOSE
+Stay close enough to be useful.
+Do not stray from my route.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow.
+The entire party, if you please.
+
+LEADERSHIP: TAKING COMMAND
+I am taking the lead. Move.
+For the moment, you follow my judgement.
+
+LEADERSHIP: REASSURANCE
+I shall get us through this.
+Stay with me. There is a way past.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I appear to be dying. I object.
+This is becoming unacceptably final.
+
+CRITICAL HEALTH: SQUAD DANGER
+We are all about to become a cautionary tale.
+Unless something changes, nobody survives this.
+
+CRITICAL HEALTH: OVERWHELMED
+The operation is disintegrating.
+We have reached the disastrous part of the plan.
+
+WOUNDED: HELP
+Help me.
+Assistance. Promptly.
+
+WOUNDED: URGENT HELP
+I am wounded. Apply yourselves.
+Stop admiring the scenery and attend to this injury.
+
+WOUNDED: PAIN RELIEF / REPAIRS
+An analgesic. Quickly.
+Something for the pain would improve my temper.
+
+PAIN: POOR CONDITION
+I am in distinctly poor condition.
+I do not feel remotely fit for work.
+
+PAIN: INTOLERABLE DAMAGE
+This pain is beyond tolerable.
+I cannot maintain composure indefinitely.
+
+PAIN: SUSPECTED BREAKAGE
+I believe something important is broken.
+That injury requires more than reassurance.
+
+DISTRESS: SUDDEN PAIN
+[Suppressed gasp breaking into a cry.]
+[Short harsh cry, then an unsteady exhale.]
+
+DISTRESS: SEVERE PAIN
+[Sudden uncontrolled scream, quickly cut off.]
+[A sharp yell escaping a clenched jaw.]
+
+DISTRESS: COLLAPSE
+[Low groan, control giving way.]
+[Ragged breath and a fading pained sound.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+The charge is set. Our departure is overdue.
+Explosive prepared. Let us leave before the conclusion.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

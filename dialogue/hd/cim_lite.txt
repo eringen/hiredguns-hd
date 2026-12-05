@@ -1,0 +1,262 @@
+HIRED GUNS HD — CIM-LITE
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Two-year-old combat-infantry mech from Freewill. The ending describes repeated modifications under later owners; these lines do not presume those future changes.
+Profile: 56-AA56 Freewill; CIM-Lite; Mech, 2 years; Combat-infantry series
+
+HD PERFORMANCE INTERPRETATION
+Quick, concise, eager to be useful. More conversational and adaptive than CIM, without childishness or inventing a fixed upgrade history.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral international English pronunciation. Gender-neutral synthetic voice, 20–30 perceived vocal age. High quality. Persona: adaptable combat support machine. Emotion: attentive, eager, composed. Light mid-register synthetic timbre with crisp articulation, short pauses, and subtle digital resonance. Delivers concise updates with brisk helpfulness, remaining capable rather than childish and avoiding cartoon beeps or heavy distortion; clean, noise-free recording.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+Recovery coverage requested. Preferably before deployment ends.
+Is replacement included? Repair is the preferred outcome.
+
+IDLE 02 — Career
+Combat assignment accepted. Conditions were underspecified.
+A less destructive task would still demonstrate usefulness.
+
+IDLE 03 — Rendezvous
+If separated: regroup before target.
+Rendezvous recorded. Keep the route available.
+
+IDLE 04 — Home
+Concrete would make movement simpler.
+New Europe appears to offer more orderly footing.
+
+IDLE 05 — Souvenir
+Shall we record the scenery after securing it?
+A visual souvenir is easier to carry than damage.
+
+IDLE 06 — Air
+Air check satisfactory for organic personnel.
+Breathing conditions acceptable. Continue monitoring.
+
+IDLE 07 — Pace
+Route remaining. Movement recommended.
+We can discuss the distance while reducing it.
+
+IDLE 08 — Enemies
+Larger contacts expected. Aim for effective points.
+Target size is not the same as target durability.
+
+IDLE 09 — Caution
+Avoid optional damage.
+Unnecessary trouble reduces available usefulness.
+
+IDLE 10 — Trigger
+Weapon ready. Waiting efficiently.
+I can engage as soon as engagement is useful.
+
+IDLE 11 — Overtime
+Operating time exceeds estimate.
+Please include the extra service interval in payment.
+
+IDLE 12 — Squad
+Four units. Limited spare capacity.
+More support would improve the plan.
+
+IDLE 13 — Food
+Organic refuelling supplies: who carries them?
+Picnic equipment was not assigned to this unit.
+
+IDLE 14 — Alert
+Keep scanning the approaches.
+Attention now prevents repairs later.
+
+IDLE 15 — Unease
+Location assessed as uncomfortable. Threat basis incomplete.
+I would prefer a clearer explanation for this silence.
+
+IDLE 16 — Composure
+Steady movement. Clear instructions.
+Panic makes teamwork less efficient.
+
+IDLE 17 — Smell
+Odour complaint registered.
+The smell is strong enough to merit investigation.
+
+IDLE 18 — Weather
+Weather variability is unusually persistent.
+Earth has similar conditions? That is unfortunate duplication.
+
+IDLE 19 — Drinks
+Extraction celebration: I can contribute.
+Refreshment costs accepted, conditional on survival.
+
+IDLE 20 — Odds
+Even chance. Improvement requested.
+I prefer plans with a larger success margin.
+
+IDLE 21 — Noise
+Reduce noise. Increase listening.
+Our position does not require an announcement.
+
+IDLE 22 — Control
+I can handle this task.
+Still operational. Still available to assist.
+
+IDLE 23 — Cold
+Low temperature alert for exposed personnel.
+Keep your hands functional. We need them.
+
+IDLE 24 — Heat
+Heat load rising. Find a cooler path.
+Avoid spending energy on unnecessary movement.
+
+IDLE 25 — Fatigue
+Sustained travel is consuming reserves.
+A brief secure pause may improve performance.
+
+IDLE 26 — Retreat
+Dropship withdrawal is a viable option.
+Orbital fire would keep us away from the impact zone.
+
+IDLE 27 — Fight
+Ready to contribute effective fire.
+Target confirmation requested. Weapon ready.
+
+IDLE 28 — Desertion
+Do not leave without a withdrawal signal.
+Unannounced separation reduces everyone's safety.
+
+IDLE 29 — Initiative
+Respond before the attacker completes its attack.
+Questions can follow threat removal.
+
+IDLE 30 — Sound
+New sound. Source unconfirmed.
+Pause communication. Listen again.
+
+IDLE 31 — Reassess
+Back up. Revise the approach.
+Current method is producing avoidable risk.
+
+IDLE 32 — Temperature
+Temperature differs from adjacent areas.
+Unaccounted heat source nearby.
+
+IDLE 33 — Repetition
+Repeated instruction. Original issue unresolved.
+I can say it again. I would prefer progress.
+
+IDLE 34 — Prisoners
+No prisoner-handling capacity available.
+Keep the objective manageable.
+
+MOVEMENT: POLITE PASSAGE
+Passage requested.
+Please allow this unit through.
+
+MOVEMENT: URGENT PASSAGE
+Route blocked. Move aside.
+I need that space to proceed.
+
+MOVEMENT: MOVE
+Move.
+Clear path, please.
+
+MOVEMENT: STEP ASIDE
+Step aside.
+Small position adjustment requested.
+
+MOVEMENT: PASSING THROUGH
+Coming through.
+Keep chassis clearance available.
+
+LEADERSHIP: FOLLOW
+Follow me.
+This route, please.
+
+LEADERSHIP: STAY CLOSE
+Stay nearby.
+Maintain supporting distance.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow this unit.
+Squad, move this way.
+
+LEADERSHIP: TAKING COMMAND
+Lead task accepted. Move.
+Follow my route for this section.
+
+LEADERSHIP: REASSURANCE
+I can guide us through.
+Stay together. Exit route ahead.
+
+CRITICAL HEALTH: PERSONAL DANGER
+Critical damage. Repair required now.
+Unit loss approaching. Assistance requested.
+
+CRITICAL HEALTH: SQUAD DANGER
+Squad survival at serious risk.
+We need a better outcome immediately.
+
+CRITICAL HEALTH: OVERWHELMED
+Operation failing. Withdraw.
+Current plan cannot sustain the squad.
+
+WOUNDED: HELP
+Help required!
+Support needed here!
+
+WOUNDED: URGENT HELP
+This unit is damaged. Please respond!
+Repair assistance required at this position!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Repair kit requested.
+Appropriate maintenance equipment needed.
+
+PAIN: POOR CONDITION
+Functions degraded.
+Current condition is poor.
+
+PAIN: INTOLERABLE DAMAGE
+Damage is becoming unsustainable.
+I cannot maintain this level of failure.
+
+PAIN: SUSPECTED BREAKAGE
+Structural fault suspected.
+A component may have broken.
+
+DISTRESS: SUDDEN PAIN
+[Short synthetic cry, abruptly clipped.]
+[Quick metallic distress sound with a dropout.]
+
+DISTRESS: SEVERE PAIN
+[Rising electronic vocal strain.]
+[Sharp digital-edged cry collapsing into silence.]
+
+DISTRESS: COLLAPSE
+[Low failing resonance.]
+[Broken synthetic groan fading out.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Explosive ready. Leave the area now.
+Charges armed. All units move to safety.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

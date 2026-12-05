@@ -1,0 +1,262 @@
+HIRED GUNS HD — RORIAN
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Rorian Deevergh: 42-year-old skilled human combatant from New Europe. The ending shows authority within the team, a preference for a low profile, and attachment to his home city.
+Profile: 01-56FE New Europe; Deevergh, Rorian; Male Human, 42 years; Skilled Combatant
+
+HD PERFORMANCE INTERPRETATION
+Experienced field leader; short practical directions, responsibility for others, restrained homesickness.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Male, 40–45. High quality. Persona: seasoned field leader. Emotion: steady, protective, resolute. Weathered low-to-mid timbre with grounded pacing and clear, practical emphasis. Projects authority without shouting, allowing restrained humour in quiet moments and shorter phrases under pressure; clean, close, noise-free signal.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+Check the policy later. Keep everyone alive now.
+I would rather not collect on any of us.
+
+IDLE 02 — Career
+I've had better jobs. I've had worse teams.
+We took the contract. Now we finish it properly.
+
+IDLE 03 — Rendezvous
+Separated units regroup before the target.
+Remember the rendezvous. Nobody goes looking alone.
+
+IDLE 04 — Home
+New Europe had plenty wrong with it. I miss the streets.
+Concrete underfoot would make a welcome change.
+
+IDLE 05 — Souvenir
+Pictures later. Watch the approach.
+Bring back proof if you like. First bring yourselves back.
+
+IDLE 06 — Air
+Air is clear. Keep checking the surroundings.
+Nothing toxic detected. That is one concern settled.
+
+IDLE 07 — Pace
+We've a lot of ground left. Maintain pace.
+Move steadily. We need strength at the far end.
+
+IDLE 08 — Enemies
+Expect larger targets. Don't let that shake you.
+Size doesn't excuse poor shot placement.
+
+IDLE 09 — Caution
+Keep out of unnecessary trouble.
+We have an objective. Every extra fight costs us.
+
+IDLE 10 — Trigger
+Weapons ready. Patience until contact.
+I am ready for a fight, not looking to waste one.
+
+IDLE 11 — Overtime
+This is running long. Keep the time on record.
+We will discuss the extra pay when everyone is out.
+
+IDLE 12 — Squad
+We could use another pair of eyes on each side.
+Four will have to do. Cover your share.
+
+IDLE 13 — Food
+Who has the rations? We'll need a proper stop.
+Nobody planned a picnic. Somebody had better have packed food.
+
+IDLE 14 — Alert
+Stay sharp. Watch your sectors.
+Eyes up. Familiar ground can still kill you.
+
+IDLE 15 — Unease
+I don't like this place. Tighten the formation.
+Something feels wrong. Take that seriously.
+
+IDLE 16 — Composure
+Stay frosty. Fear doesn't get to give orders.
+Keep calm and do the next useful thing.
+
+IDLE 17 — Smell
+Bad smell. Watch for the source.
+Something fouled this area. Don't linger.
+
+IDLE 18 — Weather
+I've heard of Earth weather like this.
+Whatever the forecast, we still need cover.
+
+IDLE 19 — Drinks
+Everyone gets out, first round is on me.
+Make it back and I'll find us a decent bar.
+
+IDLE 20 — Odds
+Even odds. Good discipline can improve them.
+Fifty fifty isn't enough. Stay together.
+
+IDLE 21 — Noise
+Keep the noise down.
+Let them wonder where we are a little longer.
+
+IDLE 22 — Control
+I have this sector. Watch yours.
+We're still in control. Keep doing your jobs.
+
+IDLE 23 — Cold
+Keep your fingers moving. We need them working.
+Cold is slowing us down. Find shelter soon.
+
+IDLE 24 — Heat
+Watch the heat. Don't burn through your strength.
+Take the shade where you can.
+
+IDLE 25 — Fatigue
+We're tired. So slow the mistakes, not the progress.
+Keep something in reserve. We're not out yet.
+
+IDLE 26 — Retreat
+The dropship and an orbital strike sound increasingly sensible.
+If we cannot hold this, we pull out together.
+
+IDLE 27 — Fight
+Ready when they are.
+Set yourselves. We can handle this.
+
+IDLE 28 — Desertion
+Nobody breaks formation without calling it.
+If you need to fall back, say so. Don't just disappear.
+
+IDLE 29 — Initiative
+When they commit, hit them first.
+Don't hesitate once the threat is clear.
+
+IDLE 30 — Sound
+Hold. Identify that sound.
+Quiet. Something moved ahead.
+
+IDLE 31 — Reassess
+Fall back and reassess.
+This approach isn't working. We change it now.
+
+IDLE 32 — Temperature
+Temperature is above the surrounding area.
+Watch for a heat source or damaged machinery.
+
+IDLE 33 — Repetition
+I've said it before. It still matters.
+Repeat the order back if you didn't catch it.
+
+IDLE 34 — Prisoners
+We cannot safely transport prisoners.
+Keep to the objective. We have no detention detail.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. Coming past.
+Give me a little room.
+
+MOVEMENT: URGENT PASSAGE
+Out of my way.
+You're blocking the route. Move.
+
+MOVEMENT: MOVE
+Move.
+Clear it.
+
+MOVEMENT: STEP ASIDE
+Step aside.
+Make space on that side.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Stay clear.
+Let me past and cover the rear.
+
+LEADERSHIP: FOLLOW
+Follow me.
+On me. This way.
+
+LEADERSHIP: STAY CLOSE
+Stay close.
+Keep formation behind me.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow.
+Whole squad, move with me.
+
+LEADERSHIP: TAKING COMMAND
+I'm leading. Move out.
+My route. Keep pace.
+
+LEADERSHIP: REASSURANCE
+I'll get us through. Stay together.
+Follow me and watch each other.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I'm going down. Need help now.
+Critical hit. I won't last without treatment.
+
+CRITICAL HEALTH: SQUAD DANGER
+We're all going to die if we stay like this.
+Change something now or we lose the squad.
+
+CRITICAL HEALTH: OVERWHELMED
+This is falling apart. Pull back.
+We're finished here unless we find cover.
+
+WOUNDED: HELP
+Help me!
+Need support here!
+
+WOUNDED: URGENT HELP
+I'm wounded. Get somebody over here!
+I'm hit badly. Pay attention!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Give me an analgesic.
+Pain relief. Quickly.
+
+PAIN: POOR CONDITION
+I'm in bad shape.
+I don't feel fit to keep this pace.
+
+PAIN: INTOLERABLE DAMAGE
+The pain is too much.
+I can't push through this much longer.
+
+PAIN: SUSPECTED BREAKAGE
+Something's broken.
+I think that hit broke something important.
+
+DISTRESS: SUDDEN PAIN
+[Short rough cry, breath knocked out.]
+[Harsh gasp followed by a pained grunt.]
+
+DISTRESS: SEVERE PAIN
+[Uncontrolled shout, abruptly cut short.]
+[Brief scream through clenched tension.]
+
+DISTRESS: COLLAPSE
+[Deep groan and failing breath.]
+[Ragged low exhale that fades away.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges set. Everyone out. Now.
+Explosive armed. Move to the exit together.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

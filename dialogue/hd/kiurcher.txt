@@ -1,0 +1,262 @@
+HIRED GUNS HD — KIURCHER
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+49-year-old human marksman from Tesseract. The ending identifies a strong desire for life extension and later growing superstition.
+Profile: 04-154E Tesseract; Kiurcher; Male Human, 49 years; Marksman
+
+HD PERFORMANCE INTERPRETATION
+Exacting marksman, vigilant about mortality, mildly uneasy about chance. Do not present the later prophecy as known during the mission.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Male, 45–55. High quality. Persona: exacting survival-minded marksman. Emotion: vigilant, intense, apprehensive. Lean, dry mid-to-low timbre with carefully timed pauses and controlled breath. Speaks with precise concentration, letting anxiety tighten his phrasing rather than turning every line into a fearful performance; clean, close, noise-free signal.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+A payout is not a life extension.
+I want the kind of policy that keeps me breathing.
+
+IDLE 02 — Career
+There must be a less terminal use for a steady hand.
+I did not come this far to become a statistic.
+
+IDLE 03 — Rendezvous
+Meet before the target if separated. Keep it exact.
+Remember the location. Guesswork shortens lives.
+
+IDLE 04 — Home
+Concrete is predictable. I appreciate predictable.
+New Europe's streets did not shift beneath every step.
+
+IDLE 05 — Souvenir
+A photograph would prove we were here and left.
+Take the picture after we survive the view.
+
+IDLE 06 — Air
+Air is clear. Keep it that way.
+Nothing toxic detected. I would like that confirmed often.
+
+IDLE 07 — Pace
+Time matters. Wasting it here gains us nothing.
+Keep moving, but don't rush into the final mistake.
+
+IDLE 08 — Enemies
+Large targets. Choose the part that matters.
+Bigger does not mean harder to hit correctly.
+
+IDLE 09 — Caution
+One careless step is enough. Remember that.
+I would prefer to exhaust our options before our lives.
+
+IDLE 10 — Trigger
+My aim is ready. Give me a worthwhile target.
+Waiting is easier when the sight picture is clear.
+
+IDLE 11 — Overtime
+They owe us for the hours and the years this takes off.
+I intend to remain alive long enough to collect.
+
+IDLE 12 — Squad
+Four lives are a narrow margin.
+More eyes would catch more of what we cannot afford to miss.
+
+IDLE 13 — Food
+Who carries the provisions? Staying alive includes eating.
+A meal would help steady the hands.
+
+IDLE 14 — Alert
+Watch carefully. One detail may be the important one.
+Do not let routine make you careless.
+
+IDLE 15 — Unease
+I don't like this place. Too many blind angles.
+This feels like somewhere a person fails to leave.
+
+IDLE 16 — Composure
+Steady breathing. Steady sight.
+Fear can wait until after the shot.
+
+IDLE 17 — Smell
+I dislike smells that suggest how this ends.
+Keep away from the source until we know what it is.
+
+IDLE 18 — Weather
+Earth has weather this changeable? Unfortunate.
+A sudden change in wind can spoil a careful shot.
+
+IDLE 19 — Drinks
+Get us out and I'll pay for the first round.
+A drink in honour of continuing to exist.
+
+IDLE 20 — Odds
+Fifty fifty is far too close to failure.
+I would like a plan that relies less on chance.
+
+IDLE 21 — Noise
+Quiet. Noise spoils concentration and concealment.
+Let me hear what I cannot yet see.
+
+IDLE 22 — Control
+My hands are steady. The rest can be managed.
+I still have the shot under control.
+
+IDLE 23 — Cold
+Cold fingers are not acceptable. Keep moving.
+I need warmth before this affects my aim.
+
+IDLE 24 — Heat
+Heat haze and tired hands. A poor combination.
+Let's get out of this temperature.
+
+IDLE 25 — Fatigue
+Fatigue introduces errors. We need a short rest.
+I can keep going. I would rather remain accurate.
+
+IDLE 26 — Retreat
+An orbital strike would keep us well outside the danger.
+Distance is an excellent survival measure.
+
+IDLE 27 — Fight
+Give me a clear line. I'll make it count.
+Ready. I don't intend to offer a second chance.
+
+IDLE 28 — Desertion
+Don't leave my flank uncovered.
+If you retreat, warn me before the odds change.
+
+IDLE 29 — Initiative
+Take the clean shot before they take theirs.
+Hesitation has killed better marksmen than either of us.
+
+IDLE 30 — Sound
+Hold still. I heard something.
+That sound deserves a sight line.
+
+IDLE 31 — Reassess
+Back off. I need a better angle.
+Let's choose ground that does not favour our deaths.
+
+IDLE 32 — Temperature
+The heat here is outside the local pattern.
+Something is changing. I dislike unexplained changes.
+
+IDLE 33 — Repetition
+If I repeat a warning, it remains relevant.
+I would rather repeat myself than be remembered correctly.
+
+IDLE 34 — Prisoners
+We cannot guard prisoners and cover these approaches.
+Keep the mission narrow. Extra responsibilities add risk.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. I need that line.
+Let me through, carefully.
+
+MOVEMENT: URGENT PASSAGE
+Out of my way. You're blocking me.
+Clear my route now.
+
+MOVEMENT: MOVE
+Move.
+Shift out of the line.
+
+MOVEMENT: STEP ASIDE
+Step aside.
+Give me clear passage.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Keep your weapon steady.
+Let me past without jostling me.
+
+LEADERSHIP: FOLLOW
+Follow me. Watch where I step.
+This way. Keep your eyes open.
+
+LEADERSHIP: STAY CLOSE
+Stay close enough to cover me.
+Don't let a gap open between us.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow.
+Whole squad, this route.
+
+LEADERSHIP: TAKING COMMAND
+I'm leading now. Keep pace.
+Take my route. Avoid unnecessary exposure.
+
+LEADERSHIP: REASSURANCE
+I'll lead us through this.
+Stay with me. I intend to reach the other side.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I'm going to die. Help me!
+Not yet. I need more time!
+
+CRITICAL HEALTH: SQUAD DANGER
+We're all heading for our deaths.
+This will kill the whole squad if it continues.
+
+CRITICAL HEALTH: OVERWHELMED
+This is the end unless we get out.
+We've lost the advantage. We may lose everything.
+
+WOUNDED: HELP
+Help me!
+Get over here. Please!
+
+WOUNDED: URGENT HELP
+I'm wounded. Do something!
+I'm bleeding here. Stop ignoring it!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+An analgesic. I need steady hands.
+Give me something for the pain.
+
+PAIN: POOR CONDITION
+I feel dangerously weak.
+Something is very wrong with me.
+
+PAIN: INTOLERABLE DAMAGE
+I can't bear this pain.
+The pain is taking my concentration.
+
+PAIN: SUSPECTED BREAKAGE
+I think I've broken something.
+That hit damaged more than I can ignore.
+
+DISTRESS: SUDDEN PAIN
+[Sharp frightened cry, then a gasp.]
+[Breath catches before a rough yell.]
+
+DISTRESS: SEVERE PAIN
+[Sudden scream, fear breaking control.]
+[Strained high cry that stops abruptly.]
+
+DISTRESS: COLLAPSE
+[Low groan with rapid failing breaths.]
+[A trembling exhale followed by silence.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges set. Let's put distance between us and them.
+Explosive armed. Leave now. Survive the result.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

@@ -1,0 +1,262 @@
+HIRED GUNS HD — BONDEN
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Bonden Spey: 22-year-old human citizen from Starscape. The ending shows a desire to escape government influence and a lasting fascination with psi-amps.
+Profile: 08-32EE Starscape; Spey, Bonden; Male Human, 22 years; Citizen
+
+HD PERFORMANCE INTERPRETATION
+Young, curious, earnest; nervous humour and growing resolve. Interested in devices without already knowing their origins or future discoveries.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Male, 20–25. High quality. Persona: curious young adventurer. Emotion: earnest, nervous, hopeful. Open, natural mid-register timbre with slightly quick phrasing and lively questioning intonation. Sounds inexperienced but capable, with courage expressed through effort rather than swagger; clean, close, noise-free recording.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+We do have insurance, right? Actual insurance?
+I should have asked about the violent-death part earlier.
+
+IDLE 02 — Career
+I thought mercenary work would involve more choosing the job.
+This was not how I imagined leaving home.
+
+IDLE 03 — Rendezvous
+If we split up, meet before the target. I've got it.
+Let's agree exactly where, before anybody disappears.
+
+IDLE 04 — Home
+I never thought concrete could sound inviting.
+New Europe must have some wonderfully ordinary streets.
+
+IDLE 05 — Souvenir
+We should take a picture. If we get a safe moment.
+Nobody back home would believe half of this.
+
+IDLE 06 — Air
+Air is fine. That's good. I like breathing.
+Nothing toxic? Finally, uncomplicated good news.
+
+IDLE 07 — Pace
+There's still a lot of ground. We'd better move.
+Maybe the next section will be easier. Let's find out.
+
+IDLE 08 — Enemies
+Bigger than us? How much bigger?
+All right. Large target. I can work with that.
+
+IDLE 09 — Caution
+Let's not find every possible kind of trouble.
+I'd rather learn some things without being shot at.
+
+IDLE 10 — Trigger
+I keep checking my weapon. Is that normal?
+I'm ready. I think I'm more ready than I want to be.
+
+IDLE 11 — Overtime
+Do we get extra pay for this part?
+Someone is counting the hours, aren't they?
+
+IDLE 12 — Squad
+Four suddenly seems like a very small number.
+We should have invited more people. Much more people.
+
+IDLE 13 — Food
+Who brought lunch? Please don't say nobody.
+I could really believe in a picnic right now.
+
+IDLE 14 — Alert
+Eyes open. Yes, mine too.
+I'm watching. Tell me if I miss something.
+
+IDLE 15 — Unease
+This place feels wrong in ways I can't explain.
+I would like to be somewhere that didn't feel watched.
+
+IDLE 16 — Composure
+Stay calm. Right. One thing at a time.
+We can do this without panicking. Probably better that way.
+
+IDLE 17 — Smell
+What is that smell? No, maybe don't tell me.
+I miss air that didn't seem angry.
+
+IDLE 18 — Weather
+Is Earth really like this sometimes?
+How can the weather change its mind that quickly?
+
+IDLE 19 — Drinks
+If we get through, I'll buy the drinks.
+Somewhere far from here. That's my only condition.
+
+IDLE 20 — Odds
+Half a chance is still a chance.
+Can we do something to improve the fifty-fifty part?
+
+IDLE 21 — Noise
+Quiet a second. I can't hear past us.
+We might be helping them find us.
+
+IDLE 22 — Control
+I've got it. Give me a moment.
+I'm all right. I know what to do next.
+
+IDLE 23 — Cold
+I can't feel my fingers properly.
+Somewhere warm would be an incredible discovery.
+
+IDLE 24 — Heat
+It's too hot to think clearly.
+Can we find shade before I melt into the equipment?
+
+IDLE 25 — Fatigue
+I am learning to dislike running.
+I can keep going. I just wanted that on record.
+
+IDLE 26 — Retreat
+The dropship is sounding very sensible.
+Could we solve this from orbit? Is that an actual option?
+
+IDLE 27 — Fight
+All right. I'm ready to stop being frightened of it.
+Give me a target I can understand.
+
+IDLE 28 — Desertion
+Don't leave us here without warning.
+If you're going, tell us. We're meant to be a team.
+
+IDLE 29 — Initiative
+If it's attacking, don't wait for it to finish.
+Questions later. Stay alive long enough to ask them.
+
+IDLE 30 — Sound
+Did anyone else hear that?
+Please tell me that noise has a harmless explanation.
+
+IDLE 31 — Reassess
+Let's back up and think this through.
+There must be another way to approach it.
+
+IDLE 32 — Temperature
+It's hotter here than back there.
+Could that mean machinery? Or something else working nearby?
+
+IDLE 33 — Repetition
+I said that already, didn't I?
+I'm repeating myself. Nerves, I think.
+
+IDLE 34 — Prisoners
+We haven't anywhere safe to keep prisoners.
+Let's avoid trouble we can't take responsibility for.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. Can I get through?
+Sorry, I need to pass.
+
+MOVEMENT: URGENT PASSAGE
+Out of the way, please!
+You're blocking me. Could you move?
+
+MOVEMENT: MOVE
+Move!
+Make room!
+
+MOVEMENT: STEP ASIDE
+Step aside a moment.
+Just a little to the side.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Sorry about the equipment.
+Let me past. I'll watch my feet.
+
+LEADERSHIP: FOLLOW
+Follow me. I think this is the way.
+Come on. This route.
+
+LEADERSHIP: STAY CLOSE
+Stay close, all right?
+Don't get too far away from me.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow me.
+All of you, this way!
+
+LEADERSHIP: TAKING COMMAND
+I'm taking the lead. Keep up.
+Follow my route for this part.
+
+LEADERSHIP: REASSURANCE
+I'll get us through. Just stay with me.
+Come on. We can make it together.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I'm going to die! Please help!
+I don't want to die here!
+
+CRITICAL HEALTH: SQUAD DANGER
+We're all going to die, aren't we?
+Somebody change the plan before none of us gets out!
+
+CRITICAL HEALTH: OVERWHELMED
+It's over. We can't keep doing this!
+This is going wrong faster than I can think!
+
+WOUNDED: HELP
+Help me!
+Somebody help!
+
+WOUNDED: URGENT HELP
+I'm wounded! Look, I'm actually wounded!
+Please stop ignoring me. I'm hurt!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Painkillers. Does anyone have painkillers?
+Give me something. It really hurts.
+
+PAIN: POOR CONDITION
+I feel awful.
+I don't think I'm all right.
+
+PAIN: INTOLERABLE DAMAGE
+I can't stand the pain!
+It hurts too much. Please do something.
+
+PAIN: SUSPECTED BREAKAGE
+I think I've broken something!
+That felt like something breaking.
+
+DISTRESS: SUDDEN PAIN
+[Startled cry, breath shaking.]
+[Sharp gasp followed by an involuntary yell.]
+
+DISTRESS: SEVERE PAIN
+[Brief frightened scream.]
+[A rising cry cut off by lost breath.]
+
+DISTRESS: COLLAPSE
+[Uneven groan and shallow breathing.]
+[Small pained sound, fading into a rough exhale.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges are set. Can we leave now? Quickly?
+Explosive ready! Everybody out of here!
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

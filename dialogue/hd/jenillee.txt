@@ -1,0 +1,262 @@
+HIRED GUNS HD — JENILLEE
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Jenillee Freymon: 27-year-old human battlefield medic, origin unknown. The ending describes difficulty returning to ordinary medical employment because of her team associations.
+Profile: A037 origin unknown; Freymon, Jenillee; Female Human, 27 years; Battlefield medic
+
+HD PERFORMANCE INTERPRETATION
+Compassionate but unsentimental triage voice. Firm with reckless allies; fatigue without contempt for patients.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Female, 25–30. High quality. Persona: practical battlefield medic. Emotion: compassionate, focused, firm. Warm, clear mid-register timbre with steady breathing and reassuring conversational pacing. Delivers medical guidance calmly and commands with rhythmic firmness, avoiding sentimental or patronising intonation; clean, close, noise-free recording.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+Insurance is not a substitute for staying alive.
+I'd rather fill in no casualty forms today.
+
+IDLE 02 — Career
+I trained to mend people. This keeps creating more work.
+A quiet medical practice is looking very attractive.
+
+IDLE 03 — Rendezvous
+If separated, meet before the target and report injuries.
+Rendezvous first. Nobody bleeds alone in a side passage.
+
+IDLE 04 — Home
+Even a concrete street sounds restful now.
+I miss places where the floor isn't a hazard.
+
+IDLE 05 — Souvenir
+Take photographs after we get everyone through.
+Keep the camera handy. Keep the medical kit handier.
+
+IDLE 06 — Air
+Air seems clear. Tell me if breathing becomes difficult.
+No immediate toxin signs. Stay observant.
+
+IDLE 07 — Pace
+Long way ahead. Set a pace we can sustain.
+Do not spend all your strength before the fighting.
+
+IDLE 08 — Enemies
+Larger creatures can do more damage. Keep your distance.
+Don't let their size decide how calmly you aim.
+
+IDLE 09 — Caution
+Please stop volunteering for preventable injuries.
+A little caution saves a great deal of blood.
+
+IDLE 10 — Trigger
+I would rather use fewer bullets and fewer dressings.
+Weapon ready. Let's hope it remains unnecessary.
+
+IDLE 11 — Overtime
+I hope the extra hours include replacing my supplies.
+Someone owes us a proper rest after this.
+
+IDLE 12 — Squad
+Four of us is not much of a safety margin.
+Another medic would have made a sensible addition.
+
+IDLE 13 — Food
+Who has the food? Hunger makes poor decisions worse.
+A picnic would be lovely. A safe place to eat would do.
+
+IDLE 14 — Alert
+Stay alert. I cannot patch carelessness indefinitely.
+Watch your footing and each other.
+
+IDLE 15 — Unease
+This place makes me want the kit within reach.
+I don't like how little warning we may get here.
+
+IDLE 16 — Composure
+Slow breath in. Slow breath out. Stay focused.
+Keep calm enough to help the person beside you.
+
+IDLE 17 — Smell
+That smell may be more than unpleasant.
+Don't touch anything near the source until we know what it is.
+
+IDLE 18 — Weather
+Earth's weather must keep its medics busy.
+This climate is determined to become my problem.
+
+IDLE 19 — Drinks
+Get everyone home and I'll buy the drinks.
+After treatment and a meal, first round is mine.
+
+IDLE 20 — Odds
+Half a chance is still worth protecting.
+Our odds improve when we stop taking unnecessary risks.
+
+IDLE 21 — Noise
+Quiet, please. I need to hear if someone calls out.
+We can't listen for trouble over all this noise.
+
+IDLE 22 — Control
+I have this. Give me room to work.
+Stay with me. We can manage the next step.
+
+IDLE 23 — Cold
+Watch for numb fingers. Tell me before they stop working.
+Cold injuries count even when nobody shoots you.
+
+IDLE 24 — Heat
+Heat exhaustion is still exhaustion. Pace yourselves.
+Find shade when you can. Don't wait until you collapse.
+
+IDLE 25 — Fatigue
+I'm tired too. We need a defensible rest stop.
+Running on empty will cost us later.
+
+IDLE 26 — Retreat
+If orbit keeps everyone alive, I am listening.
+The dropship sounds better than treating another casualty here.
+
+IDLE 27 — Fight
+If we must fight, make it quick.
+Ready. Please make my other job easier.
+
+IDLE 28 — Desertion
+Don't run off and leave someone wounded behind.
+Call your retreat. We move the injured with us.
+
+IDLE 29 — Initiative
+Stop the attacker before there is another patient.
+Protect yourselves. I can't treat a whole squad at once.
+
+IDLE 30 — Sound
+Was that someone calling for help?
+Quiet. I need to hear that again.
+
+IDLE 31 — Reassess
+Back off. This is producing casualties, not progress.
+Find cover. We need a better plan and a condition check.
+
+IDLE 32 — Temperature
+The temperature here is unusually high.
+Watch for heat stress. Something is changing locally.
+
+IDLE 33 — Repetition
+Yes, I am saying it again. You are still doing it.
+Medical advice does not expire because it is inconvenient.
+
+IDLE 34 — Prisoners
+We cannot safely escort captives through this.
+Avoid unnecessary contact. We have no capacity to guard prisoners.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. I need to pass.
+Let me through, please.
+
+MOVEMENT: URGENT PASSAGE
+Clear the way. I need access.
+Out of my way. Someone may need me.
+
+MOVEMENT: MOVE
+Move, please.
+Make room now.
+
+MOVEMENT: STEP ASIDE
+Step aside. Give me space.
+A little room to get past.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Watch the kit.
+Let me pass without knocking the supplies.
+
+LEADERSHIP: FOLLOW
+Follow me. Stay together.
+This way. Keep an eye on each other.
+
+LEADERSHIP: STAY CLOSE
+Stay close enough that I can reach you.
+Keep near me, please.
+
+LEADERSHIP: WHOLE SQUAD
+Everybody, follow.
+All of you, come this way.
+
+LEADERSHIP: TAKING COMMAND
+I'm taking the lead. Move with me.
+Follow my route and don't rush past.
+
+LEADERSHIP: REASSURANCE
+I'll get you through. Keep breathing steadily.
+Stay with me. We can make it.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I'm dying. I need treatment now.
+This is critical. I cannot manage it alone.
+
+CRITICAL HEALTH: SQUAD DANGER
+We're all going to die without a change.
+We need cover before there is nobody left to help.
+
+CRITICAL HEALTH: OVERWHELMED
+We are losing control. Pull back.
+This is beyond what I can treat here.
+
+WOUNDED: HELP
+Help me!
+I need someone here!
+
+WOUNDED: URGENT HELP
+I'm wounded. The medic needs help!
+Look at me. I cannot treat this alone!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Give me an analgesic, please.
+Pain relief. I need to stay functional.
+
+PAIN: POOR CONDITION
+I feel very unwell.
+My condition is deteriorating.
+
+PAIN: INTOLERABLE DAMAGE
+I can't tolerate this pain.
+I need help before the pain overwhelms me.
+
+PAIN: SUSPECTED BREAKAGE
+I suspect a fracture.
+Something is broken. I need support.
+
+DISTRESS: SUDDEN PAIN
+[Sharp cry and a failed attempt to steady breathing.]
+[Startled gasp followed by a strained moan.]
+
+DISTRESS: SEVERE PAIN
+[Brief scream, breath faltering.]
+[A high pained cry breaking into a gasp.]
+
+DISTRESS: COLLAPSE
+[Low groan and shallow uneven breathing.]
+[Faint strained exhale, fading out.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges armed. Make sure everyone gets clear.
+Explosive ready. Nobody left behind. Move.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

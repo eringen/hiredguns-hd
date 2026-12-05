@@ -1,0 +1,262 @@
+HIRED GUNS HD — MIYRIEL
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Miyriel Torre: 100-year-old interfacing-series cyborg from New Europe. The ending stresses boredom with mercenary work and a hunger for new experiences.
+Profile: 00-0027 New Europe; Torre, Miyriel; Cyborg, 100 years; Interfacing IV series
+
+HD PERFORMANCE INTERPRETATION
+Restless, playful, technically perceptive. Boredom masks investment in the squad; never makes every line a computer pun.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral international English pronunciation. Female, 35–45 perceived vocal age. High quality. Persona: restless experienced cyborg. Emotion: playful, curious, unimpressed. Smooth androgynous-leaning mid-register timbre with faint synthetic resonance, agile phrasing, and amused pauses. Shifts from conversational boredom to crisp focus when danger becomes real, without robotic monotony or excessive effects; clean, noise-free recording.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+Does the policy cover dying of boredom? Asking early.
+Violent death at least sounds like a covered event.
+
+IDLE 02 — Career
+I expected mercenary work to have fewer dull stretches.
+A century alive, and I am still accepting dubious invitations.
+
+IDLE 03 — Rendezvous
+If we split, meet before the interesting part.
+Regroup at the target approach. Don't start without me.
+
+IDLE 04 — Home
+New Europe's concrete was dull in a different way.
+At least this scenery has found a new colour of miserable.
+
+IDLE 05 — Souvenir
+Take a picture. Perhaps it will look better later.
+We should record this. I may want to laugh at it someday.
+
+IDLE 06 — Air
+Breathable air. How reassuringly conventional.
+No toxins. The atmosphere has declined to surprise us.
+
+IDLE 07 — Pace
+Let's move. The next room might justify the journey.
+There is too much ground left for this pace.
+
+IDLE 08 — Enemies
+Larger than us? Good. I dislike squinting at danger.
+Big targets, small imaginations. Let's hope.
+
+IDLE 09 — Caution
+Try not to get killed before something interesting happens.
+Avoid pointless trouble. There may be better trouble ahead.
+
+IDLE 10 — Trigger
+I am developing an unhealthy interest in my trigger.
+This weapon deserves a more engaging assignment.
+
+IDLE 11 — Overtime
+If we are paid by the hour, this is almost tolerable.
+I expect compensation for both danger and tedium.
+
+IDLE 12 — Squad
+Four people is barely enough for a decent argument.
+We should have brought more company.
+
+IDLE 13 — Food
+Who brought the picnic? I would accept a distraction.
+Lunch would give this expedition some structure.
+
+IDLE 14 — Alert
+Pay attention. Interesting things rarely wait.
+Stay sharp. I refuse to miss the important bit.
+
+IDLE 15 — Unease
+This place makes boredom look attractive.
+I dislike being watched by a room.
+
+IDLE 16 — Composure
+Stay calm. Save the dramatic reaction for a real surprise.
+Steady now. We have not run out of options yet.
+
+IDLE 17 — Smell
+That smell has achieved something genuinely new.
+I wish I could selectively forget this atmosphere.
+
+IDLE 18 — Weather
+I heard Earth could change weather mid-complaint.
+This climate is trying rather hard to entertain us.
+
+IDLE 19 — Drinks
+Survive, and I will buy something worth tasting.
+First round is mine. Pick somewhere with a story.
+
+IDLE 20 — Odds
+Half a chance? Finally, a little suspense.
+Fifty fifty is not a plan, but it is a conversation starter.
+
+IDLE 21 — Noise
+Quiet. I would like to hear the interesting noises.
+You are drowning out everything that might matter.
+
+IDLE 22 — Control
+I have it. Let me enjoy being useful.
+Still functional. Still unimpressed.
+
+IDLE 23 — Cold
+Cold again. The universe needs more variety.
+This temperature is making stillness deeply unattractive.
+
+IDLE 24 — Heat
+Too hot. I would like another climate now.
+Something here has confused discomfort with excitement.
+
+IDLE 25 — Fatigue
+I wanted new experiences, not endless corridor mileage.
+Even I can become bored with running.
+
+IDLE 26 — Retreat
+Let's nuke it from orbit. That would change the view.
+The dropship has the virtue of being somewhere else.
+
+IDLE 27 — Fight
+At last. A proper interruption.
+Good. I was beginning to resent the silence.
+
+IDLE 28 — Desertion
+Don't leave before the ending. That is poor company.
+If you run, tell us where the next scene is.
+
+IDLE 29 — Initiative
+Shoot first when it is trying to kill you.
+We can ask interesting questions after the immediate danger.
+
+IDLE 30 — Sound
+Oh? What made that noise?
+Quiet a moment. That might be worth hearing.
+
+IDLE 31 — Reassess
+Back up. This version of the plan is getting predictable.
+Let's try an angle they have not already enjoyed.
+
+IDLE 32 — Temperature
+Heat above the local norm. That might mean something.
+An irregularity. At last, useful information.
+
+IDLE 33 — Repetition
+Did I say that already? We need fresher conversation.
+I am repeating myself. This place is winning.
+
+IDLE 34 — Prisoners
+No prisoners; we cannot keep them safely.
+Our exit plan has no room for an escort detail.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. I'd like a change of position.
+Let me past. The view is getting old.
+
+MOVEMENT: URGENT PASSAGE
+Out of my way, please.
+You are becoming a remarkably dull obstacle.
+
+MOVEMENT: MOVE
+Move.
+Shift a little.
+
+MOVEMENT: STEP ASIDE
+Step aside. I want to see ahead.
+Make room for a new perspective.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Try to look surprised.
+Let me past before I grow roots.
+
+LEADERSHIP: FOLLOW
+Follow me. This way looks promising.
+Come along. Let's see what is next.
+
+LEADERSHIP: STAY CLOSE
+Stay close. Don't miss the interesting part.
+Keep up with me.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, this way.
+All of you. We are changing the scenery.
+
+LEADERSHIP: TAKING COMMAND
+My lead now. Let's move.
+Follow me before I reconsider the route.
+
+LEADERSHIP: REASSURANCE
+I'll get us through. Stay curious, not careless.
+Stay with me. There's more to see yet.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I am not finished with this century.
+I could use help before this becomes my last experience.
+
+CRITICAL HEALTH: SQUAD DANGER
+We are all about to run out of future.
+This is becoming far too final for everyone.
+
+CRITICAL HEALTH: OVERWHELMED
+Well, this has gone spectacularly wrong.
+We need an exit before the story stops here.
+
+WOUNDED: HELP
+Help me!
+A little assistance, urgently!
+
+WOUNDED: URGENT HELP
+I'm wounded. This is not amusing!
+Somebody attend to me before this gets worse!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Something for the pain. Surprise me with effectiveness.
+An analgesic would improve this experience.
+
+PAIN: POOR CONDITION
+I feel thoroughly unpleasant.
+This is a sensation I could do without.
+
+PAIN: INTOLERABLE DAMAGE
+Enough. I cannot stand this pain.
+Pain has ceased being informative.
+
+PAIN: SUSPECTED BREAKAGE
+I think something important has broken.
+That movement no longer works as advertised.
+
+DISTRESS: SUDDEN PAIN
+[Human cry with a faint synthetic edge.]
+[Abrupt gasp, electronic resonance catching.]
+
+DISTRESS: SEVERE PAIN
+[Sharp scream fractured by uneven breath.]
+[Short rising cry, then a vocal dropout.]
+
+DISTRESS: COLLAPSE
+[Low pained groan with fading resonance.]
+[Broken breath followed by a weak metallic undertone.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges ready. Let's watch the result from elsewhere.
+Explosive armed. Time for a rapid change of scenery.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

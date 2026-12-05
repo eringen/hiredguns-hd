@@ -1,0 +1,262 @@
+HIRED GUNS HD — CLAVIUS
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+A 176-year-old humanoid pilot of unknown origin. The ending describes extensive knowledge of the system and a gift for storytelling.
+Profile: 003E origin unknown; Clavius; Humanoid, 176 years; Pilot
+
+HD PERFORMANCE INTERPRETATION
+Unhurried veteran; navigational language, understated anecdotes, protective humour. Never omniscient.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Male, 55–65 perceived vocal age. High quality. Persona: seasoned pilot storyteller. Emotion: composed, wry, reassuring. Warm medium-low timbre with a dry grain and measured, unhurried pacing. Delivers anecdotes conversationally and commands with economical cockpit authority, using a clean, close, noise-free signal.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+I wonder whether the policy covers this destination.
+If we die here, someone will dispute the landing fee.
+
+IDLE 02 — Career
+I was a pilot before this became a walking expedition.
+There are easier ways to earn passage through the system.
+
+IDLE 03 — Rendezvous
+If we separate, meet short of the target.
+Same destination, separate approaches. Keep your bearings.
+
+IDLE 04 — Home
+New Europe had less mud in the corridors.
+Concrete has its charms. I remember them now.
+
+IDLE 05 — Souvenir
+A photograph would spare me describing this later.
+Nobody will believe the scenery without evidence.
+
+IDLE 06 — Air
+The air is breathable. A hospitable detail.
+No airborne poison. We may complain without consequence.
+
+IDLE 07 — Pace
+Long route ahead. Best spend our daylight wisely.
+Keep moving. The distance will not shorten itself.
+
+IDLE 08 — Enemies
+Expect the local wildlife to outweigh us.
+Large creatures still have inconveniently small vital organs.
+
+IDLE 09 — Caution
+Let's avoid becoming somebody else's cautionary tale.
+A little care now saves a long explanation later.
+
+IDLE 10 — Trigger
+My trigger finger is losing patience with the scenery.
+I would prefer a quiet passage. My gun disagrees.
+
+IDLE 11 — Overtime
+This has become a rather expensive detour.
+I trust somebody is recording our overtime.
+
+IDLE 12 — Squad
+Four passengers seemed sufficient at departure.
+Next expedition, I suggest a larger manifest.
+
+IDLE 13 — Food
+Did anyone pack provisions fit for an actual meal?
+I have survived worse catering. Rarely willingly.
+
+IDLE 14 — Alert
+Eyes ahead. There is more route than refuge.
+Stay attentive. Trouble seldom announces its arrival.
+
+IDLE 15 — Unease
+I dislike places that make silence feel deliberate.
+Something about this site belongs in a warning story.
+
+IDLE 16 — Composure
+Steady hands. We have travelled worse approaches.
+Keep calm enough to notice what matters.
+
+IDLE 17 — Smell
+That smell would ground an otherwise serviceable vessel.
+A memorable atmosphere, in the least pleasant sense.
+
+IDLE 18 — Weather
+I knew a port where the weather changed between footsteps.
+This climate seems unable to settle on a complaint.
+
+IDLE 19 — Drinks
+Survive this, and the first round is mine.
+I know a place with chairs. We shall celebrate there.
+
+IDLE 20 — Odds
+Even odds, provided nobody becomes inventive.
+Our chances improve considerably if we remain together.
+
+IDLE 21 — Noise
+A softer footfall would improve our prospects.
+Let us leave the percussion to somebody else.
+
+IDLE 22 — Control
+I still know where we are going.
+We are off schedule, not beyond recovery.
+
+IDLE 23 — Cold
+Cold like this finds every seam in a flight suit.
+I would welcome a warm engine room about now.
+
+IDLE 24 — Heat
+This heat belongs outside the pressure hull.
+Even the shadows appear overheated.
+
+IDLE 25 — Fatigue
+My profession usually supplies a seat.
+A cockpit would improve this journey immensely.
+
+IDLE 26 — Retreat
+An orbital solution has a certain elegance.
+The dropship offers distance. I am beginning to value distance.
+
+IDLE 27 — Fight
+Very well. Let us settle the obstruction.
+I have waited through longer approaches to worse fights.
+
+IDLE 28 — Desertion
+If you must retreat, do it where we can follow.
+Nobody disappears from the manifest without telling me.
+
+IDLE 29 — Initiative
+When they attack, answer before they finish the thought.
+Survival rarely rewards a leisurely first shot.
+
+IDLE 30 — Sound
+Hold. That noise was not ours.
+Listen again. There is a story in that sound.
+
+IDLE 31 — Reassess
+Back a little. A better approach may present itself.
+We need another heading, not another casualty.
+
+IDLE 32 — Temperature
+The temperature is wrong for this part of the site.
+Something nearby is putting heat where it does not belong.
+
+IDLE 33 — Repetition
+Have I told this one already? Occupational hazard.
+At my age, one occasionally revisits a sentence.
+
+IDLE 34 — Prisoners
+We lack the means to escort prisoners.
+Avoid unnecessary fights. We cannot manage captives.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. A little passage, please.
+Pardon me. I need that route.
+
+MOVEMENT: URGENT PASSAGE
+Clear the approach, if you would.
+You are obstructing my rather modest progress.
+
+MOVEMENT: MOVE
+Move, please.
+Make a little room.
+
+MOVEMENT: STEP ASIDE
+Step aside. I shall pass on this side.
+A pace to the side will do.
+
+MOVEMENT: PASSING THROUGH
+Coming through. Mind the equipment.
+Allow an old traveller his passage.
+
+LEADERSHIP: FOLLOW
+Follow me. I have a heading.
+This way. Keep me in sight.
+
+LEADERSHIP: STAY CLOSE
+Stay close. The route is less forgiving than it looks.
+Close formation, please.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, on me.
+All aboard, metaphorically. Follow.
+
+LEADERSHIP: TAKING COMMAND
+I have the lead. Let's move.
+My route for now. Keep pace.
+
+LEADERSHIP: REASSURANCE
+I'll see you through this stretch.
+Stay with me. We shall find the exit.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I may not survive this landing.
+I am in rather serious trouble.
+
+CRITICAL HEALTH: SQUAD DANGER
+We are heading for a very final destination.
+At this rate, none of us gets home.
+
+CRITICAL HEALTH: OVERWHELMED
+This is going badly. Very badly.
+I believe we have exhausted the comfortable options.
+
+WOUNDED: HELP
+I need assistance here.
+A hand, before this becomes permanent.
+
+WOUNDED: URGENT HELP
+I am wounded. Please notice promptly.
+Your pilot requires urgent attention.
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Something for the pain, if you have it.
+An analgesic would be most welcome.
+
+PAIN: POOR CONDITION
+I feel distinctly unserviceable.
+I have travelled in better condition.
+
+PAIN: INTOLERABLE DAMAGE
+The pain is becoming difficult to negotiate.
+I cannot keep this up much longer.
+
+PAIN: SUSPECTED BREAKAGE
+Something inside has ceased cooperating.
+I fear I have damaged more than my dignity.
+
+DISTRESS: SUDDEN PAIN
+[Sharp breath, low cry, broken exhale.]
+[Startled gasp followed by a fading groan.]
+
+DISTRESS: SEVERE PAIN
+[Brief involuntary cry; breath fails.]
+[Strained shout, collapsing into silence.]
+
+DISTRESS: COLLAPSE
+[Deep pained groan; uneven final breath.]
+[Choked exhale, then a faint shuddering breath.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges set. Time to make our departure.
+The explosive is ready. Everyone to the exit.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/

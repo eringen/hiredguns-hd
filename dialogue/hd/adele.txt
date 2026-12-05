@@ -1,0 +1,262 @@
+HIRED GUNS HD — ADELE
+CHARACTER DIALOGUE AND VOICE BRIEF
+
+114 recording entries: 68 idle + 10 movement + 10 leadership + 18 injury/pain + 6 nonverbal distress + 2 objective.
+Two alternatives for each of the 57 unique general chatter situations. Select one alternative per event; do not play both consecutively.
+
+SOURCE-BASED CHARACTER NOTES
+Adele Reannon: 31-year-old human security-systems expert from Cassandra. The ending depicts a commercially pragmatic expert willing to secure or defeat systems.
+Profile: 07-0453 Cassandra; Reannon, Adele; Female Human, 31 years; Security systems expert
+
+HD PERFORMANCE INTERPRETATION
+Practical technician, transactional humour, notices access routes and bad design. Technical vocabulary stays comprehensible.
+These mannerisms and all dialogue below are newly written HD interpretations. Ending material informs characterization, not knowledge of future events. No undisclosed personal mission or future revelation is invented as established fact.
+
+VOICE GENERATION PROMPT
+Native English, neutral British English. Female, 30–35. High quality. Persona: pragmatic security specialist. Emotion: curious, confident, amused. Clear mid-register timbre with a lightly bright grain and brisk conversational pacing. Uses diagnostic emphasis and dry humour about bad engineering, becoming firm and direct during emergencies; clean, close, noise-free signal.
+
+DELIVERY NOTES
+Idle: conversational; vary emphasis without turning every line into a catchphrase.
+Movement: brief, directed to a nearby teammate; urgency depends on the situation.
+Leadership: clear and decisive; reassurance must sound earned.
+Injury: increasing physical strain; intelligibility matters until severe distress.
+Distress: perform the bracketed direction as a nonverbal sound; never read it aloud.
+Objective: urgency and forward momentum; this cue must clearly announce that charges are armed.
+Mechanical voices: use failing vocal resonance rather than human gasps where the script specifies it. Do not add unexplained diagnostic beeps.
+
+RECORDING SCRIPT
+
+IDLE 01 — Insurance
+I want to see the damage clause before touching anything.
+If this is insured, the assessor is going to cry.
+
+IDLE 02 — Career
+I could be billing somebody for a much cleaner break-in.
+Security consulting sounded less muddy in the advertisement.
+
+IDLE 03 — Rendezvous
+If we split, meet before the target access point.
+Same rendezvous. No clever shortcuts without telling us.
+
+IDLE 04 — Home
+New Europe understood the usefulness of a paved walkway.
+I miss concrete. You can usually tell what is underneath it.
+
+IDLE 05 — Souvenir
+Take photographs of the installations. They might be worth something.
+Holiday snaps for you, a useful reference library for me.
+
+IDLE 06 — Air
+Air is clean. Somebody maintained one system correctly.
+Nothing toxic. Mark that down as a pleasant surprise.
+
+IDLE 07 — Pace
+Plenty of site left. Let's keep the job moving.
+We are paid to finish, not inhabit the place.
+
+IDLE 08 — Enemies
+Bigger creatures mean bigger design compromises.
+Everything has a weak point. Some advertise it.
+
+IDLE 09 — Caution
+Don't turn a minor problem into a full system failure.
+A little caution is cheaper than repairs.
+
+IDLE 10 — Trigger
+My weapon is ready. My patience needs servicing.
+I would prefer a lock to a firefight, but I can do either.
+
+IDLE 11 — Overtime
+That is another hour on the invoice.
+I hope somebody budgeted for complications.
+
+IDLE 12 — Squad
+Four people for this site? Who estimated the labour?
+We need more hands or fewer problems.
+
+IDLE 13 — Food
+Who specified the catering? I have a complaint.
+Tell me the supplies include something better than emergency rations.
+
+IDLE 14 — Alert
+Watch the corners and anything that looks recently repaired.
+Stay sharp. Bad security still catches careless people.
+
+IDLE 15 — Unease
+This place feels like a fault nobody documented.
+Something here was designed to make us uncomfortable.
+
+IDLE 16 — Composure
+Slow your breathing. Fast mistakes still take ages to fix.
+Keep cool. We can complain after the repair.
+
+IDLE 17 — Smell
+That smell is not a reassuring maintenance indicator.
+I am not adding sanitation to my contract.
+
+IDLE 18 — Weather
+The weather needs a competent systems engineer.
+Earth has places like this? Remind me not to take those jobs.
+
+IDLE 19 — Drinks
+Get us out and I will buy the first round.
+One drink each. I have not seen the final expenses yet.
+
+IDLE 20 — Odds
+Fifty fifty, before we account for workmanship.
+I would like better odds and a less optimistic estimate.
+
+IDLE 21 — Noise
+Quiet. We are not testing the alarm coverage.
+Do you want every sensor in the building to agree on our location?
+
+IDLE 22 — Control
+I have the problem in hand.
+Don't help by touching something I haven't checked.
+
+IDLE 23 — Cold
+My fingers are freezing. Fine work will take longer.
+Cold like this makes every small job unpleasant.
+
+IDLE 24 — Heat
+Too hot. That is bad for people and equipment.
+I can practically hear the maintenance costs climbing.
+
+IDLE 25 — Fatigue
+I charge extra for being my own transport.
+All this walking was not in the technical specification.
+
+IDLE 26 — Retreat
+An orbital strike would simplify the access problem.
+Back to the ship. There are cheaper ways to demolish a site.
+
+IDLE 27 — Fight
+Fine. We will use the loud tools.
+If it cannot be bypassed, perhaps it can be persuaded.
+
+IDLE 28 — Desertion
+Don't vanish while I am depending on your cover.
+If you withdraw, warn the person doing the dangerous part.
+
+IDLE 29 — Initiative
+Stop the threat first. Diagnose it afterwards.
+We can inspect their equipment when it stops shooting.
+
+IDLE 30 — Sound
+Was that a mechanism, or something with teeth?
+Hold on. That sound did not belong in the background.
+
+IDLE 31 — Reassess
+Back off. Let's troubleshoot before we break more things.
+Different approach. The current one is getting expensive.
+
+IDLE 32 — Temperature
+That heat is outside the expected operating range.
+Something is dumping heat into this area.
+
+IDLE 33 — Repetition
+I already explained it. Would a diagram help?
+Same fault, same advice. Try following it this time.
+
+IDLE 34 — Prisoners
+We have no spare capacity for prisoners.
+I solve access problems, not detention arrangements.
+
+MOVEMENT: POLITE PASSAGE
+Excuse me. I need access.
+Let me through a moment.
+
+MOVEMENT: URGENT PASSAGE
+You're blocking the job. Move.
+Out of the way, please. This isn't helping.
+
+MOVEMENT: MOVE
+Move.
+Clear that space.
+
+MOVEMENT: STEP ASIDE
+Step aside. I need room.
+A little to the side. Thank you.
+
+MOVEMENT: PASSING THROUGH
+Coming through with the equipment.
+Let me past without adding another problem.
+
+LEADERSHIP: FOLLOW
+Follow me. I've got a route.
+This way. Mind what you touch.
+
+LEADERSHIP: STAY CLOSE
+Stay close. Don't wander into another problem.
+Keep near me until we're through.
+
+LEADERSHIP: WHOLE SQUAD
+Everyone, follow this route.
+All of you, this way.
+
+LEADERSHIP: TAKING COMMAND
+I'm leading this bit. Move.
+Follow my instructions and keep moving.
+
+LEADERSHIP: REASSURANCE
+I'll get us through the obstruction.
+Stay with me. We can work our way out.
+
+CRITICAL HEALTH: PERSONAL DANGER
+I'm dying here. Fix that, somebody.
+This is serious. I need help immediately.
+
+CRITICAL HEALTH: SQUAD DANGER
+We're all going to die if we leave this unresolved.
+This failure is about to take the whole team with it.
+
+CRITICAL HEALTH: OVERWHELMED
+Everything is coming apart.
+We've gone past a minor complication.
+
+WOUNDED: HELP
+Help me!
+I need assistance here!
+
+WOUNDED: URGENT HELP
+I'm wounded. Pay attention!
+This is not something I can repair myself!
+
+WOUNDED: PAIN RELIEF / REPAIRS
+Painkillers, please. Quickly.
+An analgesic would be extremely useful.
+
+PAIN: POOR CONDITION
+I feel terrible.
+I'm not functioning particularly well.
+
+PAIN: INTOLERABLE DAMAGE
+I can't work through this pain.
+This hurts too much to ignore.
+
+PAIN: SUSPECTED BREAKAGE
+I think I've broken something.
+Something has failed, and this time it's me.
+
+DISTRESS: SUDDEN PAIN
+[Sharp startled cry, breath catching.]
+[Pain cuts through a held breath.]
+
+DISTRESS: SEVERE PAIN
+[Brief unrestrained scream.]
+[Harsh shout followed by a broken gasp.]
+
+DISTRESS: COLLAPSE
+[Low groan with trembling breath.]
+[Fading strained exhale, then silence.]
+
+OBJECTIVE: EXPLOSIVE ARMED
+Charges wired and ready. Time to leave.
+Explosive set. No more inspections. Move.
+
+IMPLEMENTATION NOTES
+Writing/recording draft only; these files do not replace runtime chatter yet. Keep existing movement, health and objective triggers. Replace human pain-relief requests with repair requests for mechs, as written. Mission-specific introductions and scripted level conversations are outside this general-chatter set.
+
+RESEARCH SOURCES
+Sources/Data/Characters.s; Text/EngText.txt, END SEQUENCE; Data/GameFast.dat/Messages.dat (decoded in build/preview/chatter.json).
+Local original source root: external/original/HiredGunsCD32_DevFiles/
