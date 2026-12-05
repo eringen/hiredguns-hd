@@ -81,7 +81,9 @@ for style in {m["style"] for m in catalog}:
     src = root / "Graphics" / f"Style{style+1}"
     dest = out / "styles" / str(style)
     dest.mkdir(parents=True, exist_ok=True)
-    layout=(src/'Ass'/f'Style{style+1}.s').read_text().split('mon1front\tds.b')[0]
+    # The original archive spells the fifth layout filename in lowercase.
+    layout_name = 'style5.s' if src.name == 'Style5' else f'{src.name}.s'
+    layout=(src/'Ass'/layout_name).read_text().split('mon1front\tds.b')[0]
     slots=re.findall(r'^\s*dc\.l\s+(\w+)(?:-start)?',layout,re.M|re.I)
     bank_data=(root/f'Test/HiredGunsCD32/Styles/Style{style:02d}.gfx').read_bytes()
     offsets=struct.unpack_from(f'>{len(slots)}I',bank_data)

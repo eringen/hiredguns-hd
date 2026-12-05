@@ -1,4 +1,4 @@
-PYTHON ?= python3
+PYTHON ?= $(or $(wildcard build/preview-venv/bin/python),python3)
 ARCHIVE := external/downloads/HiredGunsCD32_DevFiles.tar.xz
 SOURCE_URL := https://archive.org/download/hired-guns-cd-32-dev-files/HiredGunsCD32_DevFiles.tar.xz
 
