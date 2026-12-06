@@ -7,7 +7,7 @@ its separate repository.
 ## Same mechanics, HD presentation
 
 All core gameplay mechanics stay faithful to the original game and run on the
-same authoritative simulation core (`src/`):
+same authoritative simulation core in `web/`:
 
 - Four-character split viewports, tile-based movement, and team-follow routing
 - All 47 development and CD32 maps with original puzzles, switches, lifts, doors, pushable blocks, and tides
@@ -24,52 +24,45 @@ presentation-only and never alter authoritative simulation positions or rules.
 - **3D character models (`web/isometric-textures/models/`)**: Animated GLB squad models (currently Cheule and CIM, with idle, movement, and death animations), plus an isometric scene viewer (`isometric.html`) with built-in texture and environment editors (`web/texture-editor.mjs`, `web/environment-editor.mjs`).
 - **WebGL combat & damage effects**: Resolution-independent shader overlays for claw strikes, poison splatter, and drowning bubbles (`web/hd-damage.mjs`), GPU flame projectiles with trails and dynamic point lights, and grenade/stun detonation shaders (`web/hd-explosions.mjs`).
 - **Optional Tactical Monster AI**: Toggleable in the pause and multiplayer menus (`Monster AI: Classic / Tactical`). Classic behavior is the default; Tactical mode lets monsters route around fire and react to visible gunfire and empty-weapon clicks without reading hidden inventory state.
-- **HD audio replacements (`web/audio/`)**: Higher-quality stereo WAV/MP3 replacements for select weapons and ambience (Naomi Launcher, Mounted Mini-Gun, Depot Ambience, Underwater Ambience) alongside the original extracted Amiga sound effects and rendered tracker music.
+- **HD audio replacements (`web/art/audio/`)**: Higher-quality stereo WAV/MP3 replacements for select weapons and ambience (Naomi Launcher, Mounted Mini-Gun, Depot Ambience, Underwater Ambience) alongside the original extracted Amiga sound effects and rendered tracker music.
 
-## Setup and build
+## Run the game
 
-Requires Python 3.9 or later, Pillow (`python3 -m pip install Pillow`), Node.js,
-`make`, `curl`, a C compiler, CMake, and FFmpeg with MP3 encoding (used to
-render the archived tracker music; the first build downloads libxmp 4.6.2 and
-verifies its checksum).
-
-1. Install Node dependencies (`three` and `ws`):
+Serve the checked-in `web/` directory with any static HTTP server, or run this
+command from the repository root with Python 3:
 
 ```sh
-npm ci
+python3 tools/serve.py
 ```
 
-2. Fetch and verify the archived Amiga CD32 reference files (once):
+Open `http://localhost:8000/` to play or `http://localhost:8000/isometric.html`
+for the editor. Single-player includes Three.js and all game assets.
+`make preview` starts the same server.
 
-```sh
-make source
-```
+### Editing mission maps
 
-Or import an existing archive:
+Each file in `web/maps/` holds one mission. Its numeric filename supplies the ID in
+the checked-in `web/levels.json` mission catalog. For Abandoned Depot, edit `web/maps/7.json`
+or open `/isometric.html?map=7&editor=1` in the preview.
 
-```sh
-python3 tools/import_source.py /path/to/HiredGunsCD32_DevFiles.tar.xz
-```
+The three cell planes (`terrain`, `automap`, and `contents`) use unsigned
+32-bit words indexed by `(floor * depth + y) * width + x`. Each printed row
+covers one map row. Button targets for terrain and hatch actions use cell
+indices. Lift and door actions use indices into their respective arrays.
 
-3. Build and serve the game:
-
-```sh
-make preview
-```
-
-This builds into `build/preview/` and serves single-player at
-`http://localhost:8000/` (and the isometric viewer at
-`http://localhost:8000/isometric.html`). For an existing build, run:
-
-```sh
-python3 tools/serve.py --bind 0.0.0.0 --port 8000
-```
+`presentation.textures` assigns materials by surface. The isometric editor's
+**Export map JSON** includes the whole mission and stores its edited surface
+mapping, painted lights, bloom, and sky in `presentation.project`. Save the
+export over the corresponding file in `web/maps/` and reload the game.
+Update `web/levels.json` for mission menu changes. Briefing panels and
+classic sky images are editable PNGs in `web/art/`. **Save in browser** keeps a local editing draft.
 
 ### Multiplayer
 
-Build assets with `make preview-build`, then run:
+Install the Node.js server dependency and start the multiplayer server:
 
 ```sh
+npm ci
 PUBLIC_ORIGIN=https://your-host.example npm run multiplayer
 ```
 
@@ -112,17 +105,10 @@ cancel). Use the on-screen thumb pads for simultaneous movement and strafing,
 **Fire** for bursts, **Pull / reload**, **Throw power**, and **Store** for
 inventory management.
 
-## Optional Amiga CD32 reference build
+## Project layout
 
-Run `make reference-build` to download Scripted Amiga Emulator and install
-`amitools` in a local virtual environment, then open
-`http://127.0.0.1:8000/original.html` and select your 512 KiB `kick40060.CD32`
-ROM to compare directly against the archived CD32 beta.
-
-## Reference files and layout
-
-- `src/` — authoritative portable game logic (level loader, combat, machinery, inventory, psionics, audio, networking).
-- `web/` — Three.js HD renderer, shaders, motion interpolation, 3D models, audio replacements, HUD, menus, and isometric/editor tools.
-- `tools/` — asset builders, test scripts, local server, and multiplayer server.
-- `docs/` — [source audit](docs/source-audit.md) and [porting plan](docs/porting-plan.md).
-- `external/original/HiredGunsCD32_DevFiles/` — verified reference files (Git-ignored). Source: [Internet Archive development files](https://archive.org/details/hired-guns-cd-32-dev-files).
+- `web/` contains the playable game, shared simulation modules, mission catalog, and editors.
+- `web/maps/` contains the 47 editable mission documents.
+- `web/art/`, `web/styles/`, and `web/isometric-textures/` contain game assets.
+- `tools/` contains launchers, the multiplayer server, and verification scripts.
+- `docs/` contains the historical source audit and porting plan.

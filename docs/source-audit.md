@@ -3,6 +3,8 @@
 Inspected on 2026-11-21. Counts describe top-level archive members, without
 unpacking the nested `.lha` archives.
 
+This is a historical record of the import. Archive paths and build commands below refer to the earlier pipeline.
+
 ## Provenance
 
 - Item: <https://archive.org/details/hired-guns-cd-32-dev-files>
@@ -18,7 +20,7 @@ unpacking the nested `.lha` archives.
 The uploader describes the CD32 build as incomplete and potentially non-working.
 This is not evidence of a verified runnable release. The item has a Public Domain
 Mark in its metadata, while source files retain original copyright notices; this
-audit makes no determination about redistribution rights. No game files are tracked.
+audit makes no determination about redistribution rights. The standalone HD edition now tracks its runtime assets.
 
 ## Engine evidence
 
