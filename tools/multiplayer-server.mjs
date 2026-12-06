@@ -1,6 +1,6 @@
-import {roomSections} from '../src/room-wire.mjs';
-import {advanceEffects,activeEffects} from '../src/effects.mjs';
-import {agePowers} from '../src/psionics.mjs';
+import {roomSections} from '../web/room-wire.mjs';
+import {advanceEffects,activeEffects} from '../web/effects.mjs';
+import {agePowers} from '../web/psionics.mjs';
 import http from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -8,28 +8,28 @@ import { readFile, stat } from 'node:fs/promises';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
-import { readLevel } from '../src/level.mjs';
+import { readLevel } from '../web/level.mjs';
 
-import { combat } from '../src/combat.mjs';
-import {chatter} from '../src/chatter.mjs';
-import {scrollMap} from '../src/dts.mjs';
-import {fieldAction,followLeader} from '../src/controls.mjs';
-import {machinery} from '../src/machinery.mjs';
-import { inventorySession } from '../src/inventory.mjs';
+import { combat } from '../web/combat.mjs';
+import {chatter} from '../web/chatter.mjs';
+import {scrollMap} from '../web/dts.mjs';
+import {fieldAction,followLeader} from '../web/controls.mjs';
+import {machinery} from '../web/machinery.mjs';
+import { inventorySession } from '../web/inventory.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '../build/preview');
+const root = join(dirname(fileURLToPath(import.meta.url)), '../web');
 const catalog=JSON.parse(await readFile(join(root,'levels.json'),'utf8'));
 const originId=catalog.find(m=>m.locationType===2).id;
-const maps=new Map(await Promise.all(catalog.filter(m=>['Campaign','Training'].includes(m.group)).map(async m=>[m.id,await readFile(join(root,'maps',m.id+'.map'))])));
+const maps=new Map(await Promise.all(catalog.filter(m=>['Campaign','Training'].includes(m.group)).map(async m=>[m.id,JSON.parse(await readFile(join(root,'maps',m.id+'.json'),'utf8'))])));
 const equipment = JSON.parse(await readFile(join(root, 'equipment.json'), 'utf8'));
 const chatterData=JSON.parse(await readFile(join(root,'chatter.json'),'utf8'));
-const radioFont=await readFile(join(root,'hud-font.bin'));
+const {fontWidths}=JSON.parse(await readFile(join(root,'art/hud.json'),'utf8'));
 const rooms = new Map();
 const publicOrigin = process.env.PUBLIC_ORIGIN && new URL(process.env.PUBLIC_ORIGIN).origin;
 
 const moves = new Map([['Forward',0],['Back',2],['Strafe left',3],['Strafe right',1]]);
-const types = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg'};
-const assets = /^\/(?:[\w-]+\.(?:mjs|json|bin|pcm|8svx|mp3)|(?:index|isometric)\.html|(?:art|maps|styles|atmos|vendor|isometric-textures)\/(?:[\w-]+\/)*[\w.-]+)$/;
+const types = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.wav':'audio/wav','.glb':'model/gltf-binary'};
+const assets = /^\/(?:[\w-]+\.(?:mjs|json|mp3)|(?:index|isometric)\.html|(?:art|maps|styles|vendor|isometric-textures)\/(?:[\w-]+\/)*[\w.-]+)$/;
 
 const server = http.createServer(async (req,res) => {
   try {
@@ -268,7 +268,7 @@ setInterval(()=>{
     if(!room.line || tick>=room.line.end){
       const text=room.radio.take();
       if(text){
-        room.line={text,start:tick,end:tick+322+[...text].reduce((w,c)=>w+(radioFont[20+c.charCodeAt(0)-32]||0),0)};
+        room.line={text,start:tick,end:tick+322+[...text].reduce((w,c)=>w+(fontWidths[c.charCodeAt(0)-32]||0),0)};
         changed=true;
       }else room.line=null;
     }
