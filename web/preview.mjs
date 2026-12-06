@@ -321,10 +321,11 @@ async function start() {
   resume.hidden = false;
   menu.onclick = openMenu;
   const prefix = 'styles/' + entry.style + '/';
-  const [map,palette,manifest] = await Promise.all([
-    'maps/' + entry.id + '.map', 'view-palette.bin', prefix+'terrain.json'
+  const [map,paletteBytes,manifest] = await Promise.all([
+    'maps/' + entry.id + '.json', 'art/file-colors.json', prefix+'terrain.json'
   ].map(load));
-  const level=readLevel(map);
+  const palette=Uint8Array.from(JSON.parse(new TextDecoder().decode(paletteBytes)));
+  const level=readLevel(JSON.parse(new TextDecoder().decode(map)));
   level.artId=entry.id;
   const skies=await missionSky(load,level);
   const wetColors=new Map(),litColors=new Map();
@@ -378,7 +379,7 @@ async function start() {
   }
   const [walls,floors]=await Promise.all(['Stone','Grass'].map(name=>loadSpriteSheet(prefix+name)));
   const terrain = {};
-  await Promise.all(Object.keys(JSON.parse(new TextDecoder().decode(manifest))).map(async name=>{
+  await Promise.all(JSON.parse(new TextDecoder().decode(manifest)).map(async name=>{
     terrain[name]=await loadSpriteSheet(prefix+'terrain-'+name);
   }));
   const nearSign=terrain.text[41];
@@ -403,7 +404,7 @@ async function start() {
     hudGraphics(load,palette,equipment,level,prefix)
   ]);
   const effects=['','NewGun1','NewGun2','GunEmpty','GunReload','EggHatch','','Explosion','LaserCrack','Arc','Cast','NaomiLauncher','MountedMinigun'];
-  const atmosName=level.number===7?'DepotAmbience':'Atmos'+String(entry.atmos).padStart(2,'0');
+  const atmosName=level.presentation.ambience??'Atmos'+String(entry.atmos).padStart(2,'0');
   const samples=await loadAudio([...new Set(['Footstep','Bump','GunReload',...effects,...extraSamples,'DoorOpening','DoorClosed','Button','BlockSlide','Teleport',atmosName,'UnderwaterAmbience'].filter(Boolean))]);
   samples.step=samples.Footstep;samples.bump=samples.Bump;samples.reload=samples.GunReload;
   const sound=movementAudio(samples);
@@ -747,8 +748,8 @@ async function start() {
     }
     if(!players.some(p=>p.fitness && p.exited)) return;
     const allOut=players.every(p=>p.exited || !p.fitness);
-    if((campaignMode || map[8]===1) && !allOut) return;
-    outcome=!campaignMode && map[8]===1 && players.some(p=>!p.fitness)?'Mission failed':'Mission complete';
+    if((campaignMode || level.recommendedPlayers===1) && !allOut) return;
+    outcome=!campaignMode && level.recommendedPlayers===1 && players.some(p=>!p.fitness)?'Mission failed':'Mission complete';
     if(campaignMode){
       if(inventory.armed===4) campaign.finished=true;
       campaign.current=entry.id;campaign.squad=squad;

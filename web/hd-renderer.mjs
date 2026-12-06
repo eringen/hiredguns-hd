@@ -47,13 +47,12 @@ export async function createHDRenderer({level,players,inventory,battle,equipment
     if(death){death.setLoop(THREE.LoopOnce,1);death.clampWhenFinished=true;}
     const active=actions[idle];active.play();characters.push({player,actor,mixer,actions,active,idle,walk,death,dead:false,deathFinished:false,time:undefined});
   }
-  const rain=level.number===7?createRain(level,scene):null;
+  const rain=level.presentation.rain?createRain(level,scene):null;
   const cube=new THREE.BoxGeometry(1,1,1);
   const body=new THREE.CapsuleGeometry(.19,.48,4,8);
   const materials={};
   const colors={ground:0x7c7e70,stairWalls:0x879299,stairTreads:0x879299,stairRisers:0x879299,landings:0x7c7e70,elevator:0x879299,column:0x879299,ceiling:0x879299,caps:0x879299,walls:0x879299,floors:0x7c7e70,doors:0x687780,water:0x228caa,field:0x9a54ff,metal:0xb3a48b,person:0x77a790,monster:0xa65544,item:0xe8be55};
-  let config={};
-  try {const manifest=await (await fetch('./isometric-textures.json')).json();config={...manifest,...manifest.levels?.[level.number]};} catch {}
+  const config=level.presentation.textures??{};
   const loader=new THREE.TextureLoader();
   let skyTexture;
   if(config.sky?.url){
@@ -144,8 +143,8 @@ vSpecularIntensityMapUv=(specularIntensityMapTransform*vec3(hgGroundUv,1.0)).xy;
     materials[name]=material;
   }));
   materials.doorUpper=materials.doors.clone();materials.doorLower=materials.doors.clone();
-  const project=await appliedAppearance(level.number);
-  const appearance=project?await applyAppearance({project,materials,scene,renderer,camera}):null;
+  const project=(new URLSearchParams(location.search).has('editorPreview') ? await appliedAppearance(level.artId??level.number) : null) ?? level.presentation.project;
+  const appearance=project?await applyAppearance({project,materials,scene,renderer,getCamera:()=>camera}):null;
   // Editor world-mapped column textures must travel with the piston too.
   const columnCompile=materials.column.onBeforeCompile,columnKey=materials.column.customProgramCacheKey();
   const columnTravel={value:0};
@@ -300,7 +299,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
           const lift=lifts.find(({lift})=>lift.key===(z*level.depth+y)*level.width+x);
           if(c.floorType!==null && c.floorType!==1) box(lift?'elevator':c.floorType===0&&cell(x,y,z+1)?.blockType!==0?'ground':'floors',x,(lift?lift.pose.floor:z)-.025,y,1,.08,1);
           // Bare outdoor bedrock is walkable too: it needs the same continuous ground UVs.
-          if(c.floorType===null && b!==0 && cell(x,y,z-1)?.blockType===0)box(level.number===7&&cell(x,y,z+1)?.blockType!==0?'ground':'floors',x,z-.01,y,1,.05,1);
+          if(c.floorType===null && b!==0 && cell(x,y,z-1)?.blockType===0)box(config.ground&&cell(x,y,z+1)?.blockType!==0?'ground':'floors',x,z-.01,y,1,.05,1);
           if(b!==0 && cell(x,y,z+1)?.blockType===0)box('ceiling',x,z+.985,y,1,.025,1);
           if(b===0 && (x+y)%4===0){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
             const n=cell(x+dx,y+dy,z);if(n&&n.blockType!==0&&(n.floorType!==null||cell(x+dx,y+dy,z-1)?.blockType===0)){fixture(x+dx*.52,z+.78,y+dy*.52,dx,dy);break;}

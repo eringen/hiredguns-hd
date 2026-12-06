@@ -9,7 +9,7 @@ export function machinery(level,players,play=()=>{},monsterAt=()=>false,moveCarg
     if(!button?.used) return;
     const n=release?1:0, op=button.actions[n], target=button.targets[n];
     if(op>=1 && op<=6) {
-      const k=(target-level.terrainOffset)/4;
+      const k=target;
       if(!Number.isInteger(k) || k<0 || k>=plane*level.height) return;
       const c=cell(k);
       let value=c.terrain;
@@ -22,15 +22,15 @@ export function machinery(level,players,play=()=>{},monsterAt=()=>false,moveCarg
       }
       if(value!==c.terrain) {level.setTerrain(k,value);level.questions.add(k);}
     } else if(op===7) {
-      const k=(target-level.terrainOffset)/4;
+      const k=target;
       if(Number.isInteger(k) && k>=0 && k<plane*level.height) hatchAt(k%level.width,Math.floor(k/level.width)%level.depth,Math.floor(k/plane));
     } else if(op>=9 && op<=12) {
-      const lift=level.lifts[(target-(9836-542))/10];
+      const lift=level.lifts[target];
       if(!lift?.key) return;
       lift.dir=op===9?1:op===10?2:op===11?0:
         lift.dir===0?(lift.height===lift.min?1:2):lift.dir===1?2:1;
     } else if(op>=14 && op<=18) {
-      const door=level.doors[(target-(10158-542))/12];
+      const door=level.doors[target];
       if(!door?.key) return;
       door.trig=op===16?(door.dir===1?2:1):({14:1,15:2,17:3,18:4})[op];
     }

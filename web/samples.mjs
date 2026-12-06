@@ -48,7 +48,7 @@ export function environmentSound(level,players,atmos) {
     const {terrain}=level.cell(p.x,p.y,p.floor);
     if(terrain&4) return {name:'UnderwaterAmbience',playbackRate:1,volume:63};
   }
-  if(level.number===7) return {name:'DepotAmbience',playbackRate:1,volume:31.5};
+  if(level.presentation?.ambience) return {name:level.presentation.ambience,playbackRate:1,volume:31.5};
   const [period,volume]=[[360,63],[1100,20],[360,63],[180,63],[325,40],[369,40],[856,30],[713,30]][atmos]??[360,63];
   return {name:'Atmos'+String(atmos).padStart(2,'0'),period,volume};
 }

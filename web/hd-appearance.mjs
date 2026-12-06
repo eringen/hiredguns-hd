@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {environmentEditor} from './environment-editor.mjs';
-export async function applyAppearance({project,materials,scene,renderer,camera}){
+export async function applyAppearance({project,materials,scene,renderer,getCamera}){
 const originals=new Map(Object.values(materials).map(m=>[m,{map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap,roughness:m.roughness,onBeforeCompile:m.onBeforeCompile}]));
 const loaded=new Map(),loader=new THREE.TextureLoader();
   async function texture(url,color){const key=url+color;if(!loaded.has(key)){const t=await loader.loadAsync(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=color?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();loaded.set(key,t);}return loaded.get(key);}
@@ -40,7 +40,7 @@ teOverlayUv=teAlign(${s.overlay.mapping==='world'?'teSurface':'uv'},teOverlay);`
 
 for(const name of Object.keys(project.surfaces))await apply(name);
 const panel=document.createElement('div');
-const environment=environmentEditor({panel,scene,renderer,getCamera:()=>camera,getProject:()=>project,message:()=>{}});
+const environment=environmentEditor({panel,scene,renderer,getCamera,getProject:()=>project,message:()=>{}});
 await environment.reload();return environment;
 }
 export async function appliedAppearance(map){

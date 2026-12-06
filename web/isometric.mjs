@@ -10,9 +10,12 @@ const catalog=await (await fetch('./levels.json')).json();
 const requested=Number(new URLSearchParams(location.search).get('map')??7);
 const entry=catalog.find(m=>m.id===requested)??catalog.find(m=>m.id===7);
 const mapId=entry.id;
+const response=await fetch(`./maps/${mapId}.json`);if(!response.ok)throw Error('Map unavailable');
+const mapDocument=await response.json();
+const level=readLevel(mapDocument);
 let ambience=null,audioGesture=false;
 $('ambient').checked=localStorage.getItem('hiredguns.iso.ambient')!=='off';
-loadAudio(['Atmos'+String(entry.atmos).padStart(2,'0')]).then(files=>{ambience=ambientAudio(files);if(audioGesture&&$('ambient').checked)ambience.unlock();}).catch(error=>{$('ambient').checked=false;$('ambient-status').textContent='Audio unavailable';console.error(error);});
+loadAudio([level.presentation.ambience??'Atmos'+String(entry.atmos).padStart(2,'0')]).then(files=>{ambience=ambientAudio(files);if(audioGesture&&$('ambient').checked)ambience.unlock();}).catch(error=>{$('ambient').checked=false;$('ambient-status').textContent='Audio unavailable';console.error(error);});
 function unlockAmbience(){audioGesture=true;if($('ambient').checked)ambience?.unlock();}
 addEventListener('pointerdown',unlockAmbience);addEventListener('keydown',unlockAmbience);
 $('ambient').onchange=()=>{localStorage.setItem('hiredguns.iso.ambient',$('ambient').checked?'on':'off');if($('ambient').checked)unlockAmbience();else ambience?.stop();};
@@ -29,8 +32,6 @@ $('level-select').value=mapId;
 if($('editor-link'))$('editor-link').href='?map='+mapId+'&editor=1';
 $('level-select').onchange=()=>{const url=new URL(location.href);url.searchParams.set('map',$('level-select').value);location.assign(url);};
 $('level-title').textContent=entry.label;document.title=entry.label+' · Isometric';
-const response=await fetch(`./maps/${mapId}.map`);if(!response.ok)throw Error('Map unavailable');
-const level=readLevel(new Uint8Array(await response.arrayBuffer()));
 const scene=new THREE.Scene();scene.background=new THREE.Color('#0c141a');
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.append(renderer.domElement);
 let camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.05,200);
@@ -65,14 +66,18 @@ $('shadows').onchange=()=>{renderer.shadowMap.enabled=$('shadows').checked;scene
 const prefix=`styles/${level.style}/`;
 const [stone,grass,door]=await Promise.all(['Stone','Grass','terrain-door1front'].map(n=>loadSpriteSheet(prefix+n)));
 function material(sheet,slot,color){const sprite=sheet[slot]??sheet.find(Boolean);const texture=new THREE.CanvasTexture(sprite.canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;return new THREE.MeshPhysicalMaterial({map:texture,color,roughness:.88,side:THREE.DoubleSide});}
-const textureConfig=await (await fetch('./isometric-textures.json')).json();
+const textureConfig=level.presentation.textures??{};
+if(textureConfig.sky?.url){
+ const sky=await new THREE.TextureLoader().loadAsync(textureConfig.sky.url);
+ sky.colorSpace=THREE.SRGBColorSpace;sky.mapping=THREE.EquirectangularReflectionMapping;scene.background=sky;
+}
 const walls=material(stone,41,0xffffff),floors=material(grass,41,0xc6c7ae),doors=material(door,41,0xffffff);
 const metal=new THREE.MeshPhysicalMaterial({color:0x64736d,roughness:.65,metalness:.5});const water=new THREE.MeshPhysicalMaterial({color:0x2f999f,transparent:true,opacity:.55,roughness:.2});const field=new THREE.MeshPhysicalMaterial({color:0x906cdb,emissive:0x462c88,transparent:true,opacity:.45});
 const caps=metal.clone();
 const elevator=metal.clone(),column=metal.clone(),ceiling=metal.clone();
 const ground=floors.clone(),stairWalls=walls.clone(),stairTreads=metal.clone(),stairRisers=metal.clone(),landings=floors.clone();
 for(const [name,mat] of Object.entries({walls,floors,doors,metal,water,field,ground,stairWalls,stairTreads,stairRisers,landings,elevator,column,ceiling,caps})){
- const cfg=textureConfig.levels?.[mapId]?.[name]??textureConfig[name];if(!cfg)continue;
+ const cfg=textureConfig[name];if(!cfg)continue;
  if(cfg.url){const tex=await new THREE.TextureLoader().loadAsync(cfg.url);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(...(cfg.repeat??[1,1]));
  if(cfg.region){const [x,y,w,h]=cfg.region;const image=tex.image;const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*w);canvas.height=Math.round(image.height*h);canvas.getContext('2d').drawImage(image,image.width*x,image.height*y,canvas.width,canvas.height,0,0,canvas.width,canvas.height);tex.image=canvas;tex.needsUpdate=true;}tex.anisotropy=renderer.capabilities.getMaxAnisotropy();mat.map=tex;mat.color.set(0xffffff);}
  for(const [key,property] of [['bump','bumpMap'],['specular','specularIntensityMap']])if(cfg[key]){const tex=await new THREE.TextureLoader().loadAsync(cfg[key]);tex.colorSpace=THREE.NoColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.copy(mat.map?.repeat??new THREE.Vector2(1,1));tex.anisotropy=renderer.capabilities.getMaxAnisotropy();mat[property]=tex;}
@@ -106,7 +111,7 @@ function animatePortals(time){const frame=Math.floor(time/20)%90;if(frame===rain
  for(let row=0;row<84;row+=4){const i=(frame+(row>>2))%90,n=(i%15)*17,m=255-n;const rgb=[[255,n,0],[m,255,0],[0,255,n],[0,m,255],[n,0,255],[255,0,m]][Math.floor(i/15)];rainbowContext.fillStyle=`rgb(${rgb.join(',')})`;rainbowContext.fillRect(0,row,4,4);}rainbowTexture.needsUpdate=true;
 }
 const doorUpper=doors.clone(),doorLower=doors.clone();
-if(textureConfig.levels?.[mapId]?.doors?.url){for(const [mat,offset] of [[doorUpper,.5],[doorLower,0]]){for(const key of ['map','bumpMap','specularIntensityMap'])if(doors[key]){mat[key]=doors[key].clone();mat[key].repeat.set(1,.5);mat[key].offset.set(0,offset);mat[key].needsUpdate=true;}}}
+if(textureConfig.doors?.url){for(const [mat,offset] of [[doorUpper,.5],[doorLower,0]]){for(const key of ['map','bumpMap','specularIntensityMap'])if(doors[key]){mat[key]=doors[key].clone();mat[key].repeat.set(1,.5);mat[key].offset.set(0,offset);mat[key].needsUpdate=true;}}}
 const liftDefs=level.lifts.filter(l=>l.key);
 const liftKeys=new Set(liftDefs.map(l=>l.key));
 const equipment=await (await fetch('./equipment.json')).json();
@@ -163,8 +168,8 @@ for(let z=0;z<20;z++){
  const group=new THREE.Group();group.position.y=z;scene.add(group);groups.push(group);
  for(let y=0;y<23;y++)for(let x=0;x<23;x++){
   const c=cell(x,y,z),b=c.blockType;
-  if(mapId===7&&b!==0&&cell(x,y,z+1)?.blockType===0){const roof=new THREE.Mesh(new THREE.PlaneGeometry(1,1),ceiling);roof.rotation.x=Math.PI/2;roof.position.set(x,.99,y);roof.visible=false;group.add(roof);ceilingMeshes.push(roof);}
-  const nearStairs=mapId===7&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const n=cell(x+dx,y+dy,z);if(!n)return false;const a=(n.terrain&32)?n.terrain>>>28:null;return (n.blockType>=16&&n.blockType<=19)||(a>=8&&a<=11);});
+  if(textureConfig.ceiling&&b!==0&&cell(x,y,z+1)?.blockType===0){const roof=new THREE.Mesh(new THREE.PlaneGeometry(1,1),ceiling);roof.rotation.x=Math.PI/2;roof.position.set(x,.99,y);roof.visible=false;group.add(roof);ceilingMeshes.push(roof);}
+  const nearStairs=(textureConfig.stairWalls||textureConfig.landings)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const n=cell(x+dx,y+dy,z);if(!n)return false;const a=(n.terrain&32)?n.terrain>>>28:null;return (n.blockType>=16&&n.blockType<=19)||(a>=8&&a<=11);});
   const wallMaterial=nearStairs?stairWalls:walls,paving=nearStairs?landings:floors;
   const container=c.terrain>>>28,itemId=c.contents&255;
   if((c.terrain&32)&&container>=2&&container<=6&&equipment.items[itemId]){
@@ -179,7 +184,7 @@ for(let z=0;z<20;z++){
   const exposed=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const n=cell(x+dx,y+dy,z);return n&&n.blockType!==0;});
   if(c.floorType!==null&&c.floorType!==1&&!liftKeys.has((z*23+y)*23+x))box(group,x,0,y,1,.08,1,c.floorType===2?metal:c.floorType===0?ground:paving);
   if(b===0&&exposed&&(x+y)%4===0){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=cell(x+dx,y+dy,z);if(n&&n.blockType!==0&&(n.floorType!==null||cell(x+dx,y+dy,z-1)?.blockType===0)){lampAt(group,x+dx*.52,.78,y+dy*.52,dx,dy);break;}}}
-  if(b===0&&exposed)box(group,x,.5,y,1,1,1,[wallMaterial,wallMaterial,mapId===7?caps:metal,metal,wallMaterial,wallMaterial],'wall');
+  if(b===0&&exposed)box(group,x,.5,y,1,1,1,[wallMaterial,wallMaterial,textureConfig.caps?caps:metal,metal,wallMaterial,wallMaterial],'wall');
   else if(b===1)box(group,x,.4,y,.85,.8,.85,metal);
   else if(b===20||b===21){
    const assembly=new THREE.Group();assembly.position.set(x,0,y);if(b===21)assembly.rotation.y=Math.PI/2;group.add(assembly);
@@ -327,7 +332,15 @@ function revealCharacter(){
 }
 
 let editorView=null;
-if(new URLSearchParams(location.search).has('editor')){$('occlusion').checked=false;const {textureEditor}=await import('./texture-editor.mjs');editorView=await textureEditor({materials:{walls,floors,doorUpper,doorLower,metal,water,field,ground,stairWalls,stairTreads,stairRisers,landings,elevator,column,ceiling,caps},mapId,scene,renderer,getCamera:()=>camera});}
+const materials={walls,floors,doorUpper,doorLower,metal,water,field,ground,stairWalls,stairTreads,stairRisers,landings,elevator,column,ceiling,caps};
+if(new URLSearchParams(location.search).has('editor')){
+  $('occlusion').checked=false;
+  const {textureEditor}=await import('./texture-editor.mjs');
+  editorView=await textureEditor({materials,mapId,mapDocument,scene,renderer,getCamera:()=>camera});
+}else if(level.presentation.project){
+  const {applyAppearance}=await import('./hd-appearance.mjs');
+  editorView=await applyAppearance({project:level.presentation.project,materials,scene,renderer,getCamera:()=>camera});
+}
 const soldier=await addSoldier({scene,level,getCamera:()=>camera,controls});window.levelViewer.soldier=soldier;let characterTime=0;
 renderer.setAnimationLoop(time=>{restoreOcclusion();const dt=Math.min((time-characterTime)/1000,.05);characterTime=time;soldier.update(dt);sun.target.position.copy(soldier.actor.position);sun.position.copy(soldier.actor.position).add(new THREE.Vector3(-12,22,10));updateWallLights(dt);animateLifts(time);animateDoors(time);animatePortals(time);updateAmbience();controls.update();revealCharacter();if(editorView)editorView.render();else renderer.render(scene,camera);});
 }catch(error){$('error').textContent=error.message;console.error(error);}
