@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import WebSocket from 'ws';
-import {readRoomUpdate} from '../src/room-wire.mjs';
+import {readRoomUpdate} from '../web/room-wire.mjs';
 
 test('shared squad, private rooms and socket-owned commands', {timeout:10000}, async ()=>{
   const server=spawn(process.execPath,['tools/multiplayer-server.mjs'],{env:{...process.env,PORT:'0',PUBLIC_ORIGIN:'https://hiredguns.negis.family'}});
@@ -96,14 +96,14 @@ test('shared squad, private rooms and socket-owned commands', {timeout:10000}, a
   }
 });
 
-import {inventorySession} from '../src/inventory.mjs';
-import {activeEffects,advanceEffects,syncEffects} from '../src/effects.mjs';
-import {readLevel} from '../src/level.mjs';
+import {inventorySession} from '../web/inventory.mjs';
+import {activeEffects,advanceEffects,syncEffects} from '../web/effects.mjs';
+import {readLevel} from '../web/level.mjs';
 import {readFileSync} from 'node:fs';
 
 test('a melee hit transmits its claw sprite, health cue and duration exactly once',()=>{
-  const equipment=JSON.parse(readFileSync('build/preview/equipment.json','utf8'));
-  const level=readLevel(readFileSync('build/preview/maps/43.map'));
+  const equipment=JSON.parse(readFileSync('web/equipment.json','utf8'));
+  const level=readLevel(JSON.parse(readFileSync('web/maps/43.json')));
   const sounds=[],inventory=inventorySession(level,equipment,[0,1],name=>sounds.push(name));
   const p=inventory.players[0],view={},deadlines={};
   p.gruntFrames=100;

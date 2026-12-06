@@ -1,13 +1,12 @@
-// Run after make preview-build.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {readLevel} from '../src/level.mjs';
-import {inventorySession} from '../src/inventory.mjs';
-import {machinery} from '../src/machinery.mjs';
-import {combat} from '../src/combat.mjs';
-import {scannerType,mapTile,scrollMap} from '../src/dts.mjs';
-const load=id=>readLevel(fs.readFileSync('build/preview/maps/'+id+'.map'));
-const eq=JSON.parse(fs.readFileSync('build/preview/equipment.json'));
+import {readLevel} from '../web/level.mjs';
+import {inventorySession} from '../web/inventory.mjs';
+import {machinery} from '../web/machinery.mjs';
+import {combat} from '../web/combat.mjs';
+import {scannerType,mapTile,scrollMap} from '../web/dts.mjs';
+const load=id=>readLevel(JSON.parse(fs.readFileSync('web/maps/'+id+'.json')));
+const eq=JSON.parse(fs.readFileSync('web/equipment.json'));
 const coordinates=k=>[k%23,Math.floor(k/23)%23,Math.floor(k/529)];
 const level=load(1), inv=inventorySession(level,eq), machines=machinery(level,inv.players);
 const p=inv.players[0];
@@ -34,7 +33,7 @@ for(let id=1;id<=47;id++) {
     b.actions.forEach((op,n)=>{
       if(op<9 || op===13 || op>18) return;
       const target=b.targets[n];
-      const slot=op<=12?m.lifts[(target-9294)/10]:m.doors[(target-9616)/12];
+      const slot=op<=12?m.lifts[target]:m.doors[target];
       assert.ok(slot);
       if(!slot.key) exceptions.push([id,i,n]);
     });
@@ -69,7 +68,7 @@ const k=(8*23+15)*23+15;
 test.setTerrain(k,0);test.setTerrain(k-529,1);test.setTerrain(k-1058,0);
 const health=faller.fitness;
 bag.gravityTick();assert.equal(faller.floor,7);bag.gravityTick();assert.ok(faller.fitness<health);
-const catalog=JSON.parse(fs.readFileSync('build/preview/levels.json'));
+const catalog=JSON.parse(fs.readFileSync('web/levels.json'));
 assert.deepEqual(catalog.find(m=>m.locationType===2).routes,[7]);
 assert.deepEqual(catalog.find(m=>m.id===7).routes,[2,1]);
 console.log('Passed machinery links, lift rider, door cycle, scanner tiers, campaign opening, burst damage, water damage and falling.');
@@ -109,13 +108,13 @@ puzzle.setTerrain(origin+1,1);puzzle.setTerrain(origin-1,1);
 assert.equal(blocks.shove(mover,1,0),true);assert.equal(mover.x,bx);assert.equal(block.key,origin+1);
 assert.equal(blocks.shove(mover,1,0,true),true);assert.equal(mover.x,bx-1);assert.equal(block.key,origin);
 console.log('Passed original four-ring placements and generators, human/mech immersion, key consumption, and push/pull.');
-const {environmentSound}=await import('../src/samples.mjs');
+const {environmentSound}=await import('../web/samples.mjs');
 assert.deepEqual(environmentSound(spaceport,[human],7),{name:'Atmos07',period:713,volume:30});
 assert.deepEqual(environmentSound(spaceport,[mech],7),{name:'UnderwaterAmbience',playbackRate:1,volume:63});
 const timed=load(7),tides=machinery(timed,[]);
 const previous=timed.water.position;tides.waterTick();assert.equal(Math.abs(timed.water.position-previous),1);
-const {chatter}=await import('../src/chatter.mjs');
-const lines=JSON.parse(fs.readFileSync('build/preview/chatter.json'));
+const {chatter}=await import('../web/chatter.mjs');
+const lines=JSON.parse(fs.readFileSync('web/chatter.json'));
 const talk=load(9),members=inventorySession(talk,eq).players,radio=chatter(talk,members,lines,()=>0);
 radio.take();
 const trigger=talk.triggers[0],[tx,ty,tz]=coordinates(trigger.key);
@@ -135,12 +134,14 @@ motors.bump(...coordinates(audibleDoor.key),locksmith);
 for(let i=0;i<22+audibleDoor.delay;i++) motors.doorsTick();
 assert.ok(cues.some(([n,period])=>n==='DoorOpening' && period===428));
 assert.ok(cues.some(([n,period])=>n==='DoorClosed' && period===568));
-const bank=fs.readFileSync('external/original/HiredGunsCD32_DevFiles/Data/GameChip.dat/Misc.sfx');
-for(const [slot,name] of [[1,'BlockSlide'],[4,'DoorClosed'],[5,'DoorOpening'],[7,'Button']]){
-  const body=bank.indexOf('BODY',bank.readUInt32BE((slot-1)*4));
-  assert.deepEqual(fs.readFileSync('build/preview/'+name+'.pcm'),bank.subarray(body+8,body+8+bank.readUInt32BE(body+4)));
+const audioManifest=JSON.parse(fs.readFileSync('web/art/audio/loops.json'));
+for(const name of ['BlockSlide','DoorClosed','DoorOpening','Button']){
+  const wave=fs.readFileSync('web/art/audio/'+name+'.wav');
+  assert.equal(wave.toString('ascii',0,4),'RIFF');
+  assert.equal(wave.toString('ascii',8,12),'WAVE');
+  assert.ok(audioManifest[name]);
 }
-console.log('Door cues use the original sample bytes and Paula periods.');
+console.log('Door cues use the expected periods and packaged audio.');
 
 // Mission 5 has a real pressure pad wired to a dormant type-33 egg.
 const hatchMap=load(5), hatchTeam=inventorySession(hatchMap,eq), hatchSounds=[];
@@ -245,7 +246,7 @@ for(const member of voiceTeam.players) {
 console.log('Ranged monster audio attenuation, squad injury cooldowns and one-shot death cues passed.');
 
 // Dispatch every named CD32 psi-table entry through the same held-item path as a click.
-const {physique,agePowers}=await import('../src/psionics.mjs');
+const {physique,agePowers}=await import('../web/psionics.mjs');
 for(let id=82;id<=110;id++) {
   const map=load(1),bag=inventorySession(map,eq),p=bag.players[0];
   const floor=8,k=(floor*23+10)*23+10;

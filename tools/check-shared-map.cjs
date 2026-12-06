@@ -4,22 +4,20 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {spawn}=require('node:child_process'),{once}=require('node:events');
 const {chromium,webkit}=require('playwright');
 (async()=>{
-  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'hg-shared-map-')),preview=path.resolve('build/preview'),build=path.join(tmp,'build/preview');
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'hg-shared-map-')),preview=path.resolve('web'),build=path.join(tmp,'web');
   let server,chrome,safari;
   try{
     fs.mkdirSync(path.join(build,'maps'),{recursive:true});
     for(const name of fs.readdirSync(preview)) if(name!=='maps') fs.symlinkSync(path.join(preview,name),path.join(build,name));
-    for(const name of fs.readdirSync(path.join(preview,'maps'))) if(name!=='7.map') fs.symlinkSync(path.join(preview,'maps',name),path.join(build,'maps',name));
-    const bytes=fs.readFileSync(path.join(preview,'maps/7.map'));
-    const {readLevel}=await import('../src/level.mjs');
-    const level=readLevel(bytes);
+    for(const name of fs.readdirSync(path.join(preview,'maps'))) if(name!=='7.json') fs.symlinkSync(path.join(preview,'maps',name),path.join(build,'maps',name));
+    const level=JSON.parse(fs.readFileSync(path.join(preview,'maps/7.json')));
     for(const {x,y,floor} of level.starts.slice(0,2)){
-      const pos=level.terrainOffset+542+4*((floor*level.depth+y)*level.width+x);
-      bytes.writeUInt32BE(1,pos);
-      bytes.writeUInt32BE(3<<11|3,pos-4*level.width);
+      const pos=(floor*level.depth+y)*level.width+x;
+      level.terrain[pos]=1;
+      level.terrain[pos-level.width]=3<<11|3;
     }
-    fs.writeFileSync(path.join(build,'maps/7.map'),bytes);
-    for(const name of ['src','node_modules']) fs.symlinkSync(path.resolve(name),path.join(tmp,name));
+    fs.writeFileSync(path.join(build,'maps/7.json'),JSON.stringify(level));
+    fs.symlinkSync(path.resolve('node_modules'),path.join(tmp,'node_modules'));
     fs.mkdirSync(path.join(tmp,'tools'));
     const file=path.join(tmp,'tools/multiplayer-server.mjs');
     fs.copyFileSync('tools/multiplayer-server.mjs',file);

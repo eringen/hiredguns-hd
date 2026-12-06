@@ -1,12 +1,11 @@
-// Run against the multiplayer server, using main's browser modules for the reference round.
+// Run against the multiplayer server, using single-player for the reference round.
 const assert=require('node:assert/strict');
-const {execFileSync}=require('node:child_process');
-const {statSync}=require('node:fs');
+const {readFileSync}=require('node:fs');
 const {chromium,webkit}=require('playwright');
 const base=process.argv[2] || 'http://localhost:8013';
-const shotLength=statSync('build/preview/NewGun2.pcm').size;
+const shotLength=readFileSync('web/art/audio/NewGun2.wav').readUInt32LE(40);
 async function instrument(page){
-  const {readRoomUpdate}=await import('../src/room-wire.mjs');
+  const {readRoomUpdate}=await import('../web/room-wire.mjs');
   await page.addInitScript({content:'window.unpackRoom='+readRoomUpdate.toString()});
   await page.addInitScript(()=>{
     window.cues=[];window.paint=[];
@@ -55,16 +54,9 @@ async function weapon(page){
   const chrome=await chromium.launch({channel:'chrome'}),safari=await webkit.launch();
   try{
     const ref=await chrome.newPage();await instrument(ref);
-    const paths=execFileSync('git',['ls-tree','-r','--name-only','main','web','src'],{encoding:'utf8'}).trim().split('\n');
-    const modules=new Map(paths.map(p=>[p.split('/').pop(),p]));
-    await ref.route('**/*',async route=>{
-      const path=new URL(route.request().url()).pathname.slice(1) || 'index.html';
-      if(modules.has(path)) await route.fulfill({body:execFileSync('git',['show','main:'+modules.get(path)]),contentType:path.endsWith('.mjs')?'text/javascript':'text/html'});
-      else await route.continue();
-    });
     await ref.goto(base+'/?map=43&squad=0,1,2,3');
     await ref.locator('body.mission').waitFor();
-    console.log('main',await weapon(ref));
+    console.log('single-player',await weapon(ref));
     await ref.close();
     const host=await chrome.newPage(),guest=await safari.newPage();await instrument(host);await instrument(guest);
     const errors=[];for(const page of [host,guest]) page.on('pageerror',e=>errors.push(e.message));

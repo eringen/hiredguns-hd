@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {hideOccludedCells} from '../src/dts.mjs';
+import {hideOccludedCells} from '../web/dts.mjs';
 // Occlusion requires every blocker in a case, and any matching case hides it.
 const target={terrain:1,floorType:0,blockType:null,contents:0x80000000};
 const opaque={terrain:64,blockType:0};

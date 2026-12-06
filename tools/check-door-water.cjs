@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
-  const {readLevel}=await import('../src/level.mjs');
-  const level=readLevel(fs.readFileSync('build/preview/maps/1.map'));
+  const {readLevel}=await import('../web/level.mjs');
+  const level=readLevel(JSON.parse(fs.readFileSync('web/maps/1.json')));
   const d=level.doors.find(d=>d.key && !d.dir && !d.buttonOnly && !d.lock);
   const x=d.key%23,y=Math.floor(d.key/23)%23,z=Math.floor(d.key/529);
   const browser=await chromium.launch({channel:'chrome'});
@@ -41,9 +41,9 @@ const fs=require('node:fs');
     await page.goto(url);await page.locator('#menu:enabled').waitFor();
     await savePosition();
     const initial=await page.evaluate(()=>JSON.parse(localStorage.getItem('hiredguns.mission.v1')));
-    const eq=JSON.parse(fs.readFileSync('build/preview/equipment.json'));
+    const eq=JSON.parse(fs.readFileSync('web/equipment.json'));
     const gun=eq.items.findIndex(item=>item?.category===0 && item.damagePerHit && item.burst);
-    const sampleLength=name=>fs.statSync('build/preview/'+name+'.pcm').size;
+    const sampleLength=name=>fs.readFileSync('web/art/audio/'+name+'.wav').readUInt32LE(40);
     const player=initial.state.members[0];
     const dx=d.type>>>11===21?1:0,dy=dx?0:1;
     Object.assign(player,{x:x-dx,y:y-dy,floor:z,dir:dx?1:2});
@@ -55,15 +55,15 @@ const fs=require('node:fs');
     }
     await restore(initial);
     const canvas=page.locator('main button canvas').first();
-    // Compare the entire warning rectangle against the CD32 four-plane bitmap.
-    function warningPixels(name) {
-      const art=fs.readFileSync('build/preview/view-palette.bin'),palette=0;
-      const bob=fs.readFileSync('build/preview/'+name+'.bin'),start=bob.readUInt32BE(28);
-      return Array.from({length:48*16},(_,i)=>{
-        let ink=0;
-        for(let plane=0;plane<4;plane++) if(bob[start+plane*96+(i>>3)]&(128>>(i&7))) ink+=1<<plane;
-        return [...art.subarray(palette+ink*3,palette+ink*3+3),255];
-      }).flat();
+    const palette=JSON.parse(fs.readFileSync('web/art/file-colors.json'));
+    function imagePixels(path,box){
+      return page.evaluate(async({path,box})=>{
+        const image=new Image();image.src=path;await image.decode();
+        const [x,y,w,h]=box??[0,0,image.width,image.height];
+        const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+        const ctx=canvas.getContext('2d');ctx.drawImage(image,-x,-y);
+        return Array.from(ctx.getImageData(0,0,w,h).data);
+      },{path,box});
     }
     const readWarning=(i=0)=>page.locator('main button canvas').nth(i).evaluate(c=>Array.from(c.getContext('2d').getImageData(3,43,48,16).data));
     const advance=(ms,n)=>page.evaluate(([ms,n])=>{for(let i=0;i<n;i++) window.clocks.get(ms)();},[ms,n]);
@@ -98,7 +98,7 @@ const fs=require('node:fs');
       } finally {AudioBufferSourceNode.prototype.stop=original;}
     });
     assert.equal(interrupted,0,'One-shot effects sharing a Paula channel must overlap.');
-    const poisoned=warningPixels('Poisoned'),drowning=warningPixels('Drowning');
+    const poisoned=await imagePixels('art/hud-Poisoned.png'),drowning=await imagePixels('art/hud-Drowning.png');
     const hazard=structuredClone(initial),patient=hazard.state.members[0],mech=hazard.state.members[2];
     Object.assign(patient,{x:7,y:8,floor:9,dir:1,poison:655,poisonCount:100,underwater:0,held:{id:64,damage:0,ammo:0}});
     Object.assign(mech,{x:8,y:8,floor:9,underwater:99});
@@ -184,13 +184,12 @@ const fs=require('node:fs');
     const signId=(level.cell(9,9,6).terrain>>>23)&31;
     async function checkSignColors(map,signId){
       const pixelsOnSign=await canvas.evaluate(c=>Array.from(c.getContext('2d').getImageData(50,36,48,40).data));
-      const signPalette=fs.readFileSync('build/preview/view-palette.bin');
       let verified=0;
       for(let y=0;y<40;y++) for(let x=5;x<42;x++){
         const i=y*48+x,at=signId*480+(i>>3),bit=128>>(i&7);
         const ink=Number(!!(map.signs[at]&bit))+2*Number(!!(map.signs[at+240]&bit));
         if(!ink) continue;
-        assert.deepEqual(pixelsOnSign.slice(i*4,i*4+3),[...signPalette.subarray(ink*3,ink*3+3)]);
+        assert.deepEqual(pixelsOnSign.slice(i*4,i*4+3),[...palette.slice(ink*3,ink*3+3)]);
         verified++;
       }
       assert.ok(verified>100);
@@ -267,13 +266,13 @@ const fs=require('node:fs');
     // Place the same observer in half-depth water and compare the source foam mask.
     initial.machines.changes.push([d.key-dx-dy*23,1|4|(1<<17)]);
     await restore(initial);
-    const bytes=fs.readFileSync('build/preview/Foam.bin'),start=bytes.readUInt32BE(42);
-    const foam=[...fs.readFileSync('build/preview/view-palette.bin').subarray(51,54)];
+    const mask=await imagePixels('art/world/Foam.png');
+    const foam=palette.slice(51,54);
     const pixels=await canvas.evaluate(c=>Array.from(c.getContext('2d').getImageData(2,52,142,12).data));
     let matched=0;
     for(let y=0;y<12;y++) for(let x=0;x<142;x++){
       const bit=y*144+x;
-      if(bytes[start+(bit>>3)]&(128>>(bit&7))){
+      if(mask[bit*4+3]){
         const at=(y*142+x)*4;
         if(foam.every((v,k)=>v===pixels[at+k])) matched++;
       }
@@ -284,21 +283,15 @@ const fs=require('node:fs');
     // source colour planes reach the HUD unchanged when the water is below it.
     const shallowPickup=structuredClone(initial),location=d.key-dx-dy*23;
     shallowPickup.state.ground.push([location,{id:76,ammo:0,damage:0}]);
-    const style='build/preview/styles/'+level.style+'/';
-    const [offset]=JSON.parse(fs.readFileSync(style+'terrain.json'))['container'+(eq.items[76].container-1)];
-    const sheet=fs.readFileSync(style+'terrain.bin'),record=offset+18+44*14;
-    const w=sheet.readUInt16BE(record),h=sheet.readUInt16BE(record+2);
-    const pickupX=2+sheet.readInt16BE(record+4),pickupY=14+sheet.readInt16BE(record+6);
-    const data=offset+sheet.readUInt32BE(record+10),stride=w*h/8;
-    const palette=fs.readFileSync('build/preview/view-palette.bin');
+    const style='styles/'+level.style+'/';
+    const pickup=style+'terrain-container'+(eq.items[76].container-1);
+    const sheet=JSON.parse(fs.readFileSync('web/'+pickup+'.json'));
+    const sprite=sheet.sprites[44],box=sheet.boxes[sprite.image];
+    const expected=await imagePixels(pickup+'.png',box);
     await restore(shallowPickup);
-    const pickupPixels=await canvas.evaluate((c,[x,y,w,h])=>Array.from(c.getContext('2d').getImageData(x,y,w,h).data),[pickupX,pickupY,w,h]);
-    for(let i=0;i<w*h;i++){
-      const at=data+(i>>3),mask=128>>(i&7);
-      if(!(sheet[at+4*stride]&mask)) continue;
-      let ink=0;
-      for(let plane=0;plane<4;plane++) if(sheet[at+plane*stride]&mask) ink|=1<<plane;
-      assert.deepEqual(pickupPixels.slice(i*4,i*4+3),Array.from(palette.subarray(ink*3,ink*3+3)));
+    const pickupPixels=await canvas.evaluate((c,rect)=>Array.from(c.getContext('2d').getImageData(...rect).data),[2+sprite.x,14+sprite.y,box[2],box[3]]);
+    for(let i=0;i<expected.length;i+=4){
+      if(expected[i+3])assert.deepEqual(pickupPixels.slice(i,i+3),expected.slice(i,i+3));
     }
     // Container 4 has fifty pen-13 pixels in its near sprite. Deep water
     // selects pen 29 for all fifty. The Copper changes it to $654 in the view.
@@ -307,18 +300,25 @@ const fs=require('node:fs');
     crate.state.ground.push([location,{id:crateId,ammo:0,damage:0}]);
     // A controlled pen-6 patch exercises the underwater wall register on
     // each scanline, including maps whose shipped walls do not use that pen.
-    const wallBytes=Buffer.from(fs.readFileSync(style+'Stone.bin'));
-    const wallRecord=18+41*14,wallStart=wallBytes.readUInt32BE(wallRecord+10);
-    const wallStride=wallBytes.readUInt16BE(wallRecord)*wallBytes.readUInt16BE(wallRecord+2)/8;
-    for(let n=0;n<4;n++) wallBytes.fill((6&(1<<n))?255:0,wallStart+n*wallStride,wallStart+(n+1)*wallStride);
-    await page.route('**/Stone.bin',route=>route.fulfill({body:wallBytes}));
+    const stone=JSON.parse(fs.readFileSync('web/'+style+'Stone.json'));
+    for(const [suffix,color] of [['',palette.slice(18,21)],['-lit',palette.slice(114,117)],['-indices',[6,0,0]]]){
+      const path=style+'Stone'+suffix+'.png';
+      const png=await page.evaluate(async({path,box,color})=>{
+        const image=new Image();image.src=path;await image.decode();
+        const c=document.createElement('canvas');c.width=image.width;c.height=image.height;
+        const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+        ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgb('+color.join(',')+')';ctx.fillRect(...box);
+        return c.toDataURL().split(',')[1];
+      },{path,box:stone.boxes[stone.sprites[41].image],color});
+      await page.route('**/'+path,route=>route.fulfill({contentType:'image/png',body:Buffer.from(png,'base64')}));
+    }
     crate.machines.changes.push([location,1],[d.key,3]);
     await restore(crate);
     const rgbScene=()=>canvas.evaluate(c=>Array.from(c.getContext('2d').getImageData(2,14,144,84).data));
     const dry=await rgbScene();
     crate.machines.changes.push([location,1|4|(3<<17)]);
     await restore(crate);
-    const deepView=await rgbScene(),mist=JSON.parse(fs.readFileSync('build/preview/sky.json')).scotch_mist;
+    const deepView=await rgbScene(),mist=JSON.parse(fs.readFileSync('web/sky.json')).scotch_mist;
     let crateHighlights=0,wallHighlights=0;
     for(let y=16;y<84;y++) for(let x=0;x<140;x++){
       const i=(144*y+x)*4;
@@ -331,7 +331,7 @@ const fs=require('node:fs');
     }
     assert.equal(crateHighlights,50);
     assert.ok(wallHighlights>0);
-    await page.unroute('**/Stone.bin');
+    for(const suffix of ['','-lit','-indices'])await page.unroute('**/'+style+'Stone'+suffix+'.png');
     const locked=level.doors.find(d=>d.key && d.dir===3 && d.lock>=73 && !d.buttonOnly);
     const keyPos=locked.key, lx=keyPos%23,ly=Math.floor(keyPos/23)%23,lz=Math.floor(keyPos/529);
     Object.assign(player,{x:lx-1,y:ly,floor:lz,dir:1,held:null,pack:[]});
@@ -380,7 +380,7 @@ const fs=require('node:fs');
     await page.click('#resume');
     Object.assign(player,{x:12,y:13,floor:14,dir:2});
     await restore(initial);
-    const skyColors=JSON.parse(fs.readFileSync('build/preview/sky.json')).nosky;
+    const skyColors=JSON.parse(fs.readFileSync('web/sky.json')).nosky;
     const skyRow=await canvas.evaluate(c=>Array.from(c.getContext('2d').getImageData(3,17,140,1).data));
     const expected=skyColors[level.sky*44+5];
     assert.ok(skyRow.some((v,i)=>i%4===0 && expected.every((c,k)=>skyRow[i+k]===c)));
@@ -411,7 +411,7 @@ const fs=require('node:fs');
     const eggState=await page.evaluate(()=>JSON.parse(localStorage.getItem('hiredguns.mission.v1')));
     const key=4966,actor=eggState.state.members[0];
     Object.assign(actor,{x:key%23-1,y:Math.floor(key/23)%23,floor:Math.floor(key/529),dir:1});
-    const items=JSON.parse(fs.readFileSync('build/preview/equipment.json')).items;
+    const items=JSON.parse(fs.readFileSync('web/equipment.json')).items;
     actor.held={id:items.findIndex(item=>item?.category===0 && item.damagePerHit && item.burst),ammo:1,damage:0};
     eggState.machines.changes.push([key-1,1]);await restore(eggState);
     await page.keyboard.press('Space');
@@ -501,7 +501,7 @@ const fs=require('node:fs');
     const holding=await page.evaluate(()=>JSON.parse(localStorage.getItem('hiredguns.mission.v1')));
     Object.assign(holding.state.members[0],{x:6,y:6,floor:11,dir:0});
     await restore(holding);
-    const depot=readLevel(fs.readFileSync('build/preview/maps/7.map'));
+    const depot=readLevel(JSON.parse(fs.readFileSync('web/maps/7.json')));
     assert.equal((depot.cell(6,5,11).terrain>>>23)&31,6);
     await checkSignColors(depot,6);
     await canvas.screenshot({path:'build/comparison/native-secure-holding.png'});

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {combat} from '../src/combat.mjs';
+import {combat} from '../web/combat.mjs';
 const level={width:7,depth:7,height:1,firstMonster:1,secondMonster:2,style:0,cell:()=>({terrain:1,floorType:0,blockType:null,automap:0})};
 const equipment={monsters:[{speed:1,bravery:0}],items:[{category:0}]};
 function setup(tactical){
