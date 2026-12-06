@@ -1,0 +1,1145 @@
+[
+  {
+    "id": 1,
+    "style": 0,
+    "label": "01 \u00b7 ArtificialIsland",
+    "group": "Campaign",
+    "x": 114,
+    "y": 142,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 01.69]  LGN 37.83]  ALT 00006[  {|{}{||{}",
+      "LOG ENTRY 1. Artificial Island.",
+      "ESTIMATED THREAT : 1",
+      ""
+    ],
+    "picture": 9,
+    "music": 3,
+    "atmos": 0,
+    "locationType": 0,
+    "mission": 1,
+    "routes": [
+      7,
+      18,
+      3
+    ],
+    "menuName": "LOG ENTRY 1. Artificial Island."
+  },
+  {
+    "id": 2,
+    "style": 1,
+    "label": "02 \u00b7 CaveSystem",
+    "group": "Campaign",
+    "x": 168,
+    "y": 10,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {||}{{|}}",
+      "LOG ENTRY 2. Cave System.",
+      "ESTIMATED THREAT : 2",
+      ""
+    ],
+    "picture": 4,
+    "music": 4,
+    "atmos": 1,
+    "locationType": 0,
+    "mission": 2,
+    "routes": [
+      7,
+      18
+    ],
+    "menuName": "LOG ENTRY 2. Cave System."
+  },
+  {
+    "id": 3,
+    "style": 3,
+    "label": "03 \u00b7 LabTestSite",
+    "group": "Campaign",
+    "x": 110,
+    "y": 167,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "LOG ENTRY 3. Laboratory Test Site.",
+      "ESTIMATED THREAT : 4",
+      ""
+    ],
+    "picture": 0,
+    "music": 1,
+    "atmos": 6,
+    "locationType": 0,
+    "mission": 3,
+    "routes": [
+      1
+    ],
+    "menuName": "LOG ENTRY 3. Laboratory Test Site."
+  },
+  {
+    "id": 4,
+    "style": 2,
+    "label": "04 \u00b7 Laboratory",
+    "group": "Campaign",
+    "x": 592,
+    "y": 295,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT -1.21]  LGN 42.61]  ALT 01280[  {|{{||}{}",
+      "LOG ENTRY 4. Laboratory.",
+      "ESTIMATED THREAT : 6",
+      ""
+    ],
+    "picture": 13,
+    "music": 5,
+    "atmos": 5,
+    "locationType": 0,
+    "mission": 4,
+    "routes": [
+      5,
+      14
+    ],
+    "menuName": "LOG ENTRY 4. Laboratory."
+  },
+  {
+    "id": 5,
+    "style": 2,
+    "label": "05 \u00b7 Refinery",
+    "group": "Campaign",
+    "x": 412,
+    "y": 276,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT -0.78]  LGN 40.30]  ALT 00005[  {}||{{|}}",
+      "LOG ENTRY 5. Refinery.",
+      "ESTIMATED THREAT : 8",
+      ""
+    ],
+    "picture": 10,
+    "music": 2,
+    "atmos": 7,
+    "locationType": 0,
+    "mission": 5,
+    "routes": [
+      9,
+      4
+    ],
+    "menuName": "LOG ENTRY 5. Refinery."
+  },
+  {
+    "id": 6,
+    "style": 0,
+    "label": "06 \u00b7 UrbanDevelopment",
+    "group": "Campaign",
+    "x": 210,
+    "y": 242,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT -2.80]  LGN 38.61]  ALT 00034[  ||}}{{|{}",
+      "LOG ENTRY 6. Urban Development.",
+      "ESTIMATED THREAT : 6",
+      ""
+    ],
+    "picture": 7,
+    "music": 2,
+    "atmos": 3,
+    "locationType": 0,
+    "mission": 6,
+    "routes": [
+      18,
+      9
+    ],
+    "menuName": "LOG ENTRY 6. Urban Development."
+  },
+  {
+    "id": 7,
+    "style": 2,
+    "label": "07 \u00b7 AbandonedDepot",
+    "group": "Campaign",
+    "x": 104,
+    "y": 33,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.21]  LGN 37.80]  ALT 00026[  ||{|{}{||",
+      "LOG ENTRY 7. Abandoned Depot.",
+      "ESTIMATED THREAT : 1",
+      ""
+    ],
+    "picture": 5,
+    "music": 5,
+    "atmos": 7,
+    "locationType": 0,
+    "mission": 7,
+    "routes": [
+      2,
+      1
+    ],
+    "menuName": "LOG ENTRY 7. Abandoned Depot."
+  },
+  {
+    "id": 8,
+    "style": 1,
+    "label": "08 \u00b7 Tomb",
+    "group": "Campaign",
+    "x": 542,
+    "y": 151,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 01.52]  LGN 41.20]  ALT 03406[  }{|{}{{}|",
+      "LOG ENTRY 8. Unlisted.",
+      "ESTIMATED THREAT : 8",
+      ""
+    ],
+    "picture": 0,
+    "music": 1,
+    "atmos": 6,
+    "locationType": 0,
+    "mission": 8,
+    "routes": [
+      11,
+      14
+    ],
+    "menuName": "LOG ENTRY 8. Unlisted."
+  },
+  {
+    "id": 9,
+    "style": 3,
+    "label": "09 \u00b7 Tomb",
+    "group": "Campaign",
+    "x": 880,
+    "y": 115,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 00.22]  LGN 40.00]  ALT 00034[  ||{}{{|}}",
+      "LOG ENTRY 9. Temple.",
+      "ESTIMATED THREAT : 8",
+      ""
+    ],
+    "picture": 1,
+    "music": 1,
+    "atmos": 6,
+    "locationType": 0,
+    "mission": 9,
+    "routes": [
+      6,
+      10,
+      14,
+      5
+    ],
+    "menuName": "LOG ENTRY 9. Temple."
+  },
+  {
+    "id": 10,
+    "style": 0,
+    "label": "10 \u00b7 AmmoDepot",
+    "group": "Campaign",
+    "x": 400,
+    "y": 130,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 01.98]  LGN 40.15]  ALT 04230[  {}||{}|{}",
+      "LOG ENTRY 10. Ammunition Depot.",
+      "ESTIMATED THREAT : 6",
+      ""
+    ],
+    "picture": 0,
+    "music": 3,
+    "atmos": 0,
+    "locationType": 0,
+    "mission": 10,
+    "routes": [
+      11,
+      9
+    ],
+    "menuName": "LOG ENTRY 10. Ammunition Depot."
+  },
+  {
+    "id": 11,
+    "style": 2,
+    "label": "11 \u00b7 SatelliteUplink",
+    "group": "Campaign",
+    "x": 488,
+    "y": 12,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 05.00]  LGN 40.73]  ALT 07822[  }{||{||}}",
+      "LOG ENTRY 11. Satellite Uplink Tower.",
+      "ESTIMATED THREAT : 9",
+      ""
+    ],
+    "picture": 11,
+    "music": 4,
+    "atmos": 1,
+    "locationType": 0,
+    "mission": 11,
+    "routes": [
+      10,
+      8
+    ],
+    "menuName": "LOG ENTRY 11. Satellite Uplink Tower."
+  },
+  {
+    "id": 12,
+    "style": 1,
+    "label": "12 \u00b7 DefenseBattery",
+    "group": "Campaign",
+    "x": 770,
+    "y": 202,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 00.49]  LGN 43.02]  ALT 03531[  {}{}{||{}",
+      "LOG ENTRY 12. Defence Battery.",
+      "ESTIMATED THREAT : 7",
+      ""
+    ],
+    "picture": 0,
+    "music": 4,
+    "atmos": 4,
+    "locationType": 0,
+    "mission": 12,
+    "routes": [
+      14,
+      19,
+      17
+    ],
+    "menuName": "LOG ENTRY 12. Defence Battery."
+  },
+  {
+    "id": 13,
+    "style": 0,
+    "label": "13 \u00b7 Dropzone",
+    "group": "Development",
+    "x": 60,
+    "y": 66,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 03.40]  LGN 37.55]  ALT 00211[  {{{}|||}}",
+      "LOG ENTRY 13. Dropzone.",
+      "NO THREAT",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 2,
+    "mission": 13,
+    "routes": [
+      7
+    ],
+    "menuName": "LOG ENTRY 13. Dropzone."
+  },
+  {
+    "id": 14,
+    "style": 0,
+    "label": "14 \u00b7 Tomb",
+    "group": "Campaign",
+    "x": 598,
+    "y": 223,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 00.09]  LGN 41.69]  ALT 00832[  }|}}{{|}}",
+      "LOG ENTRY 14. Temple.",
+      "ESTIMATED THREAT : 9",
+      ""
+    ],
+    "picture": 14,
+    "music": 1,
+    "atmos": 2,
+    "locationType": 0,
+    "mission": 14,
+    "routes": [
+      9,
+      8,
+      12
+    ],
+    "menuName": "LOG ENTRY 14. Temple."
+  },
+  {
+    "id": 15,
+    "style": 3,
+    "label": "15 \u00b7 Tomb",
+    "group": "Campaign",
+    "x": 626,
+    "y": 39,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.11]  LGN 41.89]  ALT 00022[  {{{}{|}||",
+      "LOG ENTRY 15. Tomb Vaults.",
+      "ESTIMATED THREAT : 10",
+      ""
+    ],
+    "picture": 0,
+    "music": 3,
+    "atmos": 6,
+    "locationType": 0,
+    "mission": 15,
+    "routes": [
+      20,
+      21
+    ],
+    "menuName": "LOG ENTRY 15. Tomb Vaults."
+  },
+  {
+    "id": 16,
+    "style": 0,
+    "label": "16 \u00b7 NotUsed",
+    "group": "Development",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 16,
+    "routes": [],
+    "menuName": "NotUsed"
+  },
+  {
+    "id": 17,
+    "style": 2,
+    "label": "17 \u00b7 OperationCentre",
+    "group": "Campaign",
+    "x": 840,
+    "y": 280,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT -0.82]  LGN 43.47]  ALT 02001[  ||{}{{|}}",
+      "LOG ENTRY 17. Operations Centre.",
+      "ESTIMATED THREAT : 9",
+      ""
+    ],
+    "picture": 12,
+    "music": 3,
+    "atmos": 2,
+    "locationType": 0,
+    "mission": 17,
+    "routes": [
+      12
+    ],
+    "menuName": "LOG ENTRY 17. Operations Centre."
+  },
+  {
+    "id": 18,
+    "style": 2,
+    "label": "18 \u00b7 FusionReactor",
+    "group": "Campaign",
+    "x": 272,
+    "y": 107,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 02.45]  LGN 39.19]  ALT 00027[  {|}{|}{|}",
+      "LOG ENTRY 18. Fusion Reactor.",
+      "ESTIMATED THREAT : 3",
+      ""
+    ],
+    "picture": 0,
+    "music": 2,
+    "atmos": 5,
+    "locationType": 0,
+    "mission": 18,
+    "routes": [
+      2,
+      1,
+      6
+    ],
+    "menuName": "LOG ENTRY 18. Fusion Reactor."
+  },
+  {
+    "id": 19,
+    "style": 1,
+    "label": "19 \u00b7 DesalinationPlant",
+    "group": "Campaign",
+    "x": 382,
+    "y": 221,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 02.31]  LGN 42.85]  ALT 00031[  }{{|{|}{{",
+      "LOG ENTRY 19. Desalination Plant.",
+      "ESTIMATED THREAT : 3",
+      ""
+    ],
+    "picture": 2,
+    "music": 2,
+    "atmos": 7,
+    "locationType": 0,
+    "mission": 19,
+    "routes": [
+      20,
+      12
+    ],
+    "menuName": "LOG ENTRY 19. Desalination Plant."
+  },
+  {
+    "id": 20,
+    "style": 0,
+    "label": "20 \u00b7 UrbanDevelopment",
+    "group": "Campaign",
+    "x": 634,
+    "y": 109,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 02.41]  LGN 41.96]  ALT 00051[  {|{}{||{}",
+      "LOG ENTRY 20. Urban Development.",
+      "ESTIMATED THREAT : 9",
+      ""
+    ],
+    "picture": 8,
+    "music": 4,
+    "atmos": 1,
+    "locationType": 0,
+    "mission": 20,
+    "routes": [
+      15,
+      19
+    ],
+    "menuName": "LOG ENTRY 20. Urban Development."
+  },
+  {
+    "id": 21,
+    "style": 4,
+    "label": "21 \u00b7 Spaceport",
+    "group": "Campaign",
+    "x": 790,
+    "y": 45,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 03.99]  LGN 43.22]  ALT 00040[  {}|{|}{}}",
+      "LOG ENTRY 21. Spaceport.",
+      "ESTIMATED THREAT : 15",
+      ""
+    ],
+    "picture": 3,
+    "music": 3,
+    "atmos": 4,
+    "locationType": 3,
+    "mission": 21,
+    "routes": [
+      15
+    ],
+    "menuName": "LOG ENTRY 21. Spaceport."
+  },
+  {
+    "id": 22,
+    "style": 0,
+    "label": "22 \u00b7 Stopover",
+    "group": "Development",
+    "x": 632,
+    "y": 202,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "A travellers rest, with a dark past",
+      "Deep in a forest...",
+      "",
+      ""
+    ],
+    "picture": 13,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 0,
+    "routes": [],
+    "menuName": "Stopover"
+  },
+  {
+    "id": 23,
+    "style": 0,
+    "label": "23 \u00b7 1pl",
+    "group": "Action",
+    "x": 672,
+    "y": 152,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 23,
+    "routes": [],
+    "menuName": "\"Animal Enclosure\""
+  },
+  {
+    "id": 24,
+    "style": 0,
+    "label": "24 \u00b7 1pl",
+    "group": "Development",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 24,
+    "routes": [],
+    "menuName": "1pl"
+  },
+  {
+    "id": 25,
+    "style": 2,
+    "label": "25 \u00b7 1pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 5,
+    "locationType": 1,
+    "mission": 25,
+    "routes": [],
+    "menuName": "\"Reactor\""
+  },
+  {
+    "id": 26,
+    "style": 0,
+    "label": "26 \u00b7 1pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 26,
+    "routes": [],
+    "menuName": "\"Penitentiary\""
+  },
+  {
+    "id": 27,
+    "style": 1,
+    "label": "27 \u00b7 1pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 2,
+    "locationType": 1,
+    "mission": 27,
+    "routes": [],
+    "menuName": "\"Staying Alive\""
+  },
+  {
+    "id": 28,
+    "style": 0,
+    "label": "28 \u00b7 2pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Jarrys was an emperor whose wealth knew no bounds.",
+      "His garden is an example of this opulence.",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 28,
+    "routes": [],
+    "menuName": "\"Garden of Jarrys\""
+  },
+  {
+    "id": 29,
+    "style": 3,
+    "label": "29 \u00b7 2pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 4,
+    "locationType": 1,
+    "mission": 29,
+    "routes": [],
+    "menuName": "\"Lemming Wars #1\""
+  },
+  {
+    "id": 30,
+    "style": 2,
+    "label": "30 \u00b7 2pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 6,
+    "locationType": 1,
+    "mission": 30,
+    "routes": [],
+    "menuName": "\"Power Generator\""
+  },
+  {
+    "id": 31,
+    "style": 3,
+    "label": "31 \u00b7 2pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Asylum : not a pleasant place.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 6,
+    "locationType": 1,
+    "mission": 31,
+    "routes": [],
+    "menuName": "\"The Asylum\""
+  },
+  {
+    "id": 32,
+    "style": 0,
+    "label": "32 \u00b7 2pl",
+    "group": "Development",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 32,
+    "routes": [],
+    "menuName": "2pl"
+  },
+  {
+    "id": 33,
+    "style": 1,
+    "label": "33 \u00b7 3pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 4,
+    "locationType": 1,
+    "mission": 33,
+    "routes": [],
+    "menuName": "\"Big Cheese\""
+  },
+  {
+    "id": 34,
+    "style": 2,
+    "label": "34 \u00b7 3pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 2,
+    "locationType": 1,
+    "mission": 34,
+    "routes": [],
+    "menuName": "\"Escape To Death\""
+  },
+  {
+    "id": 35,
+    "style": 3,
+    "label": "35 \u00b7 3pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 3,
+    "locationType": 1,
+    "mission": 35,
+    "routes": [],
+    "menuName": "\"Bat Mobile\""
+  },
+  {
+    "id": 36,
+    "style": 0,
+    "label": "36 \u00b7 3pl",
+    "group": "Development",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 36,
+    "routes": [],
+    "menuName": "3pl"
+  },
+  {
+    "id": 37,
+    "style": 0,
+    "label": "37 \u00b7 3pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 5,
+    "locationType": 1,
+    "mission": 37,
+    "routes": [],
+    "menuName": "\"Buckminster Park\""
+  },
+  {
+    "id": 38,
+    "style": 0,
+    "label": "38 \u00b7 4pl",
+    "group": "Action",
+    "x": 228,
+    "y": 76,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "(Site of) Coastal Leisure Centre",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 38,
+    "routes": [],
+    "menuName": "\"Leisure Centre\""
+  },
+  {
+    "id": 39,
+    "style": 3,
+    "label": "39 \u00b7 4pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 1,
+    "locationType": 1,
+    "mission": 39,
+    "routes": [],
+    "menuName": "\"Skeletal Hall\""
+  },
+  {
+    "id": 40,
+    "style": 0,
+    "label": "40 \u00b7 4pl",
+    "group": "Action",
+    "x": 168,
+    "y": 12,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "Urban Development Centre",
+      "Award Winning Architectural Layout, 23-JUN-2688",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 2,
+    "locationType": 1,
+    "mission": 40,
+    "routes": [],
+    "menuName": "\"Urban Development\""
+  },
+  {
+    "id": 41,
+    "style": 0,
+    "label": "41 \u00b7 4pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 6,
+    "locationType": 1,
+    "mission": 41,
+    "routes": [],
+    "menuName": "\"Shopping Mall\""
+  },
+  {
+    "id": 42,
+    "style": 2,
+    "label": "42 \u00b7 4pl",
+    "group": "Action",
+    "x": 512,
+    "y": 194,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "LAT 04.98]  LGN 38.33]  ALT 00034[  {|{}{||{}",
+      "Worldmap description here.",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 4,
+    "locationType": 1,
+    "mission": 42,
+    "routes": [],
+    "menuName": "\"Lemming Wars #2\""
+  },
+  {
+    "id": 43,
+    "style": 0,
+    "label": "Training Zone 1",
+    "group": "Training",
+    "x": 112,
+    "y": 143,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 43,
+    "routes": [],
+    "menuName": "\"Exploration\""
+  },
+  {
+    "id": 44,
+    "style": 0,
+    "label": "Training Zone 2",
+    "group": "Training",
+    "x": 112,
+    "y": 143,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 44,
+    "routes": [],
+    "menuName": "\"Obstacles\""
+  },
+  {
+    "id": 45,
+    "style": 0,
+    "label": "Training Zone 3",
+    "group": "Training",
+    "x": 112,
+    "y": 143,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 45,
+    "routes": [],
+    "menuName": "\"Fire Fight\""
+  },
+  {
+    "id": 46,
+    "style": 0,
+    "label": "Training Zone 4",
+    "group": "Training",
+    "x": 112,
+    "y": 143,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 46,
+    "routes": [],
+    "menuName": "\"Throwing Range\""
+  },
+  {
+    "id": 47,
+    "style": 0,
+    "label": "Training Zone 5",
+    "group": "Training",
+    "x": 112,
+    "y": 143,
+    "hitWidth": 20,
+    "hitHeight": 10,
+    "legend": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "picture": 0,
+    "music": 0,
+    "atmos": 0,
+    "locationType": 1,
+    "mission": 47,
+    "routes": [],
+    "menuName": "\"Sentry Duty\""
+  }
+]
