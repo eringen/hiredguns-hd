@@ -6,7 +6,6 @@
     "test:multiplayer": "node --test tools/test-multiplayer.mjs"
   },
   "dependencies": {
-    "three": "^0.187.0",
     "ws": "8.23.0"
   }
 }
