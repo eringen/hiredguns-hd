@@ -1,6 +1,8 @@
+import {designSurfaces} from './design-surfaces.mjs';
+import {designDecor} from './design-decor.mjs';
 import {createExplosions} from './hd-explosions.mjs';
 import {createDamageOverlay} from './hd-damage.mjs';
-import {appliedAppearance,applyAppearance} from './hd-appearance.mjs';
+import {applyAppearance} from './hd-appearance.mjs';
 import {createRain} from './hd-rain.mjs';
 import {GLTFLoader} from './vendor/three/addons/loaders/GLTFLoader.js';
 import {cameraMotion,scalarMotion,pushableMotion,projectileMotion} from './hd-motion.mjs';
@@ -143,7 +145,7 @@ vSpecularIntensityMapUv=(specularIntensityMapTransform*vec3(hgGroundUv,1.0)).xy;
     materials[name]=material;
   }));
   materials.doorUpper=materials.doors.clone();materials.doorLower=materials.doors.clone();
-  const project=(new URLSearchParams(location.search).has('editorPreview') ? await appliedAppearance(level.artId??level.number) : null) ?? level.presentation.project;
+  const project=level.presentation.project;
   const appearance=project?await applyAppearance({project,materials,scene,renderer,getCamera:()=>camera}):null;
   // Editor world-mapped column textures must travel with the piston too.
   const columnCompile=materials.column.onBeforeCompile,columnKey=materials.column.customProgramCacheKey();
@@ -173,6 +175,10 @@ diffuseColor.rgb*=.91+.09*ripple;
 diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
   };
   materials.water.customProgramCacheKey=()=>waterKey+'-surface-ripples-v1';
+  const designed=await designSurfaces(level,materials,renderer);
+  await designDecor({level,scene,surfaces:designed});
+  let designCell=-1;
+  const shieldMaterial=new THREE.MeshBasicMaterial({color:0x55bbff,transparent:true,opacity:.18,wireframe:true});
   const panels=new Map(),itemIcons=new Map();
   await Promise.all([...new Set(equipment.items.filter(Boolean).map(item=>item.image))].map(async id=>{
     const image=new Image();image.src='art/item'+id+'.png';await image.decode();itemIcons.set(id,image);
@@ -226,7 +232,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     const pool=world.userData.meshPool??= [];
     let m=pool[meshCursor++];
     if(!m){m=new THREE.Mesh(geometry,material);pool.push(m);world.add(m);}
-    m.geometry=geometry;m.material=material;m.visible=true;
+    m.geometry=geometry;m.material=designed.bind(material,designCell,geometry===cube);m.visible=true;
     // Pool slots change roles as visible cells shift: never retain panel rotation.
     m.rotation.set(0,0,0);
     m.userData.columnTravel=0;
@@ -292,6 +298,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     for(let z=Math.max(0,Math.floor(Math.min(player.floor,pose.floor))-drawDistance);z<=Math.min(level.height-1,Math.ceil(Math.max(player.floor,pose.floor))+drawDistance);z++)
       for(let y=Math.max(0,player.y-drawDistance);y<=Math.min(level.depth-1,player.y+drawDistance);y++)
         for(let x=Math.max(0,player.x-drawDistance);x<=Math.min(level.width-1,player.x+drawDistance);x++){
+          designCell=(z*level.depth+y)*level.width+x;
           const c=level.cell(x,y,z),door=doorPoses.get((z*level.depth+y)*level.width+x);
           const b=c.blockType===null&&door&&door.opening<1?door.type:c.blockType;
           // Fully buried solid cells cannot contribute a visible surface.
@@ -330,10 +337,11 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
           if(c.terrain&32){const aux=c.terrain>>>28;if(aux===0)box('monster',x,(lift?lift.pose.floor:z)+.2,y,.35,.4,.35);else if((aux===7||aux>=14)&&!characters.some(c=>!c.player.fitness&&c.player.x===x&&c.player.y===y&&c.player.floor===z))box('metal',x,(lift?lift.pose.floor:z)+.08,y,.5,.12,.3);}
           if(inventory.at(x,y,z)) box('item',x,(lift?lift.pose.floor:z)+.12,y,.22,.22,.22);
           const monster=battle.at(x,y,z);
-          if(monster) mesh(body,monster.hitFlash?white:materials.monster,x,z+.48,y);
+          if(monster) {mesh(body,monster.hitFlash?white:materials.monster,x,z+.48,y);if(monster.shield>0)mesh(body,shieldMaterial,x,z+.48,y,1.15,1.15,1.15);}
           if(battle.grenadeAt(x,y,z))box('item',x,z+.2,y,.12,.12,.12);
 
         }
+    designCell=-1;
     // One telescoping hydraulic support follows the same pose as the platform.
     // It also fills the departing cell during descent until the platform arrives.
     for(const {lift,pose:lp} of lifts){

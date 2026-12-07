@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {environmentEditor} from './environment-editor.mjs';
+import {createEnvironment} from './hd-environment.mjs';
 export async function applyAppearance({project,materials,scene,renderer,getCamera}){
 const originals=new Map(Object.values(materials).map(m=>[m,{map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap,roughness:m.roughness,onBeforeCompile:m.onBeforeCompile}]));
 const loaded=new Map(),loader=new THREE.TextureLoader();
@@ -38,11 +38,7 @@ teOverlayUv=teAlign(${s.overlay.mapping==='world'?'teSurface':'uv'},teOverlay);`
     const version=++revision;mat.customProgramCacheKey=()=> 'editor-'+name+'-'+version;mat.needsUpdate=true;
   }
 
-for(const name of Object.keys(project.surfaces))await apply(name);
-const panel=document.createElement('div');
-const environment=environmentEditor({panel,scene,renderer,getCamera,getProject:()=>project,message:()=>{}});
+for(const name of Object.keys(project.surfaces??{}))await apply(name);
+const environment=createEnvironment({scene,renderer,getCamera,getProject:()=>project});
 await environment.reload();return environment;
-}
-export async function appliedAppearance(map){
-return new Promise(resolve=>{const request=indexedDB.open('hiredguns-texture-editor',1);request.onupgradeneeded=()=>request.result.createObjectStore('projects');request.onerror=()=>resolve(null);request.onsuccess=()=>{const db=request.result,r=db.transaction('projects').objectStore('projects').get('applied:'+map);r.onsuccess=()=>{resolve(r.result??null);db.close();};r.onerror=()=>{resolve(null);db.close();};};});
 }

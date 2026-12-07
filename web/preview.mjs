@@ -1,3 +1,5 @@
+import {loadFootstepAudio} from './footsteps.mjs';
+import {loadMapDraft} from './map-drafts.mjs';
 import {createHDRenderer} from './hd-renderer.mjs';
 import {loadSpriteSheet} from './sprite-png.mjs';
 import {SHAKE_TABLE,advanceEffects,syncEffects} from './effects.mjs';
@@ -72,7 +74,7 @@ async function start() {
   if(handheld && portrait.matches) await new Promise(resolve=>portrait.addEventListener('change',resolve,{once:true}));
   const room=new URLSearchParams(location.search).get('room');
   let onlineCommand,watchChart=false,shareChart;
-  if(!room && performance.getEntriesByType('navigation')[0]?.type==='reload') {
+  if(!room && !new URLSearchParams(location.search).has('editorPreview') && performance.getEntriesByType('navigation')[0]?.type==='reload') {
     history.replaceState(null,'',location.pathname);
     sessionStorage.removeItem('hiredguns.frontVisited');
   }
@@ -325,7 +327,8 @@ async function start() {
     'maps/' + entry.id + '.json', 'art/file-colors.json', prefix+'terrain.json'
   ].map(load));
   const palette=Uint8Array.from(JSON.parse(new TextDecoder().decode(paletteBytes)));
-  const level=readLevel(JSON.parse(new TextDecoder().decode(map)));
+  const mapDocument=(!room && params.has('editorPreview') ? await loadMapDraft(entry.id) : null)??JSON.parse(new TextDecoder().decode(map));
+  const level=readLevel(mapDocument);
   level.artId=entry.id;
   const skies=await missionSky(load,level);
   const wetColors=new Map(),litColors=new Map();
@@ -406,6 +409,7 @@ async function start() {
   const effects=['','NewGun1','NewGun2','GunEmpty','GunReload','EggHatch','','Explosion','LaserCrack','Arc','Cast','NaomiLauncher','MountedMinigun'];
   const atmosName=level.presentation.ambience??'Atmos'+String(entry.atmos).padStart(2,'0');
   const samples=await loadAudio([...new Set(['Footstep','Bump','GunReload',...effects,...extraSamples,'DoorOpening','DoorClosed','Button','BlockSlide','Teleport',atmosName,'UnderwaterAmbience'].filter(Boolean))]);
+  Object.assign(samples,await loadFootstepAudio(level));
   samples.step=samples.Footstep;samples.bump=samples.Bump;samples.reload=samples.GunReload;
   const sound=movementAudio(samples);
   let shakeFrame=0;
@@ -1188,7 +1192,7 @@ async function start() {
         if(event.shake) shake(event.shake);
         if(!sound.ready()) continue;
         const name=event.name || effects[event.sample];
-        if(name && name!=='DoorOpening' && name!=='DoorClosed') sound(name,event.period,event.channel??0,event.key===undefined?event.volume??63:machineryVolume(event.key,63),event.key===undefined?0:machineryPan(event.key));
+        if(name && name!=='DoorOpening' && name!=='DoorClosed') sound(name,event.period,event.channel??0,event.key===undefined?event.volume??63:machineryVolume(event.key,63),event.key===undefined?event.pan??0:machineryPan(event.key),event.effect);
       }
     },view=>missionUI.restoreChart(view));
     return;

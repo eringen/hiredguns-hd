@@ -26,6 +26,7 @@ export function validateDesign(map) {
     if(m.footstep!==undefined&&!['auto','stone','dirt','metal','water','silent'].includes(m.footstep))fail('invalid footstep profile');
     if(m.contact!==undefined&&typeof m.contact!=='string')fail('invalid contact sample');
     const t=m.mapping??{};
+    if(t.projection!==undefined&&!['planar','box'].includes(t.projection))fail('invalid texture projection');
     if(!['world','cell','group'].includes(t.space??'world') || (t.scale!==undefined&&!vector(t.scale,2,.01,1000)) || (t.offset!==undefined&&!vector(t.offset,2,-10000,10000)) || (t.rotation!==undefined&&!number(t.rotation,-36000,36000)))fail('invalid mapping for '+id);
   }
   for(const a of list(d.surfaces??[],'surfaces',4096)){
