@@ -43,5 +43,6 @@ export async function designDecor({level,scene,surfaces,editor=false}){
       if(e.kind==='monster'&&e.shield){const shield=new THREE.Mesh(new THREE.SphereGeometry(.25,12,8),new THREE.MeshBasicMaterial({color:0x55bbff,wireframe:true,transparent:true,opacity:.4}));shield.position.y=.4;group.add(shield);}
     }
   }
+  root.dispose=()=>{const geometries=new Set(),materials=new Set(),textures=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of o.material?(Array.isArray(o.material)?o.material:[o.material]):[]){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});for(const t of textures)t.dispose();for(const m of materials)m.dispose();for(const g of geometries)g.dispose();basic.dispose();scene.remove(root);};
   return root;
 }

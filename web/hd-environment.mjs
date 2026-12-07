@@ -38,6 +38,7 @@ export function createEnvironment({scene,renderer,getCamera,getProject}){
       if(size.x!==lastWidth||size.y!==lastHeight){composer.setSize(size.x,size.y);lastWidth=size.x;lastHeight=size.y;}
       renderPass.camera=getCamera();bloomPass.strength=Math.max(0,Math.min(3,Number(settings.strength)||0));composer.render();
     },
-    async reload(){draw();await loadSky();}
+    async reload(){draw();await loadSky();},
+    dispose(){clear();scene.remove(group);circle.dispose();quad.dispose();sky?.dispose();for(const pass of composer?.passes??[])pass.dispose?.();composer?.dispose();}
   };
 }

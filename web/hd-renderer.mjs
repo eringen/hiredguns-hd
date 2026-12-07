@@ -176,8 +176,9 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
   };
   materials.water.customProgramCacheKey=()=>waterKey+'-surface-ripples-v1';
   const designed=await designSurfaces(level,materials,renderer);
-  await designDecor({level,scene,surfaces:designed});
+  const decorations=await designDecor({level,scene,surfaces:designed});
   let designCell=-1;
+  const liftSurfaceKeys=new Map(level.lifts.map(lift=>[lift,lift.key]));
   const shieldMaterial=new THREE.MeshBasicMaterial({color:0x55bbff,transparent:true,opacity:.18,wireframe:true});
   const panels=new Map(),itemIcons=new Map();
   await Promise.all([...new Set(equipment.items.filter(Boolean).map(item=>item.image))].map(async id=>{
@@ -235,12 +236,12 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     m.geometry=geometry;m.material=designed.bind(material,designCell,geometry===cube);m.visible=true;
     // Pool slots change roles as visible cells shift: never retain panel rotation.
     m.rotation.set(0,0,0);
-    m.userData.columnTravel=0;
-    m.onBeforeRender=()=>{if(m.material===flameMaterial)flamePower.value=m.userData.firePower??1;if(m.material===materials.column)columnTravel.value=m.userData.columnTravel;};
+    m.userData.columnTravel=0;m.userData.columnMaterial=material===materials.column;
+    m.onBeforeRender=()=>{if(m.material===flameMaterial)flamePower.value=m.userData.firePower??1;if(m.userData.columnMaterial)columnTravel.value=m.userData.columnTravel;};
     m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m;
   }
-  function box(kind,x,y,z,sx=1,sy=1,sz=1){
-    return mesh(cube,materials[kind],x,y,z,sx,sy,sz);
+  function box(kind,x,y,z,sx=1,sy=1,sz=1,key=designCell){
+    const previous=designCell;designCell=key;const result=mesh(cube,materials[kind],x,y,z,sx,sy,sz);designCell=previous;return result;
   }
   const movingGeometry=new Set();
   function fixedTextureHeight(mesh,repeat,offset=0){
@@ -304,7 +305,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
           // Fully buried solid cells cannot contribute a visible surface.
           if(b===0 && [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].every(([dx,dy,dz])=>cell(x+dx,y+dy,z+dz)?.blockType===0))continue;
           const lift=lifts.find(({lift})=>lift.key===(z*level.depth+y)*level.width+x);
-          if(c.floorType!==null && c.floorType!==1) box(lift?'elevator':c.floorType===0&&cell(x,y,z+1)?.blockType!==0?'ground':'floors',x,(lift?lift.pose.floor:z)-.025,y,1,.08,1);
+          if(c.floorType!==null && c.floorType!==1) box(lift?'elevator':c.floorType===0&&cell(x,y,z+1)?.blockType!==0?'ground':'floors',x,(lift?lift.pose.floor:z)-.025,y,1,.08,1,lift?liftSurfaceKeys.get(lift.lift):designCell);
           // Bare outdoor bedrock is walkable too: it needs the same continuous ground UVs.
           if(c.floorType===null && b!==0 && cell(x,y,z-1)?.blockType===0)box(config.ground&&cell(x,y,z+1)?.blockType!==0?'ground':'floors',x,z-.01,y,1,.05,1);
           if(b!==0 && cell(x,y,z+1)?.blockType===0)box('ceiling',x,z+.985,y,1,.025,1);
@@ -484,5 +485,5 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
       if(icon){const scale=Math.min(112/icon.width,112/icon.height);ctx.drawImage(icon,72-icon.width*scale/2,264-icon.height*scale/2,icon.width*scale,icon.height*scale);}
     }
   }
-  return {render,weather:!!rain,animating:(p,now)=>(characters.some(c=>c.player!==p&&!c.player.exited&&(c.player.fitness||!c.deathFinished))&&views.get(p)?.userData.characterFrame!==Math.floor(now/33))||explosions.active()||(flameTrails.size>0 && views.get(p)?.userData.fireFrame!==Math.floor(now/33))||(views.get(p)?.userData.fires?.length>0 && views.get(p).userData.fireFrame!==Math.floor(now/33))||(views.get(p)?.userData.hasWater && views.get(p).userData.waterFrame!==Math.floor(now/33))||damageOverlay.active(p,now)||views.get(p)?.userData.lightsAnimating||doorMotion.active()||blocks.active(now)||characters.some(c=>characterMotion.active(c.player,now))||motion.active(p,now)||liftViews.some(lift=>liftMotion.active(lift,now)),dispose(){explosions.dispose();flamePlane.dispose();flameMaterial.dispose();damageOverlay.dispose();for(const c of characters){c.mixer.stopAllAction();c.actor.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const value of Object.values(m))if(value?.isTexture)value.dispose();m.dispose();}}});}skyTexture?.dispose();rain?.dispose();renderer.dispose();for(const geometry of movingGeometry)geometry.dispose();lampHousing.dispose();lampGlow.dispose();panelPlane.dispose();for(const m of panels.values()){m.map.dispose();m.dispose();}cube.dispose();body.dispose();white.dispose();for(const m of Object.values(materials)){m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.bumpMap?.dispose();m.specularIntensityMap?.dispose();m.dispose();}}};
+  return {render,weather:!!rain,animating:(p,now)=>(characters.some(c=>c.player!==p&&!c.player.exited&&(c.player.fitness||!c.deathFinished))&&views.get(p)?.userData.characterFrame!==Math.floor(now/33))||explosions.active()||(flameTrails.size>0 && views.get(p)?.userData.fireFrame!==Math.floor(now/33))||(views.get(p)?.userData.fires?.length>0 && views.get(p).userData.fireFrame!==Math.floor(now/33))||(views.get(p)?.userData.hasWater && views.get(p).userData.waterFrame!==Math.floor(now/33))||damageOverlay.active(p,now)||views.get(p)?.userData.lightsAnimating||doorMotion.active()||blocks.active(now)||characters.some(c=>characterMotion.active(c.player,now))||motion.active(p,now)||liftViews.some(lift=>liftMotion.active(lift,now)),dispose(){decorations.dispose();designed.dispose();appearance?.dispose();shieldMaterial.dispose();explosions.dispose();flamePlane.dispose();flameMaterial.dispose();damageOverlay.dispose();for(const c of characters){c.mixer.stopAllAction();c.actor.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const value of Object.values(m))if(value?.isTexture)value.dispose();m.dispose();}}});}skyTexture?.dispose();rain?.dispose();renderer.dispose();for(const geometry of movingGeometry)geometry.dispose();lampHousing.dispose();lampGlow.dispose();panelPlane.dispose();for(const m of panels.values()){m.map.dispose();m.dispose();}cube.dispose();body.dispose();white.dispose();for(const m of Object.values(materials)){m.map?.dispose();m.normalMap?.dispose();m.roughnessMap?.dispose();m.bumpMap?.dispose();m.specularIntensityMap?.dispose();m.dispose();}}};
 }

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {readLevel,formatLevel} from '/level.mjs';
-import {cellKey,cellPosition,validateDesign} from '/level-design.mjs';
+import {cellKey,cellPosition} from '/level-design.mjs';
 import {saveMapDraft} from '/map-drafts.mjs';
 
 export function levelEditor({panel,mapId,mapDocument,equipment,scene,renderer,getCamera,getProject,message}){
@@ -48,7 +48,7 @@ export function levelEditor({panel,mapId,mapDocument,equipment,scene,renderer,ge
   let selection=[mapDocument.starts[0]?[mapDocument.starts[0].x,mapDocument.starts[0].y,mapDocument.starts[0].floor]:[0,0,0]],history=[];
   const current=()=>({...mapDocument,presentation:{...mapDocument.presentation,project:getProject()}});
   const design=()=>mapDocument.design??={version:1,groups:{},materials:{},surfaces:[],cells:[],entities:[],audio:{characters:{}}};
-  function edit(fn){const old=structuredClone(mapDocument);try{fn();validateDesign(mapDocument);history.push(old);if(history.length>20)history.shift();refresh();message('Draft updated. Rebuild preview or play to see changes; export JSON to keep them in the project.');}catch(e){replace(old);message(e.message);}}
+  function edit(fn){const old=structuredClone(mapDocument);try{fn();readLevel(mapDocument);history.push(old);if(history.length>20)history.shift();refresh();message('Draft updated. Rebuild preview or play to see changes; export JSON to keep them in the project.');}catch(e){replace(old);message(e.message);}}
   function replace(value){for(const k of Object.keys(mapDocument))delete mapDocument[k];Object.assign(mapDocument,value);refresh();}
   function options(id,entries){const previous=$(id).value;$(id).replaceChildren(...entries.map(([v,t])=>new Option(t,v)));$(id).value=previous;}
   const selectedGroup=()=>Object.entries(design().groups??{}).find(([,g])=>JSON.stringify(g.cells)===JSON.stringify(selection))?.[0];
@@ -114,5 +114,5 @@ export function levelEditor({panel,mapId,mapDocument,equipment,scene,renderer,ge
   refresh();kindChanged();
   // Exposed for browser verification and scripted authoring; same validation as UI.
   window.levelEditor={getDocument:()=>structuredClone(current()),get selection(){return structuredClone(selection);},select(cells){selection=structuredClone(cells);refresh();}};
-  return {persist,current,importDocument(value){readLevel(value);history.push(structuredClone(mapDocument));replace(value);},exportDocument(){return formatLevel(current());}};
+  return {persist,current,importDocument(value){readLevel(value);history.push(structuredClone(mapDocument));replace(value);},exportDocument(){const data=current();readLevel(data);return formatLevel(data);}};
 }

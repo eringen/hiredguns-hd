@@ -2,7 +2,7 @@ import {levelEditor} from './level-editor.mjs';
 import {environmentEditor} from './environment-editor.mjs';
 import * as THREE from 'three';
 
-export async function textureEditor({materials,mapId,mapDocument,equipment,level,scene,renderer,getCamera}){
+export async function textureEditor({materials,mapId,mapDocument,equipment,level,scene,renderer,getCamera,onSurfaceChange=()=>{}}){
   const panel=document.createElement('aside');panel.id='texture-editor';
   panel.innerHTML=`<h2>Surface editor</h2><small>Level ${mapId} · changes are a preview until exported</small>
   <label>Surface <select id="te-surface"></select></label>
@@ -61,7 +61,7 @@ vRoughnessMapUv=teUv;
 teOverlayUv=teAlign(${s.overlay.mapping==='world'?'teSurface':'uv'},teOverlay);`);
       if(overlay){shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 teOverlayUv;uniform sampler2D teDecal;uniform float teOpacity;');shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec4 teLayer=texture2D(teDecal,teOverlayUv);diffuseColor.rgb=mix(diffuseColor.rgb,teLayer.rgb,teLayer.a*teOpacity);');}
     };
-    const version=++revision;mat.customProgramCacheKey=()=> 'editor-'+name+'-'+version;mat.needsUpdate=true;
+    const version=++revision;mat.customProgramCacheKey=()=> 'editor-'+name+'-'+version;mat.needsUpdate=true;onSurfaceChange();
   }
   function show(){const s=spec(),layer=s[$('layer').value];for(const key of ['scale','x','y','angle','opacity','mapping'])$(key).value=layer[key];$('rough').value=s.roughness;$('channel').disabled=$('layer').value==='overlay';if($('channel').disabled)$('channel').value='color';}
   for(const key of ['scale','x','y','angle','opacity','mapping','rough'])$(key).oninput=async()=>{const s=spec(),layer=s[$('layer').value];if(key==='rough')s.roughness=Number($(key).value);else layer[key]=key==='mapping'?$(key).value:Number($(key).value);if(!Number.isFinite(layer.scale)||layer.scale<=0)return;await apply($('surface').value);};
@@ -72,7 +72,7 @@ teOverlayUv=teAlign(${s.overlay.mapping==='world'?'teSurface':'uv'},teOverlay);`
   $('apply').onclick=async()=>{try{await authoring.persist();location.assign('/?map='+mapId+'&squad=0,1,2,3&editorPreview=1');}catch(e){message(e.message);}};
   $('export').onclick=()=>{try{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([authoring.exportDocument()],{type:'application/json'}));a.href=url;a.download=mapId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Exported the whole map, including design, materials, sounds and placements.');}catch(e){message(e.message);}};
   $('import').onchange=async()=>{try{const file=$('import').files[0];if(!file)return;const value=JSON.parse(await file.text());const document=value.terrain?value:{...mapDocument,presentation:{...mapDocument.presentation,project:value}};authoring.importDocument(document);project=structuredClone(document.presentation?.project??{version:1,map:mapId,surfaces:{}});await authoring.persist();location.reload();}catch(e){message(e.message);}};
-  $('reset').onclick=()=>{const name=$('surface').value,mat=materials[name];Object.assign(mat,originals.get(mat));mat.needsUpdate=true;delete project.surfaces[name];show();message('Restored '+name);};
+  $('reset').onclick=()=>{const name=$('surface').value,mat=materials[name];Object.assign(mat,originals.get(mat));mat.needsUpdate=true;delete project.surfaces[name];onSurfaceChange();show();message('Restored '+name);};
   const ray=new THREE.Raycaster();renderer.domElement.addEventListener('pointerdown',e=>{if(panel.querySelector('#ee-paint')?.checked||!e.shiftKey||!e.altKey)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),getCamera());const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh);if(!hit)return;const mat=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material;const name=Object.keys(materials).find(n=>materials[n]===mat);if(name){$('surface').value=name;show();message('Selected '+name+'. Changes affect this surface type throughout the level.');}},true);
   const environment=environmentEditor({panel,scene,renderer,getCamera,getProject:()=>project,message});
   await environment.reload();

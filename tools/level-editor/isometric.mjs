@@ -166,7 +166,7 @@ const decorations=await designDecor({level,scene,surfaces:designed,editor:true})
 const cube=new THREE.BoxGeometry(1,1,1);
 function box(group,x,y,z,w,h,d,mat,kind){let geometry=cube;
  if(mat===ground||mat===caps){geometry=cube.clone();const uv=geometry.attributes.uv,position=geometry.attributes.position,normal=geometry.attributes.normal;for(let i=0;i<uv.count;i++)if(Math.abs(normal.getY(i))>.5)uv.setXY(i,(x+position.getX(i)*w)/3,(z+position.getZ(i)*d)/3);uv.needsUpdate=true;}
- const m=new THREE.Mesh(geometry,designed.bind(mat,designCell,true));m.userData.cellKey=designCell;m.userData.floorSurface=w>=.99&&d>=.99&&h<=.08;m.receiveShadow=true;m.castShadow=!(Array.isArray(mat)?mat.some(m=>m.transparent):mat.transparent);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);if(kind==='wall')wallMeshes.push(m);count++;return m;}
+ const m=new THREE.Mesh(geometry,designed.bind(mat,designCell,true,group.rotation.y));m.userData.cellKey=designCell;m.userData.floorSurface=w>=.99&&d>=.99&&h<=.08;m.receiveShadow=true;m.castShadow=!(Array.isArray(mat)?mat.some(m=>m.transparent):mat.transparent);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);if(kind==='wall')wallMeshes.push(m);count++;return m;}
 function cell(x,y,z){return x<0||y<0||z<0||x>=level.width||y>=level.depth||z>=level.height?null:level.cell(x,y,z);}
 // Equates.i: stair directions N/E/S/W; high end points in that direction.
 function stairsAt(group,x,y,direction){const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][direction];for(let step=0;step<5;step++){const h=(step+1)/5,offset=step/5-.4;box(group,x+dx*offset,h/2,y+dy*offset,dx?.2:1,h,dy?.2:1,[stairRisers,stairRisers,stairTreads,metal,stairRisers,stairRisers]);}}
@@ -175,7 +175,7 @@ for(let z=0;z<level.height;z++){
  for(let y=0;y<level.depth;y++)for(let x=0;x<level.width;x++){
   designCell=(z*level.depth+y)*level.width+x;
   const c=cell(x,y,z),b=c.blockType;
-  if(textureConfig.ceiling&&b!==0&&cell(x,y,z+1)?.blockType===0){const roof=new THREE.Mesh(new THREE.PlaneGeometry(1,1),ceiling);roof.rotation.x=Math.PI/2;roof.position.set(x,.99,y);roof.visible=false;group.add(roof);ceilingMeshes.push(roof);}
+  if(textureConfig.ceiling&&b!==0&&cell(x,y,z+1)?.blockType===0){const roof=new THREE.Mesh(new THREE.PlaneGeometry(1,1),designed.bind(ceiling,designCell));roof.userData.cellKey=designCell;roof.rotation.x=Math.PI/2;roof.position.set(x,.99,y);roof.visible=false;group.add(roof);ceilingMeshes.push(roof);}
   const nearStairs=(textureConfig.stairWalls||textureConfig.landings)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const n=cell(x+dx,y+dy,z);if(!n)return false;const a=(n.terrain&32)?n.terrain>>>28:null;return (n.blockType>=16&&n.blockType<=19)||(a>=8&&a<=11);});
   const wallMaterial=nearStairs?stairWalls:walls,paving=nearStairs?landings:floors;
   const container=c.terrain>>>28,itemId=c.contents&255;
@@ -219,8 +219,10 @@ const liftMaterial=elevator;
 const liftActors=liftDefs.map((def,i)=>{
  const x=def.key%level.width,y=Math.floor(def.key/level.width)%level.depth;
  const root=new THREE.Group();scene.add(root);
+ designCell=def.key;
  const platform=box(root,x,def.height,y,.94,.12,.94,liftMaterial);
  for(const side of [-1,1])box(root,x+side*.4,def.height+.075,y,.045,.025,.88,new THREE.MeshPhysicalMaterial({color:0xffce63,emissive:0xa77513}));
+ designCell=-1;
  // Rails show the original shaft travel; the platform and its edge lights move together.
  const rails=new THREE.Group();scene.add(rails);
  for(const side of [-1,1])box(rails,x+side*.46,(def.min+def.max)/2,y+.45,.045,def.max-def.min+.2,.045,metal);
@@ -343,7 +345,7 @@ let editorView=null;
 {
   $('occlusion').checked=false;
   const {textureEditor}=await import('./texture-editor.mjs');
-  editorView=await textureEditor({materials,mapId,mapDocument,equipment,level,scene,renderer,getCamera:()=>camera});
+  editorView=await textureEditor({materials,mapId,mapDocument,equipment,level,scene,renderer,getCamera:()=>camera,onSurfaceChange:()=>designed.refresh()});
 }
 const soldier=await addSoldier({scene,level,getCamera:()=>camera,controls,character:equipment.characters.find(c=>c.name.toLowerCase().includes("cheule"))??equipment.characters[0]});window.levelViewer.soldier=soldier;let characterTime=0;
 renderer.setAnimationLoop(time=>{restoreOcclusion();const dt=Math.min((time-characterTime)/1000,.05);characterTime=time;soldier.update(dt);sun.target.position.copy(soldier.actor.position);sun.position.copy(soldier.actor.position).add(new THREE.Vector3(-12,22,10));updateWallLights(dt);animateLifts(time);animateDoors(time);animatePortals(time);updateAmbience();controls.update();revealCharacter();if(editorView)editorView.render();else renderer.render(scene,camera);});
