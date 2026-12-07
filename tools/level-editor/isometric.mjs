@@ -2,7 +2,6 @@ import {designSurfaces} from '/game/design-surfaces.mjs';
 import {designDecor} from '/game/design-decor.mjs';
 import {loadMapDraft} from '/game/map-drafts.mjs';
 import {loadAudio,ambientAudio,environmentSound} from '/game/samples.mjs';
-import {addSoldier} from './isometric-character.mjs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {readLevel} from '/game/level.mjs';
@@ -62,8 +61,7 @@ renderer.domElement.addEventListener('pointerup',event=>{
 renderer.domElement.addEventListener('pointercancel',()=>{touchStart=null;lastTap=null;},true);
 controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.49;controls.minZoom=.35;controls.maxZoom=8;controls.minDistance=5;controls.maxDistance=80;
 const ambient=new THREE.HemisphereLight(0x929fc2,0x303345,1.26);scene.add(ambient);
-const sun=new THREE.DirectionalLight(0x8996c4,.65);sun.position.set(-15,30,10);sun.castShadow=true;
-sun.shadow.camera.layers.set(1);sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:75});sun.shadow.bias=-.00015;sun.shadow.normalBias=.025;sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);
+const sun=new THREE.DirectionalLight(0x8996c4,.65);sun.position.set(-15,30,10);scene.add(sun,sun.target);
 const rim=new THREE.DirectionalLight(0x7186b6,.25);rim.position.set(12,18,-18);scene.add(rim);
 $('shadows').onchange=()=>{renderer.shadowMap.enabled=$('shadows').checked;scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])m.needsUpdate=true;});};
 const prefix=`styles/${level.style}/`;
@@ -274,79 +272,18 @@ function animateDoors(time){const dt=Math.min((time-previousDoorTime)/1000,.05);
   a.upper.scale.y=a.lower.scale.y=Math.max(.001,h);a.upper.position.y=.92-h/2;a.lower.position.y=.08+h/2;
  }
 }
-const occlusionMeshes=[];
-scene.traverse(o=>{if(o.isMesh&&!o.material?.transparent)occlusionMeshes.push(o);});
-const hiddenCells=new Set(),cameraPoint=new THREE.Vector3();
-const auraBounds=new THREE.Box3(),auraCorner=new THREE.Vector3();
-const auraUniforms={auraFeet:{value:new THREE.Vector2()},auraHead:{value:new THREE.Vector2()},auraRadius:{value:30},auraDepth:{value:1},auraPosition:{value:new THREE.Vector2()},auraCameraDirection:{value:new THREE.Vector2()}};
-const auraMaterials=new WeakMap(),bufferSize=new THREE.Vector2();
-function fadeMaterial(original){if(auraMaterials.has(original))return auraMaterials.get(original);
- const mat=original.clone();mat.transparent=true;mat.depthWrite=true;mat.alphaHash=false;
- mat.onBeforeCompile=shader=>{original.onBeforeCompile(shader,renderer);Object.assign(shader.uniforms,auraUniforms);
- shader.vertexShader=shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 auraWorldPosition;').replace('#include <project_vertex>', '#include <project_vertex>\nauraWorldPosition=(modelMatrix*vec4(transformed,1.0)).xyz;');
- shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
- varying vec3 auraWorldPosition;
- uniform vec2 auraPosition;uniform vec2 auraCameraDirection;
- uniform vec2 auraFeet;uniform vec2 auraHead;uniform float auraRadius;uniform float auraDepth;
- `).replace('#include <alphahash_fragment>',`
- vec2 segment=auraHead-auraFeet;
- float along=clamp(dot(gl_FragCoord.xy-auraFeet,segment)/max(dot(segment,segment),1.0),0.0,1.0);
- float distanceToBody=length(gl_FragCoord.xy-(auraFeet+along*segment));
- float auraOpacity=mix(.02,1.0,smoothstep(auraRadius*.4,auraRadius,distanceToBody));
- if(gl_FragCoord.z<auraDepth && dot(auraWorldPosition.xz-auraPosition,auraCameraDirection)>0.0)diffuseColor.a*=auraOpacity;
- #include <alphahash_fragment>
- `);
- };mat.customProgramCacheKey=()=>original.customProgramCacheKey()+'-character-aura-v4';auraMaterials.set(original,mat);return mat;
-}
-function restoreOcclusion(){for(const mesh of hiddenCells){mesh.material=mesh.userData.opaqueMaterial;}hiddenCells.clear();}
-function revealCharacter(){
- if(!$('occlusion').checked||!soldier.actor.visible)return;
- scene.updateMatrixWorld(true);camera.updateMatrixWorld();camera.getWorldPosition(cameraPoint);renderer.getDrawingBufferSize(bufferSize);
- const p=soldier.actor.position;
- const project=(height)=>new THREE.Vector3(p.x,p.y+height,p.z).project(camera);
- const feet=project(.1),head=project(.82);
- auraUniforms.auraFeet.value.set((feet.x*.5+.5)*bufferSize.x,(feet.y*.5+.5)*bufferSize.y);
- auraUniforms.auraHead.value.set((head.x*.5+.5)*bufferSize.x,(head.y*.5+.5)*bufferSize.y);
- auraUniforms.auraRadius.value=5*Math.max(12*renderer.getPixelRatio(),auraUniforms.auraFeet.value.distanceTo(auraUniforms.auraHead.value)*.48);
- // Stop at the character's camera-depth plane: background walls stay opaque.
- const characterDepth=project(.45);
- auraUniforms.auraDepth.value=characterDepth.z*.5+.5;
- auraUniforms.auraPosition.value.set(p.x,p.z);
- auraUniforms.auraCameraDirection.value.set(cameraPoint.x-p.x,cameraPoint.z-p.z).normalize();
- const eligible=occlusionMeshes.filter(mesh=>{for(let parent=mesh;parent;parent=parent.parent)if(!parent.visible)return false;return true;});
- // Select every visible cell overlapping the aura, not just silhouette ray hits.
- const radius=auraUniforms.auraRadius.value;
- const minAuraX=Math.min(auraUniforms.auraFeet.value.x,auraUniforms.auraHead.value.x)-radius;
- const maxAuraX=Math.max(auraUniforms.auraFeet.value.x,auraUniforms.auraHead.value.x)+radius;
- const minAuraY=Math.min(auraUniforms.auraFeet.value.y,auraUniforms.auraHead.value.y)-radius;
- const maxAuraY=Math.max(auraUniforms.auraFeet.value.y,auraUniforms.auraHead.value.y)+radius;
- for(const mesh of eligible){
-  if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
-  auraBounds.copy(mesh.geometry.boundingBox).applyMatrix4(mesh.matrixWorld);
-  // Reject whole cells behind her before changing their material.
-  const direction=auraUniforms.auraCameraDirection.value;
-  const frontX=direction.x>=0?auraBounds.max.x:auraBounds.min.x;
-  const frontZ=direction.y>=0?auraBounds.max.z:auraBounds.min.z;
-  if((frontX-p.x)*direction.x+(frontZ-p.z)*direction.y<=0)continue;
-  // Keep the ground beneath her solid; upper floors still receive the aura.
-  if(auraBounds.max.y<=p.y+.03)continue;
-  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,minDepth=Infinity;
-  for(let i=0;i<8;i++){
-   auraCorner.set(i&1?auraBounds.max.x:auraBounds.min.x,i&2?auraBounds.max.y:auraBounds.min.y,i&4?auraBounds.max.z:auraBounds.min.z).project(camera);
-   const x=(auraCorner.x*.5+.5)*bufferSize.x,y=(auraCorner.y*.5+.5)*bufferSize.y;
-   minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);minDepth=Math.min(minDepth,auraCorner.z*.5+.5);
-  }
-  if(minDepth<auraUniforms.auraDepth.value&&maxX>=minAuraX&&minX<=maxAuraX&&maxY>=minAuraY&&minY<=maxAuraY)hiddenCells.add(mesh);
- }
- for(const mesh of hiddenCells){const original=mesh.material;mesh.userData.opaqueMaterial=original;mesh.material=Array.isArray(original)?original.map(fadeMaterial):fadeMaterial(original);}
-}
-
 let editorView=null;
 {
-  $('occlusion').checked=false;
   const {textureEditor}=await import('./texture-editor.mjs');
   editorView=await textureEditor({materials,mapId,mapDocument,equipment,level,scene,renderer,getCamera:()=>camera,onSurfaceChange:()=>designed.refresh()});
 }
-const soldier=await addSoldier({scene,level,getCamera:()=>camera,controls,character:equipment.characters.find(c=>c.name.toLowerCase().includes("cheule"))??equipment.characters[0]});window.levelViewer.soldier=soldier;let characterTime=0;
-renderer.setAnimationLoop(time=>{restoreOcclusion();const dt=Math.min((time-characterTime)/1000,.05);characterTime=time;soldier.update(dt);sun.target.position.copy(soldier.actor.position);sun.position.copy(soldier.actor.position).add(new THREE.Vector3(-12,22,10));updateWallLights(dt);animateLifts(time);animateDoors(time);animatePortals(time);updateAmbience();controls.update();revealCharacter();if(editorView)editorView.render();else renderer.render(scene,camera);});
+let previousFrameTime=0;
+const sunOffset=new THREE.Vector3(-12,22,10);
+renderer.setAnimationLoop(time=>{
+ const dt=Math.min((time-previousFrameTime)/1000,.05);previousFrameTime=time;
+ updateWallLights(dt);animateLifts(time);animateDoors(time);animatePortals(time);updateAmbience();
+ controls.update();sun.target.position.copy(controls.target);sun.position.copy(controls.target).add(sunOffset);
+ if(editorView)editorView.render();else renderer.render(scene,camera);
+});
+window.levelViewer.ready=true;
 }catch(error){$('error').textContent=error.message;console.error(error);}
