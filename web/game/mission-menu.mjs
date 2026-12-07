@@ -2,7 +2,7 @@ import {hudFont,loadHudFont} from './hud.mjs';
 import {worldMap} from './world-map.mjs';
 // Draw the mission screens at the CD32 front-end resolution. Transparent buttons
 // give the bitmap controls keyboard, touch and screen-reader input.
-export async function missionMenu(dialog,load,state) {
+export async function missionMenu(dialog,state) {
   const get=id=>document.getElementById(id),canvas=get('mission-screen'),ctx=canvas.getContext('2d');
   async function art(name) {const image=new Image();image.src='art/'+name+'.png';await image.decode();return image;}
   async function fontArt(name){

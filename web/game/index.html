@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><base href="../"><script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="art/hired-guns-180.png?v=workbench1">
+<link rel="icon" type="image/png" sizes="192x192" href="art/hired-guns-192.png?v=workbench1">
+<link rel="manifest" href="app.json">
+<title>Hired Guns HD</title>
+<style>
+:root{--game-width:1280px;--screen-height:100vh;color-scheme:dark;background:#101416;color:#e1ddd1;font:16px system-ui}body{max-width:54rem;margin:3vh auto;padding:1rem}
+@supports (height:100dvh){:root{--screen-height:100dvh}}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;letter-spacing:.05em}h1{color:#ecbe78}header,.actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}header{justify-content:space-between}
+main{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}button,select{font:inherit;background:#262d2e;color:inherit;border:1px solid #596265;padding:.45rem .7rem}button:enabled{cursor:pointer}button:disabled{opacity:.45}button[aria-pressed=true]{outline:2px solid #e9ba70;outline-offset:-2px}
+canvas{width:100%;display:block;background:#07090a}canvas,img{image-rendering:pixelated}nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+dialog{width:min(46rem,85vw);max-height:85vh;background:#192022;color:inherit;border:1px solid #74776d;padding:1rem 1.3rem}dialog::backdrop{background:#06090bec}
+#roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.45rem;margin:1rem 0}
+#roster img{width:48px;height:60px;display:block;margin:auto}#roster button{font-size:.85rem}.caption{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.3rem}.caption img{width:24px;height:30px}
+#inspect{display:flex;align-items:center;gap:1rem;min-height:4rem}#inspect img{max-width:30%;object-fit:contain}a{color:#ecbe78}
+body:has(#front:popover-open){background:#000}
+#front{height:min(calc(var(--game-width) * .625),62.5vw,var(--screen-height));border:0;padding:0;width:min(var(--game-width),100vw,calc(var(--screen-height) * 1.6));max-width:none;max-height:none;aspect-ratio:8/5;background:#000 url(art/front.png) center/100% 100% no-repeat;overflow:hidden;color:white;image-rendering:pixelated}
+#front::backdrop{background:black}
+#front button{position:absolute;left:10%;width:70%;height:11%;border:0;padding:0;background:transparent}
+#front button:focus{outline:none}
+#front button:focus::before{content:"";position:absolute;pointer-events:none;inset:0;background:url(art/front-cursor.png) center/100% 100%}
+#front.credits{background-image:url(art/front-credit.png)}
+#front.credits button,#front.scanning button{visibility:hidden}
+#front canvas[hidden]{display:none}
+#front canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#front button:nth-of-type(1){top:39%}#front button:nth-of-type(2){top:50%}#front button:nth-of-type(3){top:61%}#front button:nth-of-type(4){top:79.5%}
+#front #multiplayer{top:90%;height:9%}#front #multiplayer canvas{position:static;width:100%;height:100%;background:transparent}
+#front-status{position:absolute;bottom:0;left:8%;margin:0;background:black}
+body.mission{max-width:var(--game-width);background:black;color:#d5cdbb}
+main{gap:0;background:#000}
+html:has(body.mission){background:#000}
+html:not(.show-details) body.mission{box-sizing:border-box;min-height:100vh;min-height:100dvh;max-width:none;margin:0;padding:0;display:grid;place-items:center}
+html:not(.show-details) body.mission main{width:min(var(--game-width),100vw,calc(var(--screen-height) * 320 / 214))}
+html:not(.show-details) body > :is(header,nav,#equipment),html:not(.show-details) body.mission > #status{display:none}
+main button{padding:0;border:0;position:relative;min-width:0;background:black}
+html:not(.handheld) main[data-players="3"] button:nth-of-type(3){grid-column:1 / -1;width:50%;justify-self:center}
+html:not(.show-details) body.mission:has(main[data-players]){grid-template-rows:1fr auto 1fr}
+html:not(.show-details) body.mission:has(main[data-players]) > aside{grid-row:1;align-self:start;text-align:center}
+html:not(.show-details) body.mission main[data-players]{grid-row:2;width:min(var(--game-width),100vw,calc((var(--screen-height) - 5rem) * 320 / 214))}
+html:not(.show-details) body.mission main[data-players="2"]{position:relative;width:min(var(--game-width),100vw,calc((var(--screen-height) - 5rem) * 320 / 103))}
+html:not(.show-details) main[data-players="2"] #ticker{grid-area:auto;position:absolute;top:100%;left:0}
+main button[aria-pressed=true]{outline:0}
+main button:focus-visible{outline:1px solid white;z-index:1}
+.caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body.mission header h1{display:none}body.mission header{justify-content:flex-end;margin-bottom:.3rem}
+#equipment{margin:.5rem 0}summary{cursor:pointer}#equipment h2{display:none}
+#setup{position:fixed;width:min(var(--game-width),100vw,calc(var(--screen-height) * 1.6));aspect-ratio:8/5;background:black;max-width:none;max-height:none;border:0;padding:0;overflow:hidden}
+#setup::backdrop{background:black}
+#save-name{position:absolute;box-sizing:border-box;left:35%;width:62%;height:5.5%;margin:0;border:0;padding:0;background:#111;color:#edc;font:clamp(10px,2vw,15px) monospace}
+#setup button{position:absolute;opacity:0;border:0;padding:0}
+#world{position:absolute;inset:0 0 20%;overflow:hidden;touch-action:none}
+#world button{width:3%;height:7%;transform:translate(-50%,-50%)}
+#ticker canvas{height:100%;background:transparent;will-change:transform}
+#ticker{min-width:0;overflow:hidden;background:#07090a;grid-area:2 / 1 / 3 / 3;display:block;width:100%;height:auto;aspect-ratio:320/8}body:not(.mission) #ticker{display:none}
+#death img{display:block;width:100%;height:auto}
+#death,#briefing{border:0;padding:0;width:min(var(--game-width),100vw,calc(var(--screen-height) * 1.6));max-width:none;max-height:none;background:#000}
+#death{width:min(var(--game-width),100vw,calc(var(--screen-height) * 320 / 212))}
+#death::backdrop,#briefing::backdrop{background:#000}
+#touch-pad,#rotate-device{display:none}
+html.handheld{touch-action:none;overscroll-behavior:none}
+html.handheld body{touch-action:none}
+html.handheld:not(.show-details){height:100%;overflow:hidden}
+html.handheld:not(.show-details) body{
+  position:fixed;top:var(--visible-top,0px);left:var(--visible-left,0px);
+  box-sizing:border-box;width:var(--visible-width,100%);height:var(--screen-height);
+  min-height:0;max-width:none;margin:0;padding:0;overflow:clip
+}
+html.handheld #save-name{font-size:16px}
+@media (orientation:portrait){
+  html.handheld body > :not(#rotate-device){visibility:hidden!important;pointer-events:none!important}
+  html.handheld ::backdrop{background:transparent!important;pointer-events:none}
+  html.handheld #rotate-device{display:grid;position:fixed;inset:0;place-content:center;justify-items:center;gap:1.5rem;padding:1.5rem;text-align:center;background:#090c0c;color:#ecbe78;font-size:1.25rem;pointer-events:none}
+  .rotate-icon{position:relative;width:160px;height:132px}
+  .rotate-phone{position:absolute;box-sizing:border-box;border:3px solid;border-radius:10px;background:#171e20}
+  .rotate-phone::after{content:"";position:absolute;background:currentColor;border-radius:4px}
+  .rotate-phone.portrait{width:47px;height:76px;top:10px;left:13px;color:#a5967f}
+  .rotate-phone.portrait::after{width:16px;height:3px;bottom:5px;left:12px}
+  .rotate-phone.landscape{width:79px;height:49px;right:7px;bottom:9px}
+  .rotate-phone.landscape::after{width:3px;height:16px;right:5px;top:13px}
+  .rotate-arrow{position:absolute;left:68px;top:16px;width:47px;height:46px;border:3px solid;border-bottom:0;border-left:0;border-top-right-radius:46px}
+  .rotate-arrow::after{content:"";position:absolute;right:-8px;bottom:1px;width:12px;height:12px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg)}
+}
+@media (orientation:landscape){
+  html.handheld{--mobile-scale:.8}
+  html.handheld :is(#front,#setup,#death,#briefing){scale:var(--mobile-scale)}
+  body.touch-play{--key-size:clamp(44px,12dvh,56px);--pad-inset:12px}
+  html:not(.show-details) body.mission.touch-play > aside{position:absolute;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);width:max-content;max-width:100%;text-align:center;z-index:1;background:#101416d9;pointer-events:none}
+  body.touch-play > aside :is(button,input,a){pointer-events:auto}
+  body.touch-play.mission #touch-pad:not([hidden]){display:block;position:absolute;inset:0;z-index:2;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  html:not(.show-details) body.mission.touch-play{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+    --fit-height:calc(var(--screen-height) - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)));
+    --fit-width:calc(var(--visible-width,100vw) - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)))
+  }
+  /* Each view is 160 × 103. The radio strip spans both columns below the squad. */
+  body.touch-play main{
+    --squad-aspect:calc(640 / 325);
+    grid-template-columns:3fr 1fr;grid-template-rows:repeat(3,auto) auto;align-items:center
+  }
+  body.touch-play main:is([data-players="2"],[data-players="3"]){
+    --squad-aspect:calc(480 / 218);
+    grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,auto) auto
+  }
+  body.touch-play main[data-players="2"]{grid-template-rows:auto auto}
+  html.handheld:not(.show-details) body.mission.touch-play main{
+    grid-area:2 / 1;place-self:center;width:min(var(--fit-width),calc(var(--fit-height) * var(--squad-aspect)))
+  }
+  body.touch-play main button{grid-column:2}
+  body.touch-play main button[aria-pressed="true"]{grid-column:1;grid-row:1 / -2}
+  html.handheld body.touch-play main #ticker{position:static;grid-column:1 / -1;grid-row:-2 / -1}
+  #touch-movement,#touch-actions{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + var(--pad-inset));display:grid;gap:4px;pointer-events:none}
+  #touch-movement{left:calc(env(safe-area-inset-left,0px) + var(--pad-inset));grid-template-columns:repeat(3,var(--key-size));grid-template-areas:". forward ." "left back right"}
+  #touch-movement [data-action="Forward"]{grid-area:forward}
+  #touch-movement [data-action="Back"]{grid-area:back}
+  #touch-movement [data-action="Left"]{grid-area:left}
+  #touch-movement [data-action="Right"]{grid-area:right}
+  #touch-actions{right:calc(env(safe-area-inset-right,0px) + var(--pad-inset));width:clamp(124px,15vw,160px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  #touch-pad button{pointer-events:auto;touch-action:none;min-height:var(--key-size);padding:2px;background:rgb(40 56 45 / 52%);border:1px solid #b6bda780;border-radius:8px;color:#f3edda;font:600 clamp(12px,1.6vw,15px) system-ui}
+  #touch-movement button{font-size:1.2rem}
+  #touch-pad button:active{background:#81734bcf}
+  #touch-actions [data-action="primary"]{background:rgb(118 84 51 / 62%)}
+  body.touch-play main button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+}
+</style>
+<div id="rotate-device" role="status">
+  <div class="rotate-icon" aria-hidden="true">
+    <span class="rotate-phone portrait"></span>
+    <span class="rotate-arrow"></span>
+    <span class="rotate-phone landscape"></span>
+  </div>
+  <span>Rotate your device to landscape to play</span>
+</div>
+<div id="front" popover="manual" role="dialog" aria-label="Hired Guns main menu">
+<canvas width="640" height="400" aria-hidden="true" hidden></canvas>
+<button aria-label="Training" data-group="Training"></button><button aria-label="Full campaign game" data-group="Campaign"></button>
+<button aria-label="Short action game" data-group="Action"></button><button aria-label="Continue a saved game" id="continue"></button>
+<button id="multiplayer" aria-label="Multiplayer"><canvas width="448" height="36" aria-hidden="true"></canvas></button>
+<span id="front-status" role="status"></span></div>
+<dialog id="death" aria-label="Game over" tabindex="-1"><img src="art/death.png" width="320" height="212" alt="Squad lost. Press a key or tap to return to the main menu."></dialog>
+<dialog id="briefing" aria-label="Mission briefing"><canvas width="640" height="400"></canvas></dialog>
+<header><h1>Hired Guns</h1><button id="menu" disabled>Mission menu</button></header>
+<main aria-label="Squad views"><div id="ticker" role="img" aria-label="Squad radio"><canvas width="320" height="8" aria-hidden="true"></canvas></div></main><section id="touch-pad" hidden aria-label="Touch controls">
+<div id="touch-movement" role="group" aria-label="Movement">
+<button data-action="Forward" aria-label="Forward">▲</button><button data-action="Left" aria-label="Turn left">↶</button>
+<button data-action="Back" aria-label="Back">▼</button><button data-action="Right" aria-label="Turn right">↷</button>
+</div>
+<div id="touch-actions">
+<button data-action="member" title="Select next character"></button><button data-action="store">Store</button>
+<button data-action="primary">Fire</button><button data-action="pull">Pull / reload</button>
+<button data-action="Use">Use</button><button data-action="power" hidden>Throw power</button><button data-action="menu">Menu</button>
+<button data-action="Strafe left" aria-label="Strafe left">⇠</button><button data-action="Strafe right" aria-label="Strafe right">⇢</button>
+</div></section><nav aria-label="Movement"></nav>
+<details id="equipment"><summary>Equipment controls</summary><section aria-label="Inventory"><h2>Inventory</h2><p id="hands"></p><label>Pack <select id="pack"></select></label>
+<div id="inspect"><img id="item-art" alt="" hidden><p id="description"></p></div>
+<div class="actions"><button id="equip">Equip</button><button id="stow">Stow held item</button><button id="reload">Reload</button><button id="drop">Drop held item</button><button id="pickup">Pick up</button></div>
+<p id="ground"></p><p id="feedback" role="status"></p></section></details><p id="status" role="status">Loading mission data…</p>
+<dialog tabindex="-1" id="setup" aria-labelledby="menu-title"><h2 id="menu-title" hidden>Mission menu</h2>
+<canvas id="mission-screen" width="640" height="400" aria-hidden="true"></canvas>
+<div id="world" aria-label="Campaign locations" hidden></div>
+<select id="level" hidden aria-label="Mission"></select><input id="music" type="checkbox" checked hidden>
+<button id="tactical-ai" hidden>Monster AI</button><button id="room-game" hidden>Game type</button><button id="room-size" hidden>Players</button><button id="create-room" hidden>Create room</button>
+<button id="prev-map" hidden>Previous map</button><button id="next-map" hidden>Next map</button>
+<button id="squad-control" hidden>Squad</button><button id="toggle-person" hidden>Select character</button><button id="mission-music" hidden>Menu music</button>
+<input id="save-name" maxlength="30" hidden aria-label="Saved game description"><button id="write-slot" hidden>Save game</button><button id="cancel-slots" hidden>Cancel</button><button id="load-slot" hidden>Load saved game</button>
+<button id="travel" hidden>Travel to completed location</button><button id="deploy" hidden>Start mission</button><button id="back" hidden>Main menu</button><button id="save" hidden>Save mission</button><button id="resume" hidden>Resume current mission</button>
+</dialog><script type="module" src="game/preview.mjs"></script></html>

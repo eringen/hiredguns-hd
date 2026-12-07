@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {readLevel} from '../web/level.mjs';
-import {inventorySession} from '../web/inventory.mjs';
-import {machinery} from '../web/machinery.mjs';
-import {combat} from '../web/combat.mjs';
-import {scannerType,mapTile,scrollMap} from '../web/dts.mjs';
+import {readLevel} from '../web/game/level.mjs';
+import {inventorySession} from '../web/game/inventory.mjs';
+import {machinery} from '../web/game/machinery.mjs';
+import {combat} from '../web/game/combat.mjs';
+import {scannerType,mapTile,scrollMap} from '../web/game/dts.mjs';
 const load=id=>readLevel(JSON.parse(fs.readFileSync('web/maps/'+id+'.json')));
 const eq=JSON.parse(fs.readFileSync('web/equipment.json'));
 const coordinates=k=>[k%23,Math.floor(k/23)%23,Math.floor(k/529)];
@@ -108,12 +108,12 @@ puzzle.setTerrain(origin+1,1);puzzle.setTerrain(origin-1,1);
 assert.equal(blocks.shove(mover,1,0),true);assert.equal(mover.x,bx);assert.equal(block.key,origin+1);
 assert.equal(blocks.shove(mover,1,0,true),true);assert.equal(mover.x,bx-1);assert.equal(block.key,origin);
 console.log('Passed original four-ring placements and generators, human/mech immersion, key consumption, and push/pull.');
-const {environmentSound}=await import('../web/samples.mjs');
+const {environmentSound}=await import('../web/game/samples.mjs');
 assert.deepEqual(environmentSound(spaceport,[human],7),{name:'Atmos07',period:713,volume:30});
 assert.deepEqual(environmentSound(spaceport,[mech],7),{name:'UnderwaterAmbience',playbackRate:1,volume:63});
 const timed=load(7),tides=machinery(timed,[]);
 const previous=timed.water.position;tides.waterTick();assert.equal(Math.abs(timed.water.position-previous),1);
-const {chatter}=await import('../web/chatter.mjs');
+const {chatter}=await import('../web/game/chatter.mjs');
 const lines=JSON.parse(fs.readFileSync('web/chatter.json'));
 const talk=load(9),members=inventorySession(talk,eq).players,radio=chatter(talk,members,lines,()=>0);
 radio.take();
@@ -246,7 +246,7 @@ for(const member of voiceTeam.players) {
 console.log('Ranged monster audio attenuation, squad injury cooldowns and one-shot death cues passed.');
 
 // Dispatch every named CD32 psi-table entry through the same held-item path as a click.
-const {physique,agePowers}=await import('../web/psionics.mjs');
+const {physique,agePowers}=await import('../web/game/psionics.mjs');
 for(let id=82;id<=110;id++) {
   const map=load(1),bag=inventorySession(map,eq),p=bag.players[0];
   const floor=8,k=(floor*23+10)*23+10;

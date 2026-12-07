@@ -4,9 +4,9 @@ import {createExplosions} from './hd-explosions.mjs';
 import {createDamageOverlay} from './hd-damage.mjs';
 import {applyAppearance} from './hd-appearance.mjs';
 import {createRain} from './hd-rain.mjs';
-import {GLTFLoader} from './vendor/three/addons/loaders/GLTFLoader.js';
+import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {cameraMotion,scalarMotion,pushableMotion,projectileMotion} from './hd-motion.mjs';
-import * as THREE from './vendor/three/three.module.js';
+import * as THREE from '../vendor/three/three.module.js';
 
 // Presentation only: all positions, doors, items and combat come from the game.
 export async function createHDRenderer({level,players,inventory,battle,equipment,panelArt}) {

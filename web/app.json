@@ -1,7 +1,7 @@
 {
-  "name": "Hired Guns",
-  "short_name": "Hired Guns",
-  "id": "/",
+  "name": "Hired Guns HD",
+  "short_name": "Hired Guns HD",
+  "id": "./game/",
   "display": "standalone",
   "background_color": "#101416",
   "icons": [
@@ -22,6 +22,6 @@
       "purpose": "maskable"
     }
   ],
-  "start_url": "./",
+  "start_url": "./game/",
   "theme_color": "#101416"
 }

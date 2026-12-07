@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {createEnvironment} from '/hd-environment.mjs';
+import {createEnvironment} from '/game/hd-environment.mjs';
 export function environmentEditor({panel,scene,renderer,getCamera,getProject,message}){
   const section=document.createElement('section');section.innerHTML=`<hr><h2>Glow painter</h2>
 <label><input id="ee-paint" type="checkbox"> Paint on surfaces (disables camera drag)</label>

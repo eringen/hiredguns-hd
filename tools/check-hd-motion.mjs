@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {cameraMotion} from '../web/hd-motion.mjs';
+import {cameraMotion} from '../web/game/hd-motion.mjs';
 const motion=cameraMotion(180),p={x:2,y:2,floor:1,dir:0};
 motion.pose(p,0);p.x=3;
 assert.equal(motion.pose(p,10).x,2);
@@ -47,7 +47,7 @@ platform.floor=2;timedLift.pose(platform,1010);
 assert.equal(timedLift.pose(platform,1510).floor,1.5);
 assert.equal(timedLift.pose(platform,2010).floor,2);
 console.log('Elevator interpolation matches consecutive 1000 ms simulation steps');
-const {scalarMotion}=await import('../web/hd-motion.mjs');
+const {scalarMotion}=await import('../web/game/hd-motion.mjs');
 const door=scalarMotion(120);
 assert.equal(door.pose(1,0,0),0);
 assert.equal(door.pose(1,.1,10),0);
@@ -58,7 +58,7 @@ assert.equal(door.pose(1,0,140),.1);
 assert.equal(door.pose(1,0,260),0);
 console.log('Door easing and reversal preserve authoritative endpoints');
 
-const {pushableMotion}=await import('../web/hd-motion.mjs');
+const {pushableMotion}=await import('../web/game/hd-motion.mjs');
 const blockLevel={width:10,depth:10,pushables:[{key:322},{key:323}]};
 const blocks=pushableMotion(blockLevel);
 blocks.poses(0);
@@ -77,7 +77,7 @@ assert.deepEqual([poses.get(122).x,poses.get(122).floor],[2,1]);
 assert.equal(blocks.active(280),false);
 console.log('Pushable identity, batched underwater falls, row pushes and pull reversal passed');
 
-const {projectileMotion}=await import('../web/hd-motion.mjs');
+const {projectileMotion}=await import('../web/game/hd-motion.mjs');
 const fireMotion=projectileMotion();
 let fire={id:1,x:1,y:0,floor:0,origin:{x:0,y:0,floor:0},dir:1,speed:1,density:4};
 assert.equal(fireMotion.poses([fire],0)[0].pose.x,0);

@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
-  const {readLevel}=await import('../web/level.mjs');
+  const {readLevel}=await import('../web/game/level.mjs');
   const level=readLevel(JSON.parse(fs.readFileSync('web/maps/1.json')));
   const d=level.doors.find(d=>d.key && !d.dir && !d.buttonOnly && !d.lock);
   const x=d.key%23,y=Math.floor(d.key/23)%23,z=Math.floor(d.key/529);

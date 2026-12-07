@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three/three.module.js';
+import * as THREE from '../vendor/three/three.module.js';
 // Resolution-independent claw cuts drawn analytically in the fragment shader.
 // No image texture or rasterized intermediate is used.
 export async function createDamageOverlay(renderer){

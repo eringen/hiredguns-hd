@@ -1,6 +1,6 @@
-import {roomSections} from '../web/room-wire.mjs';
-import {advanceEffects,activeEffects} from '../web/effects.mjs';
-import {agePowers} from '../web/psionics.mjs';
+import {roomSections} from '../web/game/room-wire.mjs';
+import {advanceEffects,activeEffects} from '../web/game/effects.mjs';
+import {agePowers} from '../web/game/psionics.mjs';
 import http from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -8,14 +8,14 @@ import { readFile, stat } from 'node:fs/promises';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
-import { readLevel } from '../web/level.mjs';
+import { readLevel } from '../web/game/level.mjs';
 
-import { combat } from '../web/combat.mjs';
-import {chatter} from '../web/chatter.mjs';
-import {scrollMap} from '../web/dts.mjs';
-import {fieldAction,followLeader} from '../web/controls.mjs';
-import {machinery} from '../web/machinery.mjs';
-import { inventorySession } from '../web/inventory.mjs';
+import { combat } from '../web/game/combat.mjs';
+import {chatter} from '../web/game/chatter.mjs';
+import {scrollMap} from '../web/game/dts.mjs';
+import {fieldAction,followLeader} from '../web/game/controls.mjs';
+import {machinery} from '../web/game/machinery.mjs';
+import { inventorySession } from '../web/game/inventory.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../web');
 const catalog=JSON.parse(await readFile(join(root,'levels.json'),'utf8'));
@@ -29,7 +29,7 @@ const publicOrigin = process.env.PUBLIC_ORIGIN && new URL(process.env.PUBLIC_ORI
 
 const moves = new Map([['Forward',0],['Back',2],['Strafe left',3],['Strafe right',1]]);
 const types = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.wav':'audio/wav','.glb':'model/gltf-binary'};
-const assets = /^\/(?:[\w-]+\.(?:mjs|json|mp3)|index\.html|(?:art|maps|styles|vendor|isometric-textures)\/(?:[\w-]+\/)*[\w.-]+)$/;
+const assets = /^\/(?:[\w-]+\.(?:mjs|json|mp3)|index\.html|(?:game|art|maps|styles|vendor|isometric-textures)\/(?:[\w-]+\/)*[\w.-]+)$/;
 
 const server = http.createServer(async (req,res) => {
   try {
@@ -39,7 +39,7 @@ const server = http.createServer(async (req,res) => {
       if(!room){res.writeHead(404).end();return;}
       res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ids:room.ids,map:room.map,generation:room.generation}));return;
     }
-    const path = url.pathname === '/' ? '/index.html' : url.pathname;
+    const path = url.pathname === '/' ? '/index.html' : url.pathname === '/game/' ? '/game/index.html' : url.pathname;
     if (!assets.test(path) || !['HEAD','GET'].includes(req.method)) {
       res.writeHead(404).end(); return;
     }

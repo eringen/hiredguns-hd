@@ -1,4 +1,4 @@
-// Message nodes in Messages.dat and the map text bank use ESC speaker tokens.
+// Dialogue JSON and mission triggers use ESC speaker tokens.
 export function chatter(level,players,data,random=Math.random) {
   const queue=[],fired=new Set();
   let idle=0;

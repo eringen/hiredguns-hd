@@ -36,17 +36,25 @@ class PreviewCacheTests(unittest.TestCase):
         return result
 
     def test_source_and_maps_ignore_previous_checkout_cache(self):
-        for path in ('/', '/level.mjs', '/maps/7.json', '/vendor/three/three.module.js',
+        for path in ('/', '/game/', '/game/level.mjs', '/maps/7.json', '/vendor/three/three.module.js',
                      '/tools/level-editor/?map=7', '/tools/level-editor/isometric.mjs'):
             with self.subTest(path=path):
                 status, headers, body = self.request(path)
                 self.assertEqual(status, 200)
                 self.assertEqual(headers.get('Cache-Control'), 'no-store')
                 self.assertTrue(body)
-        self.assertIn(b'compileDesign', self.request('/level.mjs')[2])
+        self.assertIn(b'compileDesign', self.request('/game/level.mjs')[2])
+
+    def test_game_launch_uses_its_own_module_namespace(self):
+        self.assertIn(b"location.replace('./game/'", self.request('/')[2])
+        self.assertIn(b'src="game/preview.mjs"', self.request('/game/')[2])
+        self.assertIn(b"href='/game/?map='", self.request('/tools/level-editor/isometric.mjs')[2])
+        for path in ('/preview.mjs', '/level.mjs', '/maps/7.map', '/view-palette.bin'):
+            with self.subTest(path=path):
+                self.assertEqual(self.request(path)[0], 404)
 
     def test_head_also_returns_current_source_headers(self):
-        status, headers, body = self.request('/level.mjs', 'HEAD', etag=True)
+        status, headers, body = self.request('/game/level.mjs', 'HEAD', etag=True)
         self.assertEqual(status, 200)
         self.assertEqual(headers.get('Cache-Control'), 'no-store')
         self.assertFalse(body)

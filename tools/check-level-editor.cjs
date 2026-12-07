@@ -1,8 +1,12 @@
 // Requires Playwright and Chrome; run against tools/serve.py.
 const {chromium}=require('playwright');
 const fs=require('fs');const base=process.argv[2]||'http://127.0.0.1:8000';const output='build/level-editor';fs.mkdirSync(output,{recursive:true});const assert=require('node:assert/strict');
-(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:1600,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,1400));});
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:1600,height:1000}});const errors=[],requests=new Set();page.on('request',r=>requests.add(new URL(r.url()).pathname));page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,1400));});
 await page.goto(base+'/tools/level-editor/?map=7');await page.waitForFunction(()=>window.levelEditor||document.getElementById('error')?.textContent,null,{timeout:120000});assert.equal(await page.locator('#error').textContent(),'');
+await page.locator('#editor-link').click();await page.waitForURL(url=>url.pathname==='/game/'&&url.searchParams.get('map')==='7');
+await page.waitForFunction(()=>document.body.classList.contains('mission')||/^(Could not|Expected|Unsupported|Invalid|.+ is not defined)/.test(document.querySelector('#status')?.textContent??''),null,{timeout:120000});assert.ok(await page.locator('body').evaluate(b=>b.classList.contains('mission')),await page.locator('#status').textContent());assert.match(await page.locator('body').innerText(),/Clavius/);
+await page.screenshot({path:output+'/open-game.png'});
+await page.goto(base+'/tools/level-editor/?map=7');await page.waitForFunction(()=>window.levelEditor,null,{timeout:120000});
 await page.locator('#le-from').fill('15,13,11');await page.locator('#le-to').fill('16,14,11');await page.locator('#le-select').click();await page.locator('#le-group').fill('courtyard');await page.locator('#le-save-group').click();
 await page.locator('#le-material').fill('test_steel');
 // Use a real checked-in texture selected from this map.
@@ -15,7 +19,7 @@ await page.locator('#le-rebuild').click();await page.waitForFunction(()=>window.
 const data=await page.evaluate(()=>({design:window.levelEditor.getDocument().design,decor:window.levelViewer.scene.children.find(x=>x.userData.designDecor)?.children.length,materials:window.levelViewer.scene.children.flatMap(x=>x.children).filter(x=>x.userData.cellKey===6133).map(x=>Array.isArray(x.material)?x.material.map(m=>m.customProgramCacheKey()):x.material?.customProgramCacheKey())}));assert.equal(data.decor,3);assert.ok(JSON.stringify(data.materials).includes('design-test_steel'));
 await page.screenshot({path:output+'/editor.png'});
 await page.evaluate(async()=>{
- const THREE=await import('/vendor/three/three.module.js'),{designSurfaces}=await import('/design-surfaces.mjs');
+ const THREE=await import('/vendor/three/three.module.js'),{designSurfaces}=await import('/game/design-surfaces.mjs');
  const renderer=new THREE.WebGLRenderer();renderer.setSize(64,64);const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.z=6;
  const base=new THREE.MeshStandardMaterial({color:'#bbaaff'}),level={width:3,depth:1,height:1,design:{materials:{},surfaces:[]}};
  for(const [i,shader] of ['standard','emissive','unlit'].entries()){level.design.materials[shader]={shader,mapping:{space:'cell',projection:'box',scale:[1,1]}};level.design.surfaces.push({material:shader,surface:'walls',cells:[[i,0,0]]});}
@@ -28,4 +32,4 @@ await page.evaluate(async()=>{
 const downloadPromise=page.waitForEvent('download');await page.locator('#te-export').click();const download=await downloadPromise;await download.saveAs(output+'/map.json');const exported=JSON.parse(fs.readFileSync(output+'/map.json'));assert.equal(exported.design.entities[2].shield,90000);
 const reloaded=page.waitForEvent('load');await page.locator('#te-import').setInputFiles(output+'/map.json');await reloaded;await page.waitForFunction(()=>window.levelEditor?.getDocument().design.entities.length===3);await page.waitForLoadState('networkidle');
 assert.equal(await page.evaluate(()=>window.levelEditor.getDocument().design.materials.test_steel.mapping.projection),'box');
-await page.locator('#le-play').click();await page.waitForTimeout(8000);assert.match(await page.locator('body').innerText(),/Clavius/);await page.screenshot({path:output+'/game.png'});await browser.close();assert.deepEqual(errors,[]);console.log('Passed cell groups, wrapping, props, decals, shields, export/import and HD draft preview.');})().catch(error=>{console.error(error);process.exit(1);});
+await page.locator('#le-play').click();await page.waitForTimeout(8000);assert.match(await page.locator('body').innerText(),/Clavius/);await page.screenshot({path:output+'/game.png'});await browser.close();assert.deepEqual(errors,[]);assert.ok(![...requests].some(p=>/\.(map|bin|dat|adf|hdf|iff|med|mod|raw)$/i.test(p)),'No original binary requests');assert.ok([...requests].filter(p=>p.endsWith('.mjs')).every(p=>p.startsWith('/game/')||p.startsWith('/tools/level-editor/')),'All modules belong to the HD game or its editor');console.log('Passed Open game, HD module isolation, JSON-only data, cell groups, wrapping, props, decals, shields, export/import and draft preview.');})().catch(error=>{console.error(error);process.exit(1);});

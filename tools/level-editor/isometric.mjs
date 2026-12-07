@@ -1,12 +1,12 @@
-import {designSurfaces} from '/design-surfaces.mjs';
-import {designDecor} from '/design-decor.mjs';
-import {loadMapDraft} from '/map-drafts.mjs';
-import {loadAudio,ambientAudio,environmentSound} from '/samples.mjs';
+import {designSurfaces} from '/game/design-surfaces.mjs';
+import {designDecor} from '/game/design-decor.mjs';
+import {loadMapDraft} from '/game/map-drafts.mjs';
+import {loadAudio,ambientAudio,environmentSound} from '/game/samples.mjs';
 import {addSoldier} from './isometric-character.mjs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {readLevel} from '/level.mjs';
-import {loadSpriteSheet} from '/sprite-png.mjs';
+import {readLevel} from '/game/level.mjs';
+import {loadSpriteSheet} from '/game/sprite-png.mjs';
 const $=id=>document.getElementById(id);
 try {
 const catalog=await (await fetch('./levels.json')).json();
@@ -32,7 +32,7 @@ for(const groupName of [...new Set(catalog.map(m=>m.group))]){
  $('level-select').append(group);
 }
 $('level-select').value=mapId;
-if($('editor-link'))$('editor-link').href='/?map='+mapId;
+if($('editor-link'))$('editor-link').href='/game/?map='+mapId+'&squad=0,1,2,3';
 $('level-select').onchange=()=>{const url=new URL(location.href);url.searchParams.set('map',$('level-select').value);location.assign(url);};
 $('level-title').textContent=entry.label;document.title=entry.label+' · Level editor';
 const scene=new THREE.Scene();scene.background=new THREE.Color('#0c141a');

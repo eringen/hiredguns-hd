@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {readLevel,formatLevel} from '/level.mjs';
-import {cellKey,cellPosition} from '/level-design.mjs';
-import {saveMapDraft} from '/map-drafts.mjs';
+import {readLevel,formatLevel} from '/game/level.mjs';
+import {cellKey,cellPosition} from '/game/level-design.mjs';
+import {saveMapDraft} from '/game/map-drafts.mjs';
 
 export function levelEditor({panel,mapId,mapDocument,equipment,scene,renderer,getCamera,getProject,message}){
   const section=document.createElement('section');section.id='level-design';panel.prepend(section);
@@ -109,7 +109,7 @@ export function levelEditor({panel,mapId,mapDocument,equipment,scene,renderer,ge
   $('save-character').onclick=()=>edit(()=>{const a=design().audio??={};a.characters??={};a.characters[$('character').value]={sample:$('character-sample').value.trim(),pitch:num('character-pitch'),volume:num('character-volume')};});
   $('undo').onclick=()=>{if(history.length){replace(history.pop());message('Undid the last design change. Rebuild preview to update the scene.');}};
   async function persist(){const data=current();readLevel(data);await saveMapDraft(mapId,data);return data;}
-  for(const [id,target] of [['rebuild',()=>location.href],['play',()=>`/?map=${mapId}&squad=0,1,2,3&editorPreview=1`]])$(id).onclick=async()=>{try{await persist();location.assign(target());}catch(e){message(e.message);}};
+  for(const [id,target] of [['rebuild',()=>location.href],['play',()=>`/game/?map=${mapId}&squad=0,1,2,3&editorPreview=1`]])$(id).onclick=async()=>{try{await persist();location.assign(target());}catch(e){message(e.message);}};
   $('reset').onclick=async()=>{await saveMapDraft(mapId,null);location.reload();};
   refresh();kindChanged();
   // Exposed for browser verification and scripted authoring; same validation as UI.

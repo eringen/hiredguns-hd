@@ -5,7 +5,7 @@ const {chromium,webkit}=require('playwright');
 const base=process.argv[2] || 'http://localhost:8013';
 const shotLength=readFileSync('web/art/audio/NewGun2.wav').readUInt32LE(40);
 async function instrument(page){
-  const {readRoomUpdate}=await import('../web/room-wire.mjs');
+  const {readRoomUpdate}=await import('../web/game/room-wire.mjs');
   await page.addInitScript({content:'window.unpackRoom='+readRoomUpdate.toString()});
   await page.addInitScript(()=>{
     window.cues=[];window.paint=[];

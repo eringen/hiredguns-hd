@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import WebSocket from 'ws';
-import {readRoomUpdate} from '../web/room-wire.mjs';
+import {readRoomUpdate} from '../web/game/room-wire.mjs';
 
 test('shared squad, private rooms and socket-owned commands', {timeout:10000}, async ()=>{
   const server=spawn(process.execPath,['tools/multiplayer-server.mjs'],{env:{...process.env,PORT:'0',PUBLIC_ORIGIN:'https://hiredguns.negis.family'}});
@@ -11,6 +11,13 @@ test('shared squad, private rooms and socket-owned commands', {timeout:10000}, a
   try {
     const [line]=await once(server.stdout,'data');
     const host='127.0.0.1:'+line.toString().trim().split(':').pop();
+    const game=await fetch('http://'+host+'/game/');
+    assert.equal(game.status,200);
+    assert.match(await game.text(),/game\/preview\.mjs/);
+    const source=await fetch('http://'+host+'/game/preview.mjs');
+    assert.equal(source.status,200);
+    assert.match(await source.text(),/loadJSON/);
+    for(const path of ['/level.mjs','/maps/7.map','/view-palette.bin','/tools/level-editor/'])assert.equal((await fetch('http://'+host+path)).status,404);
     const next=async socket=>JSON.parse((await once(socket,'message'))[0]);
     const connect=id=>{
       const socket=new WebSocket('ws://'+host+'/rooms/'+id,{origin:'https://hiredguns.negis.family'});
@@ -96,9 +103,9 @@ test('shared squad, private rooms and socket-owned commands', {timeout:10000}, a
   }
 });
 
-import {inventorySession} from '../web/inventory.mjs';
-import {activeEffects,advanceEffects,syncEffects} from '../web/effects.mjs';
-import {readLevel} from '../web/level.mjs';
+import {inventorySession} from '../web/game/inventory.mjs';
+import {activeEffects,advanceEffects,syncEffects} from '../web/game/effects.mjs';
+import {readLevel} from '../web/game/level.mjs';
 import {readFileSync} from 'node:fs';
 
 test('a melee hit transmits its claw sprite, health cue and duration exactly once',()=>{

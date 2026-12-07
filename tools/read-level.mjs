@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises';
-import { readLevel } from '../web/level.mjs';
+import { readLevel } from '../web/game/level.mjs';
 
 const training = new URL('../web/maps/43.json', import.meta.url);
 const path = process.argv[2] ?? training;
-const source = await readFile(path);
+const source = await readFile(path,'utf8');
 const level = readLevel(JSON.parse(source));
 const floor = Number(process.argv[3] ?? level.starts[0].floor);
 const markers = new Map();

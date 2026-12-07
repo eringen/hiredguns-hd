@@ -1,5 +1,5 @@
-import {loadAudio,movementAudio} from '/samples.mjs';
-import {footstepCue,loadFootstepAudio} from '/footsteps.mjs';
+import {loadAudio,movementAudio} from '/game/samples.mjs';
+import {footstepCue,loadFootstepAudio} from '/game/footsteps.mjs';
 // Animation-triggered footsteps and procedural foliage rustling.
 export async function characterAudio({level,character}){
  let context,footstep,ready=false,nextRustle=4+Math.random()*8;

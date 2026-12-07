@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three/three.module.js';
+import * as THREE from '../vendor/three/three.module.js';
 
 // One draw call per view. Absolute time keeps the four cameras' weather in sync.
 export function createRain(level,scene){

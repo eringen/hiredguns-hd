@@ -1,3 +1,4 @@
+import {loadJSON} from './load-json.mjs';
 import {loadFootstepAudio} from './footsteps.mjs';
 import {loadMapDraft} from './map-drafts.mjs';
 import {createHDRenderer} from './hd-renderer.mjs';
@@ -49,12 +50,6 @@ Object.defineProperty(window,'details',{get(){
   return 'Gameplay details shown';
 }});
 
-async function load(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error('Could not load ' + path);
-  return new Uint8Array(await response.arrayBuffer());
-}
-
 // Tables.s paints each row from its outside edges towards its centre.
 function slots() {
   const rows = [[4,0,46,21,2,3],[3,5,51,28,2,3],[2,10,56,35,2,2],
@@ -78,12 +73,12 @@ async function start() {
     history.replaceState(null,'',location.pathname);
     sessionStorage.removeItem('hiredguns.frontVisited');
   }
-  const catalog = JSON.parse(new TextDecoder().decode(await load('levels.json')));
+  const catalog = await loadJSON('levels.json');
   const query=new URLSearchParams(location.search);
   let roomConfig;
   if(room && !room.startsWith('new')){
     const response=await fetch('/rooms/'+encodeURIComponent(room),{cache:'no-store'});
-    if(!response.ok){location.replace('/');return;}
+    if(!response.ok){location.replace(location.pathname);return;}
     roomConfig=await response.json();
   }
   const id=roomConfig?.map ?? (Number(query.get('map')) || 43);
@@ -97,7 +92,7 @@ async function start() {
     }
     selector.append(options);
   }
-  const equipment = JSON.parse(new TextDecoder().decode(await load('equipment.json')));
+  const equipment = await loadJSON('equipment.json');
   const setup = document.querySelector('#setup');
   const menu = document.querySelector('#menu');
   const front = document.querySelector('#front');
@@ -210,7 +205,7 @@ async function start() {
   setup.addEventListener('close',syncMusic);
   setup.addEventListener('menuchange',syncMusic);
   function updateRoster() {missionUI?.draw();}
-  missionUI=await missionMenu(setup,load,()=>({draft,watchChart,shareChart,size:onlineSize || 4,online:!!onlineSize,chooseSquad(size,group){
+  missionUI=await missionMenu(setup,()=>({draft,watchChart,shareChart,size:onlineSize || 4,online:!!onlineSize,chooseSquad(size,group){
     onlineSize=size;draft=[];campaign=freshCampaign();selectGroup(group);missionUI.open(false,true);syncMusic();
   },characters:equipment.characters,catalog,campaign,campaignMode,locked:!!(campaignMode && campaign.squad)}));
   function browseSaves(saving,cancel){
@@ -323,14 +318,14 @@ async function start() {
   resume.hidden = false;
   menu.onclick = openMenu;
   const prefix = 'styles/' + entry.style + '/';
-  const [map,paletteBytes,manifest] = await Promise.all([
+  const [map,paletteData,manifest] = await Promise.all([
     'maps/' + entry.id + '.json', 'art/file-colors.json', prefix+'terrain.json'
-  ].map(load));
-  const palette=Uint8Array.from(JSON.parse(new TextDecoder().decode(paletteBytes)));
-  const mapDocument=(!room && params.has('editorPreview') ? await loadMapDraft(entry.id) : null)??JSON.parse(new TextDecoder().decode(map));
+  ].map(loadJSON));
+  const palette=Uint8Array.from(paletteData);
+  const mapDocument=(!room && params.has('editorPreview') ? await loadMapDraft(entry.id) : null)??map;
   const level=readLevel(mapDocument);
   level.artId=entry.id;
-  const skies=await missionSky(load,level);
+  const skies=await missionSky(level);
   const wetColors=new Map(),litColors=new Map();
   for(let i=63;i>=0;i--) {
     const [r,g,b]=palette.subarray(i*3,i*3+3);
@@ -382,7 +377,7 @@ async function start() {
   }
   const [walls,floors]=await Promise.all(['Stone','Grass'].map(name=>loadSpriteSheet(prefix+name)));
   const terrain = {};
-  await Promise.all(JSON.parse(new TextDecoder().decode(manifest)).map(async name=>{
+  await Promise.all(manifest.map(async name=>{
     terrain[name]=await loadSpriteSheet(prefix+'terrain-'+name);
   }));
   const nearSign=terrain.text[41];
@@ -404,7 +399,7 @@ async function start() {
   const boxes = Array.from({length:5},(_,i)=>terrain['container'+(i+1)]);
   const [figures,hud]=await Promise.all([
     Promise.all(squad.map(id=>Promise.all([0,1,2,3].map(dir=>loadSpriteSheet('figure'+id+'-'+dir))))),
-    hudGraphics(load,palette,equipment,level,prefix)
+    hudGraphics(palette,equipment,level,prefix)
   ]);
   const effects=['','NewGun1','NewGun2','GunEmpty','GunReload','EggHatch','','Explosion','LaserCrack','Arc','Cast','NaomiLauncher','MountedMinigun'];
   const atmosName=level.presentation.ambience??'Atmos'+String(entry.atmos).padStart(2,'0');
@@ -457,7 +452,7 @@ async function start() {
   setup.addEventListener('close',syncAtmos);
   new MutationObserver(syncAtmos).observe(setup,{attributes:true,attributeFilter:['open']});
   window.addEventListener('pagehide',()=>{ambient.stop();motor.stop();});
-  const radio=chatter(level,players,JSON.parse(new TextDecoder().decode(await load('chatter.json'))));
+  const radio=chatter(level,players,await loadJSON('chatter.json'));
   const waterSheets=await Promise.all([1,2,3,4].map(async n=>loadSpriteSheet('Water'+n)));
   const foam=await loadSpriteSheet('Foam');
   const grenadeSheet=await loadSpriteSheet('Grenade');
@@ -510,10 +505,10 @@ async function start() {
     return item.ammo ? name + ' (' + item.ammo + ')' : name;
   }
   const directions=[[0,-1],[1,0],[0,1],[-1,0]], projection=slots();
-  const lightNeighbors=JSON.parse(new TextDecoder().decode(await load('light-neighbors.json')));
+  const lightNeighbors=await loadJSON('light-neighbors.json');
   const lightMasks=await Promise.all([1,2,3].map(async n=>loadSpriteSheet('Light'+n)));
   const litBlack=32,wetBlack=16;
-  const visibility=JSON.parse(new TextDecoder().decode(await load('visibility.json')));
+  const visibility=await loadJSON('visibility.json');
   const panels=players.map(()=>({mode:0,index:0,seen:new Set()}));
   let selected=0,leader=-1,restoredBattle=false;
   if (params.get('restore')==='1') {
@@ -550,7 +545,7 @@ async function start() {
     if(mode===2) scrollMap(panels[i],players[i].x,players[i].y);
     document.querySelector('#equipment').open=mode===1 || mode===6;
   }
-  const mouseZones=JSON.parse(new TextDecoder().decode(await load('mouse.json')));
+  const mouseZones=await loadJSON('mouse.json');
   const actions={1:'Forward',2:'Back',3:'Left',4:'Right',5:'Use',6:'Pull',13:'Strafe right',14:'Strafe left'};
   const pad=document.querySelector('#touch-pad');
   if(handheld){pad.hidden=false;document.body.classList.add('touch-play');}
@@ -762,7 +757,7 @@ async function start() {
       sessionStorage.setItem(campaignKey,JSON.stringify(campaign));
     }
     // Leave the exit bitmap on screen briefly before switching back to selection.
-    setTimeout(()=>location.assign(campaignMode?'?campaign=1':'?map='+entry.id+'&result='+encodeURIComponent(outcome)),650);
+    setTimeout(()=>location.assign(location.pathname+(campaignMode?'?campaign=1':'?map='+entry.id+'&result='+encodeURIComponent(outcome))),650);
   }
   function renderScene(p,i,ctx){
     let hasField=false,deferredWater=false;
@@ -1155,7 +1150,7 @@ async function start() {
       if(state.phase==='paused' && !sharedPause){
         sharedPause=true;setup.inert=false;setup.showModal();missionUI.onlinePause();
         resume.onclick=()=>onlineCommand(selected,'Resume');
-        back.onclick=()=>location.assign('/');
+        back.onclick=()=>location.assign(location.pathname);
       }else if(sharedPause && state.phase==='play'){
         sharedPause=false;setup.close();setup.inert=true;
       }
@@ -1176,7 +1171,7 @@ async function start() {
           outcome=state.campaign?'Campaign complete':'Mission complete';
           setup.inert=false;
           setup.showModal();missionUI.result(outcome);
-          back.onclick=()=>location.assign('/');
+          back.onclick=()=>location.assign(location.pathname);
         }
       }
 

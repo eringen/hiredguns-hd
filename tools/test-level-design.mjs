@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readLevel,formatLevel} from '../web/level.mjs';
-import {validateDesign,cellKey} from '../web/level-design.mjs';
-import {inventorySession} from '../web/inventory.mjs';
-import {combat} from '../web/combat.mjs';
-import {machinery} from '../web/machinery.mjs';
-import {footstepCue} from '../web/footsteps.mjs';
-import {movementAudio} from '../web/samples.mjs';
+import {readLevel,formatLevel} from '../web/game/level.mjs';
+import {validateDesign,cellKey} from '../web/game/level-design.mjs';
+import {inventorySession} from '../web/game/inventory.mjs';
+import {combat} from '../web/game/combat.mjs';
+import {machinery} from '../web/game/machinery.mjs';
+import {footstepCue} from '../web/game/footsteps.mjs';
+import {movementAudio} from '../web/game/samples.mjs';
 const equipment=JSON.parse(readFileSync(new URL('../web/equipment.json',import.meta.url)));
 function fixture(){
   const map=JSON.parse(readFileSync(new URL('../web/maps/7.json',import.meta.url)));

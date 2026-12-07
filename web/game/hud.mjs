@@ -16,8 +16,8 @@ export function hudFont(font){
     for(const char of String(value)) {const n=char.charCodeAt(0)-32;if(n<0||n>=95)continue;ctx.drawImage(tinted.get(color),n*16,0,16,6,x,y,16,6);x+=font.widths[n];}
   };
 }
-// GameFast.dat/Windows.s and Drawviews.s use four interchangeable 160×103 windows.
-export async function hudGraphics(load, palette, equipment, level, prefix) {
+// Four interchangeable HUD windows share the same 160×103 layout.
+export async function hudGraphics(palette, equipment, level, prefix) {
   const image=loadImage;
   const meta=await fetch('art/hud.json').then(r=>r.json());
   const [frames,font,compass,infoPanel,teamLights]=await Promise.all([
