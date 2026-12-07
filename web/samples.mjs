@@ -19,18 +19,23 @@ export async function loadAudio(names) {
 }
 export function movementAudio(samplesByName) {
   let context;
-  function play(kind, period, channel, volume=63, pan=0) {
+  function play(kind, period, channel, volume=63, pan=0, effect) {
     if (!window.AudioContext || !period || volume<=0) return;
+    if(!samplesByName[kind])return;
     play.unlock();
     const voice = context.createBufferSource();
     voice.buffer=samplesByName[kind].audio;
     voice.playbackRate.value=samplesByName[kind].playbackRate??3546895/(period*22050);
+    voice.playbackRate.value*=effect?.rate??1;
     const gain=context.createGain();
     gain.gain.value=volume/63;
     const panner=context.createStereoPanner();panner.pan.value=pan;
-    voice.connect(gain);gain.connect(panner);panner.connect(context.destination);
-    voice.onended=()=>{voice.disconnect();gain.disconnect();panner.disconnect();};
+    let filter;
+    if(effect){filter=context.createBiquadFilter();filter.type=effect.filter??'lowpass';filter.frequency.value=effect.cutoff??9000;filter.Q.value=effect.resonance??.7;voice.connect(filter);filter.connect(gain);}else voice.connect(gain);
+    gain.connect(panner);panner.connect(context.destination);
+    voice.onended=()=>{voice.disconnect();filter?.disconnect();gain.disconnect();panner.disconnect();};
     voice.start();
+    if(effect?.layer)play(effect.layer,period,channel,volume*(effect.layerVolume??.2),pan);
   }
   play.unlock=()=>{
     if (!window.AudioContext) return;

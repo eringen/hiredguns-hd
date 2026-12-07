@@ -1,3 +1,4 @@
+import {playFootstep} from './footsteps.mjs';
 const directions=[[0,-1],[1,0],[0,1],[-1,0]];
 export function keyAction(key,shift,mode) {
   return (shift && mode===0 && {ArrowLeft:'Strafe left',ArrowRight:'Strafe right',ArrowDown:'Pull',ArrowUp:'Throw power'}[key]) ||
@@ -61,13 +62,13 @@ export function fieldAction({level,inventory,machines,battle,equipment,sound,ban
       // All four squad members share the browser's control method (swap_players).
       Object.assign(occupied,{x:p.x,y:p.y});Object.assign(p,{x,y});
       if(!(destination.terrain&4)) bank(who);
-      sound('step',p.character.stepPeriod,who%2);return true;
+      playFootstep(sound,level,p,who%2);return true;
     }
     if(!occupied && !battle.at(x,y,z) && !(destination.terrain&66)){
       machines.pad(p.x,p.y,p.floor,true);
       p.x=x; p.y=y;p.floor=z;
       machines.pad(x,y,p.floor,false);
-      sound('step',p.character.stepPeriod,who%2);
+      playFootstep(sound,level,p,who%2);
     } else {
       if(occupied) bank(who);
       if(destination.blockType===6 && destination.contents%4===0 && destination.contents/4<level.width*level.depth*level.height) {

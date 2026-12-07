@@ -29,7 +29,7 @@ const publicOrigin = process.env.PUBLIC_ORIGIN && new URL(process.env.PUBLIC_ORI
 
 const moves = new Map([['Forward',0],['Back',2],['Strafe left',3],['Strafe right',1]]);
 const types = {'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.wav':'audio/wav','.glb':'model/gltf-binary'};
-const assets = /^\/(?:[\w-]+\.(?:mjs|json|mp3)|(?:index|isometric)\.html|(?:art|maps|styles|vendor|isometric-textures)\/(?:[\w-]+\/)*[\w.-]+)$/;
+const assets = /^\/(?:[\w-]+\.(?:mjs|json|mp3)|index\.html|(?:art|maps|styles|vendor|isometric-textures)\/(?:[\w-]+\/)*[\w.-]+)$/;
 
 const server = http.createServer(async (req,res) => {
   try {
@@ -54,7 +54,7 @@ const server = http.createServer(async (req,res) => {
 
 function deploy(room,map,members){
   const level=readLevel(maps.get(map)),events=[];
-  const sound=(name,period,channel=0,volume=63)=>events.push({name,period,channel,volume});
+  const sound=(name,period,channel=0,volume=63,pan=0,effect)=>events.push({name,period,channel,volume,pan,effect});
   const shake=power=>events.push({shake:power});
   const inventory=inventorySession(level,equipment,room.ids,sound);
   const panels=inventory.players.map(()=>({revealed:[]}));
