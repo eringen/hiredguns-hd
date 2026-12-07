@@ -21,7 +21,7 @@ presentation-only and never alter authoritative simulation positions or rules.
 
 - **Three.js WebGL renderer (`web/hd-renderer.mjs`)**: Renders each character viewport at 4× resolution (`576×336` view / `640×412` HUD panel) with PBR materials, world-space ground texturing, smooth fixture lighting, animated water surface ripples, depth-tinted underwater fog, rain on the Abandoned Depot, and telescoping hydraulic lift columns. Add `?renderer=classic` to the URL to switch back to the classic 2D renderer.
 - **Smooth motion interpolation (`web/hd-motion.mjs`)**: Eased movement, turning, elevator steps, door retraction, pushable block slides/falls, and continuous flame travel across ticks and multiplayer snapshots.
-- **3D character models (`web/isometric-textures/models/`)**: Animated GLB squad models (currently Cheule and CIM, with idle, movement, and death animations), plus an isometric scene viewer (`isometric.html`) with built-in texture and environment editors (`web/texture-editor.mjs`, `web/environment-editor.mjs`).
+- **3D character models (`web/isometric-textures/models/`)**: Animated GLB squad models (currently Cheule and CIM, with idle, movement, and death animations), plus a separate isometric level editor in `tools/level-editor/`.
 - **WebGL combat & damage effects**: Resolution-independent shader overlays for claw strikes, poison splatter, and drowning bubbles (`web/hd-damage.mjs`), GPU flame projectiles with trails and dynamic point lights, and grenade/stun detonation shaders (`web/hd-explosions.mjs`).
 - **Optional Tactical Monster AI**: Toggleable in the pause and multiplayer menus (`Monster AI: Classic / Tactical`). Classic behavior is the default; Tactical mode lets monsters route around fire and react to visible gunfire and empty-weapon clicks without reading hidden inventory state.
 - **HD audio replacements (`web/art/audio/`)**: Higher-quality stereo WAV/MP3 replacements for select weapons and ambience (Naomi Launcher, Mounted Mini-Gun, Depot Ambience, Underwater Ambience) alongside the original extracted Amiga sound effects and rendered tracker music.
@@ -35,27 +35,36 @@ command from the repository root with Python 3:
 python3 tools/serve.py
 ```
 
-Open `http://localhost:8000/` to play or `http://localhost:8000/isometric.html`
-for the editor. Single-player includes Three.js and all game assets.
+Open `http://localhost:8000/` to play or
+`http://localhost:8000/tools/level-editor/?map=7` to design levels. Single-player includes Three.js and all game assets.
 `make preview` starts the same server.
 
 ### Editing mission maps
 
 Each file in `web/maps/` holds one mission. Its numeric filename supplies the ID in
 the checked-in `web/levels.json` mission catalog. For Abandoned Depot, edit `web/maps/7.json`
-or open `/isometric.html?map=7&editor=1` in the preview.
+or open `/tools/level-editor/?map=7` in the preview.
 
 The three cell planes (`terrain`, `automap`, and `contents`) use unsigned
 32-bit words indexed by `(floor * depth + y) * width + x`. Each printed row
 covers one map row. Button targets for terrain and hatch actions use cell
 indices. Lift and door actions use indices into their respective arrays.
 
-`presentation.textures` assigns materials by surface. The isometric editor's
-**Export map JSON** includes the whole mission and stores its edited surface
-mapping, painted lights, bloom, and sky in `presentation.project`. Save the
-export over the corresponding file in `web/maps/` and reload the game.
+The isometric tool supports cell/group texture wrapping, shader presets, lights,
+signs, buttons, lifts, loot and monster variants with custom health and shields.
+Decorative dirt, stones, debris, GLB props and wall decals do not affect collision.
+Footsteps combine each character's sound with the supporting surface's profile.
+
+**Export map JSON** includes the whole mission. The optional `design` object stores
+cell groups, material assignments, placements and sound settings; existing global
+surface/environment edits stay in `presentation.project`. **Rebuild preview**
+refreshes the scene, and **Play draft** opens the HD game using the browser draft.
+Save the export over `web/maps/<id>.json` to share or deploy it. Multiplayer always
+loads checked-in maps, never a player's local draft. See [Level authoring](docs/level-design.md)
+for the workflow, coordinates and JSON contract.
+
 Update `web/levels.json` for mission menu changes. Briefing panels and
-classic sky images are editable PNGs in `web/art/`. **Save in browser** keeps a local editing draft.
+classic sky images are editable PNGs in `web/art/`.
 
 ### Multiplayer
 
@@ -77,6 +86,7 @@ expire after two minutes. Disk saves are single-player.
 node tools/check-gameplay.mjs
 node tools/check-hd-motion.mjs
 node tools/check-tactical-ai.mjs
+npm run test:design
 npm run test:multiplayer
 ```
 
@@ -107,8 +117,9 @@ inventory management.
 
 ## Project layout
 
-- `web/` contains the playable game, shared simulation modules, mission catalog, and editors.
+- `web/` contains the playable game, shared simulation modules, and mission catalog.
 - `web/maps/` contains the 47 editable mission documents.
 - `web/art/`, `web/styles/`, and `web/isometric-textures/` contain game assets.
+- `tools/level-editor/` contains the isometric authoring tool and its surface/environment controls.
 - `tools/` contains launchers, the multiplayer server, and verification scripts.
 - `docs/` contains the historical source audit and porting plan.

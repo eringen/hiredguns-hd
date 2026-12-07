@@ -8,7 +8,7 @@ Slots: walls, floors, doors, metal, water, field.
 url:null uses the original extracted artwork or the default material.
 Optional color is a CSS hex color; roughness ranges from 0 to 1.
 Repeat controls horizontal and vertical repetition per geometry face.
-Refresh /isometric.html after changes.
+Refresh /tools/level-editor/ after changes.
 The viewer uses the actual map 7 (Abandoned Depot); geometry for props
 and stairs is provisional. Original projected art is a temporary texture
 fallback, not a reconstructed seamless material. No characters are loaded.

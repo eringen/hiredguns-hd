@@ -7,6 +7,7 @@ import {inventorySession} from '../web/inventory.mjs';
 import {combat} from '../web/combat.mjs';
 import {machinery} from '../web/machinery.mjs';
 import {footstepCue} from '../web/footsteps.mjs';
+import {movementAudio} from '../web/samples.mjs';
 const equipment=JSON.parse(readFileSync(new URL('../web/equipment.json',import.meta.url)));
 function fixture(){
   const map=JSON.parse(readFileSync(new URL('../web/maps/7.json',import.meta.url)));
@@ -59,4 +60,22 @@ test('surface footsteps retain each character sample, pitch and volume',()=>{
 test('reject malformed selections, mapping, health, machinery and audio',()=>{
   const cases=[d=>d.groups.bad={cells:[[999,0,0]]},d=>d.materials.bad={mapping:{scale:[0,1]}},d=>d.surfaces.push({material:'missing',cells:[[1,1,1]]}),d=>d.entities.push({id:'bad',kind:'monster',cell:[1,1,1],type:1,health:-1}),d=>d.entities.push({id:'bad',kind:'button',cell:[1,1,1],slot:32}),d=>d.audio={characters:{0:{pitch:0}}}];
   for(const mutate of cases){const map=fixture();mutate(map.design);assert.throws(()=>validateDesign(map),/Level design:/);}
+});
+test('audio playback combines the character voice, surface filter and contact layer',()=>{
+  const sources=[],filters=[],gains=[],node=()=>({connect(){},disconnect(){}});
+  const previous=globalThis.window,previousAudio=globalThis.AudioContext;
+  globalThis.window={AudioContext:class {
+    state='running';
+    createBufferSource(){const v={...node(),playbackRate:{value:0},start(){this.started=true;}};sources.push(v);return v;}
+    createBiquadFilter(){const f={...node(),frequency:{value:0},Q:{value:0}};filters.push(f);return f;}
+    createGain(){const g={...node(),gain:{value:0}};gains.push(g);return g;}
+    createStereoPanner(){return {...node(),pan:{value:0}};}
+  }};
+  globalThis.AudioContext=globalThis.window.AudioContext;
+  try{
+    const characterBuffer={},contactBuffer={},play=movementAudio({boots:{audio:characterBuffer,playbackRate:1},metal:{audio:contactBuffer,playbackRate:1}});
+    play('boots',360,0,31.5,0,{filter:'highpass',cutoff:650,resonance:1.5,rate:.8,layer:'metal',layerVolume:.25});
+    assert.equal(sources.length,2);assert.equal(sources[0].buffer,characterBuffer);assert.equal(sources[0].playbackRate.value,.8);assert.equal(sources[1].buffer,contactBuffer);
+    assert.equal(filters[0].type,'highpass');assert.equal(filters[0].frequency.value,650);assert.equal(filters[0].Q.value,1.5);assert.equal(gains[0].gain.value,.5);assert.equal(gains[1].gain.value,.125);assert.ok(sources.every(s=>s.started));
+  }finally{if(previous===undefined)delete globalThis.window;else globalThis.window=previous;if(previousAudio===undefined)delete globalThis.AudioContext;else globalThis.AudioContext=previousAudio;}
 });

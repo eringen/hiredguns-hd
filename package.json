@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "multiplayer": "node tools/multiplayer-server.mjs",
+    "test:design": "node --test tools/test-level-design.mjs",
     "test:multiplayer": "node --test tools/test-multiplayer.mjs"
   },
   "dependencies": {
