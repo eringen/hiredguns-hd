@@ -1,9 +1,12 @@
-import {loadAudio,ambientAudio,environmentSound} from './samples.mjs';
+import {designSurfaces} from '/design-surfaces.mjs';
+import {designDecor} from '/design-decor.mjs';
+import {loadMapDraft} from '/map-drafts.mjs';
+import {loadAudio,ambientAudio,environmentSound} from '/samples.mjs';
 import {addSoldier} from './isometric-character.mjs';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {readLevel} from './level.mjs';
-import {loadSpriteSheet} from './sprite-png.mjs';
+import {readLevel} from '/level.mjs';
+import {loadSpriteSheet} from '/sprite-png.mjs';
 const $=id=>document.getElementById(id);
 try {
 const catalog=await (await fetch('./levels.json')).json();
@@ -11,7 +14,7 @@ const requested=Number(new URLSearchParams(location.search).get('map')??7);
 const entry=catalog.find(m=>m.id===requested)??catalog.find(m=>m.id===7);
 const mapId=entry.id;
 const response=await fetch(`./maps/${mapId}.json`);if(!response.ok)throw Error('Map unavailable');
-const mapDocument=await response.json();
+const mapDocument=await loadMapDraft(mapId)??await response.json();
 const level=readLevel(mapDocument);
 let ambience=null,audioGesture=false;
 $('ambient').checked=localStorage.getItem('hiredguns.iso.ambient')!=='off';
@@ -29,9 +32,9 @@ for(const groupName of [...new Set(catalog.map(m=>m.group))]){
  $('level-select').append(group);
 }
 $('level-select').value=mapId;
-if($('editor-link'))$('editor-link').href='?map='+mapId+'&editor=1';
+if($('editor-link'))$('editor-link').href='/?map='+mapId;
 $('level-select').onchange=()=>{const url=new URL(location.href);url.searchParams.set('map',$('level-select').value);location.assign(url);};
-$('level-title').textContent=entry.label;document.title=entry.label+' · Isometric';
+$('level-title').textContent=entry.label;document.title=entry.label+' · Level editor';
 const scene=new THREE.Scene();scene.background=new THREE.Color('#0c141a');
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.append(renderer.domElement);
 let camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.05,200);
@@ -156,17 +159,21 @@ function updateWallLights(dt){
  }
 }
 
-let count=0;
+let count=0,designCell=-1;
+const materials={walls,floors,doorUpper,doorLower,metal,water,field,ground,stairWalls,stairTreads,stairRisers,landings,elevator,column,ceiling,caps};
+const designed=await designSurfaces(level,materials,renderer);
+const decorations=await designDecor({level,scene,surfaces:designed,editor:true});
 const cube=new THREE.BoxGeometry(1,1,1);
 function box(group,x,y,z,w,h,d,mat,kind){let geometry=cube;
  if(mat===ground||mat===caps){geometry=cube.clone();const uv=geometry.attributes.uv,position=geometry.attributes.position,normal=geometry.attributes.normal;for(let i=0;i<uv.count;i++)if(Math.abs(normal.getY(i))>.5)uv.setXY(i,(x+position.getX(i)*w)/3,(z+position.getZ(i)*d)/3);uv.needsUpdate=true;}
- const m=new THREE.Mesh(geometry,mat);m.userData.floorSurface=w>=.99&&d>=.99&&h<=.08;m.receiveShadow=true;m.castShadow=!(Array.isArray(mat)?mat.some(m=>m.transparent):mat.transparent);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);if(kind==='wall')wallMeshes.push(m);count++;return m;}
-function cell(x,y,z){return x<0||y<0||z<0||x>=23||y>=23||z>=20?null:level.cell(x,y,z);}
+ const m=new THREE.Mesh(geometry,designed.bind(mat,designCell,true));m.userData.cellKey=designCell;m.userData.floorSurface=w>=.99&&d>=.99&&h<=.08;m.receiveShadow=true;m.castShadow=!(Array.isArray(mat)?mat.some(m=>m.transparent):mat.transparent);m.position.set(x,y,z);m.scale.set(w,h,d);group.add(m);if(kind==='wall')wallMeshes.push(m);count++;return m;}
+function cell(x,y,z){return x<0||y<0||z<0||x>=level.width||y>=level.depth||z>=level.height?null:level.cell(x,y,z);}
 // Equates.i: stair directions N/E/S/W; high end points in that direction.
 function stairsAt(group,x,y,direction){const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][direction];for(let step=0;step<5;step++){const h=(step+1)/5,offset=step/5-.4;box(group,x+dx*offset,h/2,y+dy*offset,dx?.2:1,h,dy?.2:1,[stairRisers,stairRisers,stairTreads,metal,stairRisers,stairRisers]);}}
-for(let z=0;z<20;z++){
+for(let z=0;z<level.height;z++){
  const group=new THREE.Group();group.position.y=z;scene.add(group);groups.push(group);
- for(let y=0;y<23;y++)for(let x=0;x<23;x++){
+ for(let y=0;y<level.depth;y++)for(let x=0;x<level.width;x++){
+  designCell=(z*level.depth+y)*level.width+x;
   const c=cell(x,y,z),b=c.blockType;
   if(textureConfig.ceiling&&b!==0&&cell(x,y,z+1)?.blockType===0){const roof=new THREE.Mesh(new THREE.PlaneGeometry(1,1),ceiling);roof.rotation.x=Math.PI/2;roof.position.set(x,.99,y);roof.visible=false;group.add(roof);ceilingMeshes.push(roof);}
   const nearStairs=(textureConfig.stairWalls||textureConfig.landings)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const n=cell(x+dx,y+dy,z);if(!n)return false;const a=(n.terrain&32)?n.terrain>>>28:null;return (n.blockType>=16&&n.blockType<=19)||(a>=8&&a<=11);});
@@ -182,7 +189,7 @@ for(let z=0;z<20;z++){
   if(c.floorType===null&&b!==0&&[0,1].includes(below?.blockType))box(group,x,-.015,y,1,.05,1,paving);
   // Solid bedrock is implicit: expose only its boundary against traversable cells.
   const exposed=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const n=cell(x+dx,y+dy,z);return n&&n.blockType!==0;});
-  if(c.floorType!==null&&c.floorType!==1&&!liftKeys.has((z*23+y)*23+x))box(group,x,0,y,1,.08,1,c.floorType===2?metal:c.floorType===0?ground:paving);
+  if(c.floorType!==null&&c.floorType!==1&&!liftKeys.has((z*level.depth+y)*level.width+x))box(group,x,0,y,1,.08,1,c.floorType===2?metal:c.floorType===0?ground:paving);
   if(b===0&&exposed&&(x+y)%4===0){for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=cell(x+dx,y+dy,z);if(n&&n.blockType!==0&&(n.floorType!==null||cell(x+dx,y+dy,z-1)?.blockType===0)){lampAt(group,x+dx*.52,.78,y+dy*.52,dx,dy);break;}}}
   if(b===0&&exposed)box(group,x,.5,y,1,1,1,[wallMaterial,wallMaterial,textureConfig.caps?caps:metal,metal,wallMaterial,wallMaterial],'wall');
   else if(b===1)box(group,x,.4,y,.85,.8,.85,metal);
@@ -194,7 +201,7 @@ for(let z=0;z<20;z++){
    const upper=box(assembly,0,.71,0,.84,.42,.14,doorUpper);
    const lower=box(assembly,0,.29,0,.84,.42,.14,doorLower);
    lampAt(group,x+(b===21?.55:0),.85,y+(b===20?.55:0),b===21?1:0,b===20?1:0);
-   const key=(z*23+y)*23+x,def=level.doors.find(d=>d.key===key);
+   const key=(z*level.depth+y)*level.width+x,def=level.doors.find(d=>d.key===key);
    doorActors.push({upper,lower,def,key,open:0});
   }
   else if(b>=16&&b<=19)stairsAt(group,x,y,b-16);
@@ -207,9 +214,10 @@ for(let z=0;z<20;z++){
   if(c.terrain&8)box(group,x,.65,y,.18,.22,.18,new THREE.MeshPhysicalMaterial({color:0xdac36f,emissive:0x554210}));
  }
 }
+designCell=-1;
 const liftMaterial=elevator;
 const liftActors=liftDefs.map((def,i)=>{
- const x=def.key%23,y=Math.floor(def.key/23)%23;
+ const x=def.key%level.width,y=Math.floor(def.key/level.width)%level.depth;
  const root=new THREE.Group();scene.add(root);
  const platform=box(root,x,def.height,y,.94,.12,.94,liftMaterial);
  for(const side of [-1,1])box(root,x+side*.4,def.height+.075,y,.045,.025,.88,new THREE.MeshPhysicalMaterial({color:0xffce63,emissive:0xa77513}));
@@ -231,8 +239,8 @@ function animateLifts(time){const dt=Math.min((time-lastTime)/1000,.05);lastTime
 }
 const grid=new THREE.GridHelper(23,23,0x54756c,0x263c38);grid.position.set(11,-.12,11);scene.add(grid);
 $('ceilings').onchange=()=>ceilingMeshes.forEach(m=>m.visible=$('ceilings').checked);
-$('floor').value=level.starts[0].floor;
-function update(){const z=+$('floor').value;$('value').value=z;$('floors-above-value').value=$('floors-above').value;lampSelectionTime=0;groups.forEach((g,i)=>g.visible=$('single').checked?i===z:i<=z+Number($('floors-above').value));wallMeshes.forEach(m=>{m.scale.y=$('cut').checked?Math.min(.32,+$('wall-height').value):+$('wall-height').value;m.position.y=m.scale.y/2;});$('wall-value').value=Number($('wall-height').value).toFixed(2);grid.position.y=$('single').checked?z-.12:-.12;controls.target.y=z;}
+$('floor').max=level.height-1;$('floor').value=level.starts[0].floor;
+function update(){for(const g of decorations.children)g.visible=$('single').checked?g.userData.floor===+$('floor').value:g.userData.floor<=+$('floor').value+Number($('floors-above').value);const z=+$('floor').value;$('value').value=z;$('floors-above-value').value=$('floors-above').value;lampSelectionTime=0;groups.forEach((g,i)=>g.visible=$('single').checked?i===z:i<=z+Number($('floors-above').value));wallMeshes.forEach(m=>{m.scale.y=$('cut').checked?Math.min(.32,+$('wall-height').value):+$('wall-height').value;m.position.y=m.scale.y/2;});$('wall-value').value=Number($('wall-height').value).toFixed(2);grid.position.y=$('single').checked?z-.12:-.12;controls.target.y=z;}
 function reset(){const start=level.starts[0];$('floor').value=start.floor;update();controls.target.set(start.x,start.floor,start.y);const distance=camera.isPerspectiveCamera?4:23;camera.position.set(start.x+distance,start.floor+distance*1.45,start.y+distance);camera.zoom=camera.isPerspectiveCamera?1:controls.maxZoom;camera.updateProjectionMatrix();controls.update();}
 for(const id of ['floor','floors-above','single','cut','wall-height'])$(id).addEventListener('input',update);$('home').onclick=reset;$('top').onclick=()=>{camera.position.set(11,+$('floor').value+40,11.01);controls.target.set(11,+$('floor').value,11);controls.update();};
 function resize(){const aspect=innerWidth/innerHeight;if(camera.isPerspectiveCamera)camera.aspect=aspect;else{camera.left=-16*aspect;camera.right=16*aspect;camera.top=16;camera.bottom=-16;}camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}addEventListener('resize',resize);resize();update();reset();
@@ -244,7 +252,7 @@ $('projection').onchange=()=>{
  camera.position.copy(controls.target).addScaledVector(direction,perspective?span/(2*Math.tan(THREE.MathUtils.degToRad(20))):40);
  camera.zoom=perspective?1:32/span;controls.object=camera;resize();controls.update();
 };
-$('status').textContent=`Original map ${mapId} · 23 × 23 × 20 cells · Style ${level.style+1}`;
+$('status').textContent=`Map ${mapId} · ${level.width} × ${level.depth} × ${level.height} cells · Style ${level.style+1}`;
 let selectedLoot=null,clickStart=null;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 renderer.domElement.addEventListener('pointerdown',e=>{clickStart={x:e.clientX,y:e.clientY};});
@@ -332,15 +340,11 @@ function revealCharacter(){
 }
 
 let editorView=null;
-const materials={walls,floors,doorUpper,doorLower,metal,water,field,ground,stairWalls,stairTreads,stairRisers,landings,elevator,column,ceiling,caps};
-if(new URLSearchParams(location.search).has('editor')){
+{
   $('occlusion').checked=false;
   const {textureEditor}=await import('./texture-editor.mjs');
-  editorView=await textureEditor({materials,mapId,mapDocument,scene,renderer,getCamera:()=>camera});
-}else if(level.presentation.project){
-  const {applyAppearance}=await import('./hd-appearance.mjs');
-  editorView=await applyAppearance({project:level.presentation.project,materials,scene,renderer,getCamera:()=>camera});
+  editorView=await textureEditor({materials,mapId,mapDocument,equipment,level,scene,renderer,getCamera:()=>camera});
 }
-const soldier=await addSoldier({scene,level,getCamera:()=>camera,controls});window.levelViewer.soldier=soldier;let characterTime=0;
+const soldier=await addSoldier({scene,level,getCamera:()=>camera,controls,character:equipment.characters.find(c=>c.name.toLowerCase().includes("cheule"))??equipment.characters[0]});window.levelViewer.soldier=soldier;let characterTime=0;
 renderer.setAnimationLoop(time=>{restoreOcclusion();const dt=Math.min((time-characterTime)/1000,.05);characterTime=time;soldier.update(dt);sun.target.position.copy(soldier.actor.position);sun.position.copy(soldier.actor.position).add(new THREE.Vector3(-12,22,10));updateWallLights(dt);animateLifts(time);animateDoors(time);animatePortals(time);updateAmbience();controls.update();revealCharacter();if(editorView)editorView.render();else renderer.render(scene,camera);});
 }catch(error){$('error').textContent=error.message;console.error(error);}

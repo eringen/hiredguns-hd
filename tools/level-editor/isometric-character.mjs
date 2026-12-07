@@ -1,7 +1,7 @@
 import {characterAudio} from './isometric-audio.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-export async function addSoldier({scene,level,getCamera,controls}){
+export async function addSoldier({scene,level,getCamera,controls,character}){
  const gltf=await new GLTFLoader().loadAsync('./isometric-textures/models/soldier.glb');
  const actor=new THREE.Group(),visual=gltf.scene;actor.add(visual);scene.add(actor);visual.traverse(object=>{if(object.isMesh){object.layers.enable(1);object.castShadow=true;object.receiveShadow=true;}});
  const bounds=new THREE.Box3().setFromObject(visual),size=bounds.getSize(new THREE.Vector3());
@@ -14,7 +14,7 @@ export async function addSoldier({scene,level,getCamera,controls}){
  const keys=new Set();const relevant=new Set(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight']);
  addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!relevant.has(e.code))return;e.preventDefault();keys.add(e.code);});
  addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
- const audio=await characterAudio();
+ const audio=await characterAudio({level,character});
  const feet=[];visual.traverse(o=>{if(/(?:Left|Right)Foot$/.test(o.name))feet.push(o);});
  const footPosition=new THREE.Vector3(),contacts=new Map();let footfalls=0;
  // Each supplied clip is one stride: sample one lowest contact per foot,
@@ -41,7 +41,7 @@ export async function addSoldier({scene,level,getCamera,controls}){
  const terrain=level.cell(Math.floor(actor.position.x+.5),Math.floor(actor.position.z+.5),start.floor),dirt=terrain.floorType===0;
  if(moving&&active){const duration=active.getClip().duration,advance=dt*active.getEffectiveTimeScale();
   for(const contact of contacts.get(active)??[]){const distance=advance>=0?(contact-previousTime+duration)%duration:(previousTime-contact+duration)%duration;
-   if(distance>1e-6&&distance<=Math.abs(advance)+1e-6){audio.step(dirt);footfalls++;}
+   if(distance>1e-6&&distance<=Math.abs(advance)+1e-6){audio.step(Math.floor(actor.position.x+.5),Math.floor(actor.position.z+.5),start.floor);footfalls++;}
   }
  }
  audio.update(dt,dirt&&level.cell(Math.floor(actor.position.x+.5),Math.floor(actor.position.z+.5),Math.min(19,start.floor+1)).blockType!==0);

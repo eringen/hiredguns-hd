@@ -4,9 +4,15 @@ const fail = message => { throw new Error('Level design: ' + message); };
 const number = (v,min,max) => Number.isFinite(v) && v>=min && v<=max;
 const integer = (v,min,max) => Number.isInteger(v) && number(v,min,max);
 const vector = (v,n,min,max) => Array.isArray(v) && v.length===n && v.every(x=>number(x,min,max));
-const name = v => typeof v==='string' && /^[a-zA-Z0-9_-]{1,64}$/.test(v);
+const name = v => typeof v==='string' && !['__proto__','constructor','prototype'].includes(v) && /^[a-zA-Z0-9_-]{1,64}$/.test(v);
 export const cellKey = (map,[x,y,z]) => (z*map.depth+y)*map.width+x;
 export const cellPosition = (map,key) => [key%map.width,Math.floor(key/map.width)%map.depth,Math.floor(key/(map.width*map.depth))];
+export function validateAppearance(project){
+  if(!project)return;
+  if(project.version!==1||!project.surfaces||typeof project.surfaces!=='object')fail('invalid appearance project');
+  for(const s of Object.values(project.surfaces))for(const l of [s.base,s.overlay])if(!l||!number(l.scale,.01,1000)||!number(l.x,-10000,10000)||!number(l.y,-10000,10000)||!number(l.angle,-36000,36000)||!l.textures)fail('invalid global surface mapping');
+  if(project.glows!==undefined&&(!Array.isArray(project.glows)||project.glows.length>16||project.glows.some(g=>!Array.isArray(g.points)||g.points.length>300||g.points.some(p=>!vector(p.position,3,-10000,10000)||!vector(p.normal,3,-1,1)))))fail('invalid glow data');
+}
 export function validateDesign(map) {
   const d=map.design;if(d===undefined)return;
   if(d?.version!==1)fail('unsupported version');
@@ -49,7 +55,7 @@ export function validateDesign(map) {
       const key=cellKey(map,e.cell);if(occupied.has(key))fail('overlapping gameplay placements');occupied.add(key);
     }
     if(e.kind==='monster'){
-      if(!integer(e.type,0,255)||!integer(e.health??65535,1,1000000000)||!integer(e.shield??0,0,1000000000)||!integer(e.direction??0,0,3)||!integer(e.delay??0,0,4092))fail('invalid monster');
+      if(!integer(e.type,0,255)||!integer(e.health??65535,1,1000000000)||!integer(e.shield??0,0,1000000000)||!integer(e.direction??0,0,3)||!integer(e.delay??0,0,4095))fail('invalid monster');
     }
     if(e.kind==='loot'&&(!integer(e.item,0,255)||!integer(e.ammo??0,0,255)||!integer(e.damage??0,0,255)))fail('invalid loot');
     if(e.kind==='button'||e.kind==='lift'){
@@ -76,12 +82,14 @@ export function validateDesign(map) {
 }
 
 export function compileDesign(source) {
+  validateAppearance(source.presentation?.project);
   validateDesign(source);if(!source.design)return source;
   const map={...source,terrain:[...source.terrain],automap:[...source.automap],contents:[...source.contents],buttons:structuredClone(source.buttons),lifts:structuredClone(source.lifts),monsterSpawns:{}};
   for(const c of source.design.cells??[])for(const plane of ['terrain','automap','contents'])if(c[plane]!==undefined)map[plane][cellKey(map,c.cell)]=c[plane];
   for(const e of source.design.entities??[]){
     const k=cellKey(map,e.cell);
     if(e.kind==='monster'){
+      if(map.terrain[k]&2)fail('monster '+e.id+' needs an open cell');
       map.terrain[k]=(map.terrain[k]&~(15<<28))|32;
       map.automap[k]=((map.automap[k]&4095)|(e.type<<12)|((e.delay??0)<<20))>>>0;
       map.monsterSpawns[k]={health:e.health??65535,shield:e.shield??0,direction:e.direction??0,id:e.id};
@@ -92,7 +100,8 @@ export function compileDesign(source) {
       map.buttons[e.slot]={used:255,actions:[e.press.op,e.release.op],targets:[e.press.target,e.release.target]};
       map.terrain[k]=((map.terrain[k]&~((3<<19)|(31<<23)))|8|(2<<19)|(e.slot<<23))>>>0;
     }else if(e.kind==='lift'){
-      const [x,y,height]=e.cell;
+      const [x,y,height]=e.cell,previous=map.lifts[e.slot];
+      if(previous?.key&&previous.key!==k)map.terrain[previous.key]&=~(1|(3<<9));
       map.lifts[e.slot]={key:k,height,min:e.min,max:e.max,dir:e.direction??0,weight:1,up:0,down:0,auto:e.auto??3};
       for(let z=e.min;z<=e.max;z++){
         const key=cellKey(map,[x,y,z]);map.terrain[key]&=~(1|(3<<9)|2|(63<<11)|64);
