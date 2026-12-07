@@ -1,6 +1,8 @@
+import {compileDesign} from './level-design.mjs';
 // JSON planes use x-fastest order, then y, then floor.
 export function readLevel(data) {
   if (data?.version !== 1) throw new Error('Unsupported map version');
+  data = compileDesign(data);
   const {width, depth, height, terrain, automap, contents, ...metadata} = data;
   const count = width * depth * height;
   if (![width, depth, height].every(n => Number.isSafeInteger(n) && n > 0) ||

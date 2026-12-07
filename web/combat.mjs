@@ -18,7 +18,8 @@ export function combat(level,equipment,inventory,play,sound=()=>{},onReveal=()=>
     const {x,y,floor}=e,c=level.cell(x,y,floor);
     if(e.open || e.time===4093 || !(c.terrain&32) || (c.terrain>>>28)!==0 || c.blockType!==null || at(x,y,floor) || actors.length>=32) return false;
     if(e.time!==4093 && equipment.monsters[e.type]) {
-      actors.push({x,y,floor,type:e.type,dir:0,fitness:65535,wait:equipment.monsters[e.type].speed});
+      const custom=level.monsterSpawns?.[(floor*level.depth+y)*level.width+x];
+      actors.push({x,y,floor,type:e.type,dir:custom?.direction??0,fitness:custom?.health??65535,shield:custom?.shield??0,wait:equipment.monsters[e.type].speed});
     } else if(!shot) return false;
     e.open=true;
     const opened=shot || !(c.contents&(1<<28));
@@ -33,7 +34,9 @@ export function combat(level,equipment,inventory,play,sound=()=>{},onReveal=()=>
   function start(){for(const egg of eggs) if(!egg.time) hatch(egg);}
   function hurtMonster(m,impact) {
     const def=equipment.monsters[m.type],damage=Math.floor(impact/def.physique)*100;
-    m.fitness-=damage;
+    const absorbed=Math.min(m.shield??0,damage);
+    m.shield=(m.shield??0)-absorbed;
+    m.fitness-=damage-absorbed;
     if(damage>0) m.hitFlash=2;
     if(m.fitness<0) {
       actors.splice(actors.indexOf(m),1);
