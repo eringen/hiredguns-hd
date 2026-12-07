@@ -4,10 +4,16 @@ A Three.js / WebGL HD edition of the browser port of Amiga CD32 *Hired Guns*,
 split into its own project while the original pixel-faithful port continues in
 its separate repository.
 
+HD runs independently from this checkout: game data is JSON, and all images,
+audio, models and libraries are packaged in `web/`. Original `.map`, `.bin`,
+`.dat`, disk images and the original project checkout are not required. The
+HD page and modules live under `/game/` so they cannot reuse cached code from
+the original game when both projects use the same local port.
+
 ## Same mechanics, HD presentation
 
 All core gameplay mechanics stay faithful to the original game and run on the
-same authoritative simulation core in `web/`:
+same authoritative simulation core in `web/game/`:
 
 - Four-character split viewports, tile-based movement, and team-follow routing
 - All 47 development and CD32 maps with original puzzles, switches, lifts, doors, pushable blocks, and tides
@@ -19,25 +25,26 @@ presentation-only and never alter authoritative simulation positions or rules.
 
 ## What's added in the HD version
 
-- **Three.js WebGL renderer (`web/hd-renderer.mjs`)**: Renders each character viewport at 4× resolution (`576×336` view / `640×412` HUD panel) with PBR materials, world-space ground texturing, smooth fixture lighting, animated water surface ripples, depth-tinted underwater fog, rain on the Abandoned Depot, and telescoping hydraulic lift columns. Add `?renderer=classic` to the URL to switch back to the classic 2D renderer.
-- **Smooth motion interpolation (`web/hd-motion.mjs`)**: Eased movement, turning, elevator steps, door retraction, pushable block slides/falls, and continuous flame travel across ticks and multiplayer snapshots.
+- **Three.js WebGL renderer (`web/game/hd-renderer.mjs`)**: Renders each character viewport at 4× resolution (`576×336` view / `640×412` HUD panel) with PBR materials, world-space ground texturing, smooth fixture lighting, animated water surface ripples, depth-tinted underwater fog, rain on the Abandoned Depot, and telescoping hydraulic lift columns. Add `?renderer=classic` to the URL to switch back to the classic 2D renderer.
+- **Smooth motion interpolation (`web/game/hd-motion.mjs`)**: Eased movement, turning, elevator steps, door retraction, pushable block slides/falls, and continuous flame travel across ticks and multiplayer snapshots.
 - **3D character models (`web/isometric-textures/models/`)**: Animated GLB squad models (currently Cheule and CIM, with idle, movement, and death animations), plus a separate isometric level editor in `tools/level-editor/`.
-- **WebGL combat & damage effects**: Resolution-independent shader overlays for claw strikes, poison splatter, and drowning bubbles (`web/hd-damage.mjs`), GPU flame projectiles with trails and dynamic point lights, and grenade/stun detonation shaders (`web/hd-explosions.mjs`).
+- **WebGL combat & damage effects**: Resolution-independent shader overlays for claw strikes, poison splatter, and drowning bubbles (`web/game/hd-damage.mjs`), GPU flame projectiles with trails and dynamic point lights, and grenade/stun detonation shaders (`web/game/hd-explosions.mjs`).
 - **Optional Tactical Monster AI**: Toggleable in the pause and multiplayer menus (`Monster AI: Classic / Tactical`). Classic behavior is the default; Tactical mode lets monsters route around fire and react to visible gunfire and empty-weapon clicks without reading hidden inventory state.
 - **HD audio replacements (`web/art/audio/`)**: Higher-quality stereo WAV/MP3 replacements for select weapons and ambience (Naomi Launcher, Mounted Mini-Gun, Depot Ambience, Underwater Ambience) alongside the original extracted Amiga sound effects and rendered tracker music.
 
 ## Run the game
 
 Serve the checked-in `web/` directory with any static HTTP server, or run this
-command from the repository root with Python 3:
+command from the **hiredguns-hd** repository root with Python 3:
 
 ```sh
 python3 tools/serve.py
 ```
 
-Open `http://localhost:8000/` to play or
+Open `http://localhost:8000/game/` to play or
 `http://localhost:8000/tools/level-editor/?map=7` to design levels. Single-player includes Three.js and all game assets.
-`make preview` starts the same server.
+`make preview` starts the same server. The editor’s **Open game** launches the
+selected checked-in mission at `/game/`; **Play draft** launches the local draft.
 
 ### Editing mission maps
 
@@ -83,6 +90,9 @@ expire after two minutes. Disk saves are single-player.
 ### Verification scripts
 
 ```sh
+npm run check:standalone
+npm run test:data
+python3 tools/test-preview-server.py
 node tools/check-gameplay.mjs
 node tools/check-hd-motion.mjs
 node tools/check-tactical-ai.mjs
@@ -117,7 +127,8 @@ inventory management.
 
 ## Project layout
 
-- `web/` contains the playable game, shared simulation modules, and mission catalog.
+- `web/game/` contains the HD entry point and shared simulation/rendering modules.
+- `web/` contains the mission catalog and packaged media; its index forwards to `/game/`.
 - `web/maps/` contains the 47 editable mission documents.
 - `web/art/`, `web/styles/`, and `web/isometric-textures/` contain game assets.
 - `tools/level-editor/` contains the isometric authoring tool and its surface/environment controls.

@@ -11,13 +11,6 @@ test('shared squad, private rooms and socket-owned commands', {timeout:10000}, a
   try {
     const [line]=await once(server.stdout,'data');
     const host='127.0.0.1:'+line.toString().trim().split(':').pop();
-    const game=await fetch('http://'+host+'/game/');
-    assert.equal(game.status,200);
-    assert.match(await game.text(),/game\/preview\.mjs/);
-    const source=await fetch('http://'+host+'/game/preview.mjs');
-    assert.equal(source.status,200);
-    assert.match(await source.text(),/loadJSON/);
-    for(const path of ['/level.mjs','/maps/7.map','/view-palette.bin','/tools/level-editor/'])assert.equal((await fetch('http://'+host+path)).status,404);
     const next=async socket=>JSON.parse((await once(socket,'message'))[0]);
     const connect=id=>{
       const socket=new WebSocket('ws://'+host+'/rooms/'+id,{origin:'https://hiredguns.negis.family'});
@@ -129,4 +122,20 @@ test('a melee hit transmits its claw sprite, health cue and duration exactly onc
   for(let i=0;i<remaining;i++) advanceEffects(view,equipment);
   syncEffects(view,snapshot(),10,deadlines);
   assert.equal(view[mark],null);
+});
+
+// Keep HTTP checks separate from timing-sensitive live command assertions.
+test('the server publishes the standalone HD entry point', {timeout:10000}, async()=>{
+  const server=spawn(process.execPath,['tools/multiplayer-server.mjs'],{env:{...process.env,PORT:'0'}});
+  try{
+    const [line]=await once(server.stdout,'data');
+    const host='127.0.0.1:'+line.toString().trim().split(':').pop();
+    const game=await fetch('http://'+host+'/game/');
+    assert.equal(game.status,200);
+    assert.match(await game.text(),/game\/preview\.mjs/);
+    const source=await fetch('http://'+host+'/game/preview.mjs');
+    assert.equal(source.status,200);
+    assert.match(await source.text(),/loadJSON/);
+    for(const path of ['/level.mjs','/maps/7.map','/view-palette.bin','/tools/level-editor/'])assert.equal((await fetch('http://'+host+path)).status,404);
+  }finally{server.kill();await once(server,'exit');}
 });

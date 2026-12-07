@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "multiplayer": "node tools/multiplayer-server.mjs",
+    "check:standalone": "node tools/check-standalone.mjs",
+    "test:data": "node --test tools/test-data-loading.mjs",
     "test:design": "node --test tools/test-level-design.mjs",
     "test:multiplayer": "node --test tools/test-multiplayer.mjs"
   },

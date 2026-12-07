@@ -1,5 +1,8 @@
 # Faithful game port
 
+Historical porting reference. The standalone HD runtime uses the checked-in JSON
+and media in `web/`; the original file paths below record their provenance.
+
 ## Scope
 
 The target is original Hired Guns gameplay in a browser. CD32 enhanced graphics

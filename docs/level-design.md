@@ -3,7 +3,9 @@
 Run `python3 tools/serve.py` and open
 `http://localhost:8000/tools/level-editor/?map=7`. The editor source lives in
 `tools/level-editor/`; shipping `web/` publishes only the game. The multiplayer
-server does not serve the editor. The preview server redirects old
+server does not serve the editor. The game entry point is `/game/`, with every runtime module in `web/game/`.
+This keeps the HD runtime separate from the original game’s browser cache.
+The preview server redirects old
 `/isometric.html` links to the new tool.
 
 ## Workflow
@@ -39,7 +41,7 @@ size fields multiply the model's scale.
 
 Maps remain `version: 1`. The original cell planes and machinery tables stay as
 the baseline. An optional `design` object, also `version: 1`, contains authoring
-overrides. `web/level-design.mjs` validates and compiles these on both client and
+overrides. `web/game/level-design.mjs` validates and compiles these on both client and
 server. Every game session receives its own mutable state; loading a design never
 rewrites the source JSON or another room's state.
 
@@ -144,4 +146,9 @@ so listeners hear the same surface/character combination.
 
 `npm run test:design` checks all legacy JSON round trips, room isolation, placement
 compilation, shields, lift controls, decorative collision invariance and footsteps.
-Existing gameplay, motion, tactical AI and multiplayer checks remain applicable.
+`npm run check:standalone` verifies every packaged JSON document, all 47 missions,
+local module imports and the absence of original binary assets.
+`npm run test:data` checks JSON-only loading. Existing gameplay, motion, tactical
+AI and multiplayer checks remain applicable. With Playwright and Chrome installed,
+`node tools/check-level-editor.cjs http://localhost:8000` verifies Open game,
+export/import and Play draft while rejecting any original binary-data requests.

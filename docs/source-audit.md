@@ -1,5 +1,8 @@
 # Original source audit
 
+Historical porting reference. The standalone HD runtime uses the checked-in JSON
+and media in `web/`; the original file paths below record their provenance.
+
 Inspected on 2026-11-21. Counts describe top-level archive members, without
 unpacking the nested `.lha` archives.
 
