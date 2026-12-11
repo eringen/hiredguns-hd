@@ -3,7 +3,12 @@ export function cameraMotion(duration=180,{teleport=true}={}) {
   const states=new WeakMap();
   function sample(s,now){
     const t=Math.max(0,Math.min(1,(now-s.start)/s.duration)),ease=t*t*(3-2*t);
-    return Object.fromEntries(['x','y','floor','angle'].map(k=>[k,s.from[k]+(s.to[k]-s.from[k])*ease]));
+    return {
+      x:s.from.x+(s.to.x-s.from.x)*ease,
+      y:s.from.y+(s.to.y-s.from.y)*ease,
+      floor:s.from.floor+(s.to.floor-s.from.floor)*ease,
+      angle:s.from.angle+(s.to.angle-s.from.angle)*ease
+    };
   }
   function pose(p,now,transitionDuration=duration){
     const target={x:p.x,y:p.y,floor:p.floor,angle:p.dir*Math.PI/2};
@@ -54,7 +59,11 @@ export function projectileMotion(){
   const states=new Map();
   const sample=(s,now)=>{
     const t=Math.max(0,Math.min(1,(now-s.start)/s.duration));
-    return Object.fromEntries(['x','y','floor'].map(k=>[k,s.from[k]+(s.to[k]-s.from[k])*t]));
+    return {
+      x:s.from.x+(s.to.x-s.from.x)*t,
+      y:s.from.y+(s.to.y-s.from.y)*t,
+      floor:s.from.floor+(s.to.floor-s.from.floor)*t
+    };
   };
   return {poses(flames,now){
     const live=new Set();

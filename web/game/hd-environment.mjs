@@ -25,6 +25,7 @@ export function createEnvironment({scene,renderer,getCamera,getProject}){
   }
   async function loadSky(){sky?.dispose();sky=null;const s=project().sky;if(s?.url){sky=await new THREE.TextureLoader().loadAsync(s.url);sky.colorSpace=THREE.SRGBColorSpace;sky.mapping=THREE.EquirectangularReflectionMapping;scene.background=sky;}else scene.background=originalBackground;scene.backgroundRotation.y=(s?.rotation??0)*Math.PI/180;scene.backgroundIntensity=s?.brightness??1;}
   let composer=null,renderPass=null,bloomPass=null,lastWidth=0,lastHeight=0;
+  const sizeVec=new THREE.Vector2();
   return {draw,loadSky,
     render(){
       const settings=project().bloom;
@@ -34,7 +35,7 @@ export function createEnvironment({scene,renderer,getCamera,getProject}){
         bloomPass=new UnrealBloomPass(new THREE.Vector2(1,1),.8,.4,.85);
         composer.addPass(renderPass);composer.addPass(bloomPass);composer.addPass(new OutputPass());
       }
-      const size=renderer.getSize(new THREE.Vector2());
+      const size=renderer.getSize(sizeVec);
       if(size.x!==lastWidth||size.y!==lastHeight){composer.setSize(size.x,size.y);lastWidth=size.x;lastHeight=size.y;}
       renderPass.camera=getCamera();bloomPass.strength=Math.max(0,Math.min(3,Number(settings.strength)||0));composer.render();
     },

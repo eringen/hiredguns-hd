@@ -19,8 +19,13 @@ const loaded=new Map(),loader=new THREE.TextureLoader();
 uniform vec4 teBase;uniform vec4 teOverlay;varying vec2 teOverlayUv;
 vec2 teAlign(vec2 p,vec4 t){float c=cos(t.w),s=sin(t.w);return mat2(c,-s,s,c)*(p*t.x)+t.yz;}`);
       shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
-vec3 teWorld=(modelMatrix*vec4(position,1.)).xyz;
-vec3 teNormal=abs(mat3(modelMatrix)*normal);
+#ifdef USE_INSTANCING
+mat4 teModelMatrix=modelMatrix*instanceMatrix;
+#else
+mat4 teModelMatrix=modelMatrix;
+#endif
+vec3 teWorld=(teModelMatrix*vec4(position,1.)).xyz;
+vec3 teNormal=abs(mat3(teModelMatrix)*normal);
 vec2 teSurface=teNormal.y>=max(teNormal.x,teNormal.z)?teWorld.xz:teNormal.x>teNormal.z?teWorld.zy:teWorld.xy;
 vec2 teUv=teAlign(${s.base.mapping==='world'?'teSurface':'uv'},teBase);
 #ifdef USE_MAP

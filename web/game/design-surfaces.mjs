@@ -38,10 +38,15 @@ export async function designSurfaces(level,materials,renderer){
 uniform vec3 designOrigin;uniform vec2 designScale;uniform vec2 designOffset;uniform vec2 designSpan;`);
       // At the end, also override older global UV editors and ground shaders.
       const code=`
-vec3 designP=(modelMatrix*vec4(position,1.)).xyz-designOrigin;
-vec3 designN=abs(mat3(modelMatrix)*normal);
+#ifdef USE_INSTANCING
+mat4 designModelMatrix=modelMatrix*instanceMatrix;
+#else
+mat4 designModelMatrix=modelMatrix;
+#endif
+vec3 designP=(designModelMatrix*vec4(position,1.)).xyz-designOrigin;
+vec3 designN=abs(mat3(designModelMatrix)*normal);
 vec2 designUv=designN.y>=max(designN.x,designN.z)?designP.xz:designN.x>designN.z?designP.zy:designP.xy;
-${t.projection==='box'?`vec3 designSigned=mat3(modelMatrix)*normal;
+${t.projection==='box'?`vec3 designSigned=mat3(designModelMatrix)*normal;
 if(designN.y<max(designN.x,designN.z)){
 float u=designN.x>designN.z?(designSigned.x>0.?designSpan.x+designSpan.y-designP.z:2.*designSpan.x+designSpan.y+designP.z):(designSigned.z>0.?designP.x:2.*designSpan.x+designSpan.y-designP.x);
 designUv=vec2(u,designP.y);
