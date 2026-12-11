@@ -11,9 +11,19 @@ export function readLevel(data) {
   }
 
   const changes = new Map(), questions = new Set(), drained = new Set();
+  const terrainListeners = new Set();
+  function onTerrainChange(listener) {
+    terrainListeners.add(listener);
+    return () => terrainListeners.delete(listener);
+  }
   function setTerrain(key, word) {
     if (!Number.isInteger(key) || key < 0 || key >= count) throw new RangeError('Outside map');
-    changes.set(key, word >>> 0);
+    const previous = changes.get(key) ?? terrain[key];
+    const next = word >>> 0;
+    changes.set(key, next);
+    if (next !== previous) {
+      for (const listener of terrainListeners) listener(key, previous, next);
+    }
   }
   function cell(x, y, floor) {
     if (!Number.isInteger(x) || x < 0 || x >= width ||
@@ -30,7 +40,7 @@ export function readLevel(data) {
     };
   }
   // Rooms share static planes. Machinery and other mission state belong to each deployment.
-  return {...structuredClone(metadata), width, depth, height, cell, setTerrain, changes, questions, drained};
+  return {...structuredClone(metadata), width, depth, height, cell, setTerrain, onTerrainChange, changes, questions, drained};
 }
 
 // Keep each terrain row on one line so editor exports produce local, readable diffs.

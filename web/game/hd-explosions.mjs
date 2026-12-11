@@ -46,7 +46,7 @@ export function createExplosions(scene){
 
       }
       const nearest=[...entries.values()].sort((a,b)=>a.mesh.position.distanceToSquared(camera.position)-b.mesh.position.distanceToSquared(camera.position));
-      lights.forEach((light,i)=>{const e=nearest[i];light.intensity=e?18*Math.exp(-e.age*10.):0;
+      lights.forEach((light,i)=>{const e=nearest[i];light.visible=!!e;light.intensity=e?18*Math.exp(-e.age*10.):0;
         if(e){light.position.copy(e.mesh.position);light.color.set(e.stun?0x99bbff:0xff9933);}});
       // IDs are only needed while the corresponding network events remain live.
       const live=new Set(events.map(e=>e.id));

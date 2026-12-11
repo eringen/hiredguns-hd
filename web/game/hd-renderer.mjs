@@ -384,6 +384,18 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     for(let i=0;i<uv.count;i++)uv.setXY(i,base.getX(i),Math.abs(normal.getY(i))<.5?base.getY(i)*repeat+offset:base.getY(i));
     uv.needsUpdate=true;mesh.geometry=geometry;
   }
+  function updateDoorLeaves(leaves,opening){
+    if(leaves.opening===opening)return;
+    leaves.opening=opening;
+    const {lower,upper,z}=leaves,height=(1-opening)*.5;
+    lower.visible=upper.visible=height>0;
+    if(!height)return;
+    lower.position.y=z+height/2;
+    upper.position.y=z+1-height/2;
+    lower.scale.y=upper.scale.y=height;
+    fixedTextureHeight(lower,height*2,opening);
+    fixedTextureHeight(upper,height*2);
+  }
   const blocks=pushableMotion(level);
   const motion=cameraMotion();
   // Machinery advances lifts once per second in solo and server simulation.
@@ -410,11 +422,11 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     return out;
   }
   const wantedLamps=new Map(),assignedLamps=new Set();
-  function render(player,ctx,refresh=true){
+  function render(player,ctx,refresh=true,now=performance.now()){
     scene.remove(world);
     if(!views.has(player))views.set(player,new THREE.Group());
     world=views.get(player);scene.add(world);
-    const now=performance.now(),lifts=updateLifts(now),blockPoses=blocks.poses(now);
+    const lifts=updateLifts(now),blockPoses=blocks.poses(now);
     const liftsByKey=new Map(),liftsByXY=new Map();
     let dynamicPose='';
     for(let i=0;i<lifts.length;i++){
@@ -431,7 +443,6 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
       const c=level.cell(d.x,d.y,d.z),target=c.blockType===null?1:Math.min(1,((c.terrain>>>23)&31)/10);
       const opening=doorMotion.pose(d.key,target,now);
       doorPoses.set(d.key,{opening,type:d.type});
-      dynamicPose+='D'+d.key+':'+opening+';';
     }
     for(const [key,p] of blockPoses) dynamicPose+='B'+key+':'+p.x+','+p.y+','+p.floor+';';
     const riding=(liftsByXY.get(player.y*level.width+player.x))?.find(({lift})=>lift.height===player.floor);
@@ -448,6 +459,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
       batch.count=0;batch.minX=batch.minY=batch.minZ=Infinity;batch.maxX=batch.maxY=batch.maxZ=-Infinity;
     }
     const fixtures=[];
+    world.userData.doorLeaves=[];
     const lw=level.width,ld=level.depth,lh=level.height;
     const cell=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<lw&&y<ld&&z<lh?level.cell(x,y,z):null;
     function fixture(x,y,z,dx,dy){
@@ -473,7 +485,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
           const key=(z*ld+y)*lw+x;
           designCell=key;
           const c=level.cell(x,y,z),door=doorPoses.get(key);
-          const b=c.blockType===null&&door&&door.opening<1?door.type:c.blockType;
+          const b=c.blockType===null&&door?door.type:c.blockType;
           let nxp=false,nxm=false,nyp=false,nym=false,nzp=false,nzm=false;
           if(b===0){
             nxp=cell(x+1,y,z)?.blockType===0;
@@ -514,18 +526,22 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
           }
           else if(b===1){const bp=blockPoses.get(key)??{x,y,floor:z};box('metal',bp.x,(lift?lift.pose.floor:bp.floor)+.4,bp.y,.85,.8,.85);}
           else if(b===20||b===21){
-            const opening=door?.opening??Math.min(1,((c.terrain>>>23)&31)/10),height=(1-opening)*.5;
-            if(height>0){
-              // Retracting leaves reveal a cropped portion of the closed artwork.
-              fixedTextureHeight(mesh(cube,materials.doorLower,x,z+height/2,y,b===20?1:.12,height,b===20?.12:1),height/.5,1-height/.5);
-              fixedTextureHeight(mesh(cube,materials.doorUpper,x,z+1-height/2,y,b===20?1:.12,height,b===20?.12:1),height/.5);
-            }
+            const lower=mesh(cube,materials.doorLower,x,z,y,b===20?1:.12,1,b===20?.12:1);
+            const upper=mesh(cube,materials.doorUpper,x,z+1,y,b===20?1:.12,1,b===20?.12:1);
+            const leaves={lower,upper,z,key};
+            if(door)world.userData.doorLeaves.push(leaves);
+            else updateDoorLeaves(leaves,Math.min(1,((c.terrain>>>23)&31)/10));
           } else if(b>=16&&b<=19){
             const dx=stairDx[b-16],dy=stairDy[b-16],sx=dx?.2:1,sz=dy?.2:1;
-            const riserMat=designed.bind(materials.stairRisers,key,false);
+            const sides=designed.bind(materials.stairRisers,key,true);
             for(let step=0;step<5;step++){
               const h=(step+1)/5,offset=step/5-.4,cx=x+dx*offset,cz=y+dy*offset;
-              addInstGeom(stairSides,riserMat,cx,z+h/2,cz,sx,h,sz);
+              if(Array.isArray(sides)){
+                addFace(faceQuad,sides[0],cx+sx/2,z+h/2,cz,0,sz,h,-1);
+                addFace(faceQuad,sides[1],cx-sx/2,z+h/2,cz,1,sz,h,-1);
+                addFace(faceQuad,sides[4],cx,z+h/2,cz+sz/2,4,sx,h,-1);
+                addFace(faceQuad,sides[5],cx,z+h/2,cz-sz/2,5,sx,h,-1);
+              }else addInstGeom(stairSides,sides,cx,z+h/2,cz,sx,h,sz);
               addFace(faceQuad,materials.stairTreads,cx,z+h,cz,2,sx,sz);
             }
           } else if(b===7){
@@ -578,6 +594,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     for(let i=meshCursor;i<(world.userData.meshPool?.length??0);i++) world.userData.meshPool[i].visible=false;
     world.userData.fixtures=fixtures;
     }
+    for(const leaves of world.userData.doorLeaves)updateDoorLeaves(leaves,doorPoses.get(leaves.key).opening);
     for(const c of characters){
       const p=c.player,cp=characterMotion.pose(p,now);
       const lift=liftsByXY.get(p.y*level.width+p.x)?.find(({lift})=>lift.height===p.floor);
@@ -656,6 +673,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
       if(target)s.strength=Math.min(1,s.strength+dt*6);
       if(s.strength!==target)world.userData.lightsAnimating=true;
       lampSlots[i].position.copy(s.position);lampSlots[i].intensity=7*s.strength;
+      lampSlots[i].visible=s.strength>0;
     }
     flameTime.value=now/1000;
     const firePoses=flameMotion.poses(battle.flames,now);
@@ -701,7 +719,7 @@ diffuseColor.rgb+=vec3(.035,.07,.075)*pow(max(0.0,ripple),8.0);`);
     world.userData.fires=fires;
     fires.sort((a,b)=>a.position.distanceToSquared(camera.position)-b.position.distanceToSquared(camera.position));
     for(let i=0;i<fireLights.length;i++){
-      const light=fireLights[i],fire=fires[i];light.intensity=0;
+      const light=fireLights[i],fire=fires[i];light.visible=!!fire;light.intensity=0;
       if(fire){light.position.copy(fire.position);const phase=fire.position.x*7.3+fire.position.z*13.1;
         light.intensity=3.5*fire.power*(1+.15*Math.sin(now*.017+phase)+.08*Math.sin(now*.031+phase));}
     }

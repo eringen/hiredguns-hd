@@ -13,6 +13,11 @@ export function createRain(level,scene){
   const width=level.width,depth=level.depth,height=level.height;
   const staticRoofs=new Float32Array(width*depth);
   staticRoofs.fill(-1);
+  const columnCount=width*depth;
+  const roofBits=1|(3<<9)|2|(63<<11);
+  const unsubscribe=level.onTerrainChange((key,previous,next)=>{
+    if((previous^next)&roofBits)staticRoofs[key%columnCount]=-1;
+  });
   function staticRoof(cx,cy){
     const idx=cy*width+cx;
     let top=staticRoofs[idx];
@@ -68,5 +73,5 @@ export function createRain(level,scene){
     }
     geometry.attributes.position.needsUpdate=true;
   }
-  return {update,dispose(){scene.remove(rain);geometry.dispose();material.dispose();}};
+  return {update,dispose(){unsubscribe();scene.remove(rain);geometry.dispose();material.dispose();}};
 }

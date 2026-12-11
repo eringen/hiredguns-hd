@@ -1106,7 +1106,7 @@ async function start() {
       if(!paused()) players.forEach((p,i)=>{
         const panel=panels[i];
         if(panel.mode!==0 || !p.fitness || p.exited || (!hdDirty.has(i)&&!moving[i]&&!weatherFrame)) return;
-        hd.render(p,scenes[i].getContext('2d'),hdDirty.has(i));
+        hd.render(p,scenes[i].getContext('2d'),hdDirty.has(i),now);
         hdDirty.delete(i);
         hud.draw(buttons[i].firstChild.getContext('2d'),scenes[i],p,panel.mode,panel.index,inventory.weight(p),panel,i,warningClock);
       });
